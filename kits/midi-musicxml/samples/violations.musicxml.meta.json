@@ -1,0 +1,5 @@
+{
+  "artifact_kind": "musicxml",
+  "note": "合成夹具：故意违反多条 XSD 约束（命名空间、顺序、属性、duration）。",
+  "synthetic": true
+}

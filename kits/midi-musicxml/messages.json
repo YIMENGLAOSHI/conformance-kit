@@ -1,0 +1,60 @@
+{
+  "checks": {
+    "music.duration_positive": {
+      "FAIL": "[{check_id}] {clause_id}：{bad} 个 duration / divisions 取值不为正（共 {count} 个）。示例：{example}。修复：duration 与 divisions 必须大于 0。"
+    },
+    "music.header_order": {
+      "FAIL": "[{check_id}] {clause_id}：{bad} 处头部顺序或内容模型错误（共 {count} 个子元素）。示例：{example}。修复：按 work?、movement-number?、movement-title?、identification?、defaults?、credit*、part-list 的顺序排列。"
+    },
+    "music.measure_number": {
+      "FAIL": "[{check_id}] {clause_id}：{bad} 个 measure 缺少 number 属性（共 {count} 个）。示例：{example}。修复：每个 measure 须有 number。"
+    },
+    "music.no_namespace": {
+      "FAIL": "[{check_id}] {clause_id}：{bad} 个元素位于命名空间内（共 {count} 个元素）。示例：{example}。修复：MusicXML 4.0 XSD 无命名空间，元素不得带命名空间。"
+    },
+    "music.note_duration": {
+      "FAIL": "[{check_id}] {clause_id}：{bad} 处 duration 有无不符合规则（共 {count} 个 note）。示例：{example}。修复：非 grace 音符恰有一个 duration，grace 音符不得有 duration。"
+    },
+    "music.note_order": {
+      "FAIL": "[{check_id}] {clause_id}：{bad} 处 note 子元素顺序或数量错误（共 {count} 个 note）。示例：{example}。修复：按 XSD 的 note 内容模型排列子元素。"
+    },
+    "music.part_id": {
+      "FAIL": "[{check_id}] {clause_id}：{bad} 个 part / score-part 缺少 id 属性（共 {count} 个）。示例：{example}。修复：part 与 score-part 都须有 id。"
+    },
+    "music.part_id_reference": {
+      "FAIL": "[{check_id}] {clause_id}：{bad} 处 id 引用不成立（共 {count} 个 part）。示例：{example}。修复：part/@id 必须解析到唯一的 score-part/@id。"
+    },
+    "music.part_list": {
+      "FAIL": "[{check_id}] {clause_id}：{bad} 处 part-list 不符合要求。示例：{example}。修复：根元素恰有一个 part-list，且至少一个 score-part。"
+    },
+    "music.part_measures": {
+      "FAIL": "[{check_id}] {clause_id}：{bad} 处 part / measure 数量不足（共 {count} 个容器）。示例：{example}。修复：score-partwise 至少一个 part，每个 part 至少一个 measure。"
+    },
+    "music.root_element": {
+      "FAIL": "[{check_id}] {clause_id}：根元素不是 score-partwise / score-timewise。示例：{example}。修复：使用 MusicXML 4.0 规定的文档根元素。"
+    },
+    "music.score_part_name": {
+      "FAIL": "[{check_id}] {clause_id}：{bad} 个 score-part 缺少 part-name（共 {count} 个）。示例：{example}。修复：每个 score-part 恰有一个 part-name。"
+    },
+    "music.smf_division": {
+      "NOT_VERIFIED": "[{check_id}] {clause_id} 未判定（reason={reason}）：{detail}"
+    },
+    "music.smf_end_of_track": {
+      "NOT_VERIFIED": "[{check_id}] {clause_id} 未判定（reason={reason}）：{detail}"
+    },
+    "music.smf_header": {
+      "NOT_VERIFIED": "[{check_id}] {clause_id} 未判定（reason={reason}）：{detail}"
+    },
+    "music.smf_tracks": {
+      "NOT_VERIFIED": "[{check_id}] {clause_id} 未判定（reason={reason}）：{detail}"
+    }
+  },
+  "defaults": {
+    "FAIL": "[{check_id}] {clause_id}（{clause_locator}）：发现与条款不符的内容。{detail}",
+    "NOT_VERIFIED": "[{check_id}] {clause_id} 未判定（reason={reason}）：{detail}",
+    "PASS": "[{check_id}] {clause_id}（{clause_locator}）：未发现与条款不符的内容。"
+  },
+  "manual_review": {
+    "NOT_VERIFIED": "[{clause_id}] 人工核查项（{clause_locator}）：{detail}"
+  }
+}

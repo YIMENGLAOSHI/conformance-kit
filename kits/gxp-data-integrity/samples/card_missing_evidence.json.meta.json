@@ -1,0 +1,5 @@
+{
+  "artifact_kind": "data-integrity-card",
+  "note": "合成夹具：只声明记录标识，用于验证 input_missing / not_applicable 路径。",
+  "synthetic": true
+}

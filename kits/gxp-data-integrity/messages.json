@@ -1,0 +1,102 @@
+{
+  "checks": {
+    "gxp.a11_accuracy_check": {
+      "FAIL": "[{check_id}] {clause_id}：{bad} 条关键人工录入数据没有附加准确性核对（共核 {count} 条）。示例：{example}。修复：为关键录入补 verification.method。"
+    },
+    "gxp.a11_audit_reason": {
+      "FAIL": "[{check_id}] {clause_id}：{bad} 条修改/删除条目没有记录理由（共 {count} 条）。示例：{example}。修复：为变更或删除补 reason。"
+    },
+    "gxp.a11_audit_review": {
+      "FAIL": "[{check_id}] {clause_id}：审计轨迹审核声明缺 {bad} 项（共核 {count} 项）。示例：{example}。修复：补齐 audit_trail.review 的 reviewer 与 at。"
+    },
+    "gxp.a11_backup": {
+      "FAIL": "[{check_id}] {clause_id}：备份声明缺 {bad} 项（共核 {count} 项）。示例：{example}。修复：backup.exists 须为 true 且补齐 restore_checked_at。"
+    },
+    "gxp.a11_builtin_checks": {
+      "FAIL": "[{check_id}] {clause_id}：声明与其他系统交换数据却没有内置校验。示例：{example}。修复：补齐 system_interfaces.builtin_checks。"
+    },
+    "gxp.a11_change_control": {
+      "FAIL": "[{check_id}] {clause_id}：变更控制或偏差声明不是列表（共核 {count} 项）。示例：{example}。修复：change_control_refs 与 deviations 须为列表。"
+    },
+    "gxp.a11_operator_identity": {
+      "FAIL": "[{check_id}] {clause_id}：{bad} 条审计条目缺少操作者身份或日期时间（共 {count} 条）。示例：{example}。修复：每条条目须有 actor 与 at。"
+    },
+    "gxp.a11_security": {
+      "FAIL": "[{check_id}] {clause_id}：未声明物理与/或逻辑访问控制。示例：{example}。修复：补齐 access_control.mechanism。"
+    },
+    "gxp.a11_sig_link": {
+      "FAIL": "[{check_id}] {clause_id}：{bad} 个签名未与记录永久绑定（共 {count} 个签名）。示例：{example}。修复：签名须带与记录一致的 record_sha256。"
+    },
+    "gxp.a11_sig_time": {
+      "FAIL": "[{check_id}] {clause_id}：{bad} 个签名缺少应用时间与日期（共 {count} 个签名）。示例：{example}。修复：签名须含带日期与时间的 executed_at。"
+    },
+    "gxp.a11_storage": {
+      "FAIL": "[{check_id}] {clause_id}：存储保护声明缺 {bad} 项（共核 {count} 项）。示例：{example}。修复：补齐物理、电子保护与可访问性检查时间。"
+    },
+    "gxp.a11_validation_doc": {
+      "FAIL": "[{check_id}] {clause_id}：未声明验证文档覆盖生命周期相关步骤。示例：{example}。修复：validation.lifecycle_steps_covered 须为 true。"
+    },
+    "gxp.fda_audit_trail_def": {
+      "FAIL": "[{check_id}] {clause_id}：{bad} 条审计条目不足以重建事件过程（共 {count} 条）。示例：{example}。修复：补齐 action / actor / at / field 与新旧值。"
+    },
+    "gxp.p11_access": {
+      "FAIL": "[{check_id}] {clause_id}：访问控制声明缺 {bad} 项（共核 {count} 项）。示例：{example}。修复：补齐访问控制机制与授权人员清单。"
+    },
+    "gxp.p11_audit_retention": {
+      "FAIL": "[{check_id}] {clause_id}：审计轨迹保留期短于记录保留期。示例：{example}。修复：audit_trail_until 不得早于 record_until。"
+    },
+    "gxp.p11_audit_trail": {
+      "FAIL": "[{check_id}] {clause_id}：{bad} 项审计轨迹声明与条款不符（共核 {count} 条条目）。示例：{example}。修复：审计轨迹须计算机生成、安全、带时间戳，修改/删除须保留旧值。"
+    },
+    "gxp.p11_authority": {
+      "FAIL": "[{check_id}] {clause_id}：{bad} 项动作缺少权限依据或角色未被授权（共核 {count} 项）。示例：{example}。修复：每个动作声明 authority，且角色权限覆盖该动作。"
+    },
+    "gxp.p11_copies": {
+      "FAIL": "[{check_id}] {clause_id}：{bad} 项副本能力声明不为 true（共核 {count} 项）。示例：{example}。修复：声明可生成人可读与电子两种副本。"
+    },
+    "gxp.p11_retrieval": {
+      "FAIL": "[{check_id}] {clause_id}：{bad} 项检索能力声明不为 true（共核 {count} 项）。示例：{example}。修复：声明记录在保留期内可准确、即时检索。"
+    },
+    "gxp.p11_sig_datetime": {
+      "FAIL": "[{check_id}] {clause_id}：{bad} 个签名缺少日期与时间（共 {count} 个签名）。示例：{example}。修复：签名须含带日期与时间的 executed_at。"
+    },
+    "gxp.p11_sig_linking": {
+      "FAIL": "[{check_id}] {clause_id}：{bad} 个签名未与记录绑定（共 {count} 个签名）。示例：{example}。修复：签名须带与记录一致的 record_sha256。"
+    },
+    "gxp.p11_sig_meaning": {
+      "FAIL": "[{check_id}] {clause_id}：{bad} 个签名缺少含义（共 {count} 个签名）。示例：{example}。修复：签名须含 meaning（审核/批准/责任/作者）。"
+    },
+    "gxp.p11_sig_name": {
+      "FAIL": "[{check_id}] {clause_id}：{bad} 个签名缺少印刷姓名（共 {count} 个签名）。示例：{example}。修复：签名须含 printed_name。"
+    },
+    "gxp.p11_validation": {
+      "FAIL": "[{check_id}] {clause_id}：验证声明缺 {bad} 项必需字段（共核 {count} 项）。示例：{example}。修复：补齐验证报告引用与版本。"
+    },
+    "gxp.p211_authorized_changes": {
+      "FAIL": "[{check_id}] {clause_id}：{bad} 条审计条目的操作者不在授权清单内（共 {count} 条）。示例：{example}。修复：变更只能由授权人员发起。"
+    },
+    "gxp.p211_availability": {
+      "FAIL": "[{check_id}] {clause_id}：可获得性声明缺 {bad} 项（共核 {count} 项）。示例：{example}。修复：补齐 establishment 与 readily_available。"
+    },
+    "gxp.p211_backup": {
+      "FAIL": "[{check_id}] {clause_id}：未声明备份文件存在。示例：{example}。修复：backup.exists 须为 true。"
+    },
+    "gxp.p211_io_verification": {
+      "FAIL": "[{check_id}] {clause_id}：输入输出核对声明缺 {bad} 项（共核 {count} 项）。示例：{example}。修复：补齐方法、频率与依据。"
+    },
+    "gxp.p211_original_or_copy": {
+      "FAIL": "[{check_id}] {clause_id}：声明为非原始记录却没有真实副本方式。示例：{example}。修复：补齐 record.true_copy.method。"
+    },
+    "gxp.p211_retention": {
+      "FAIL": "[{check_id}] {clause_id}：记录保留期不足有效期后 1 年。示例：{example}。修复：record_until 不得早于 有效期+1 年。"
+    }
+  },
+  "defaults": {
+    "FAIL": "[{check_id}] {clause_id}（{clause_locator}）：发现与条款不符的内容。{detail}",
+    "NOT_VERIFIED": "[{check_id}] {clause_id} 未判定（reason={reason}）：{detail}",
+    "PASS": "[{check_id}] {clause_id}（{clause_locator}）：未发现与条款不符的内容。"
+  },
+  "manual_review": {
+    "NOT_VERIFIED": "[{clause_id}] 人工核查项（{clause_locator}）：{detail}"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "artifact_kind": "ifc",
+  "note": "合成夹具：最小 IFC4 文件，只用于验证检查器判据，不代表任何真实项目。",
+  "synthetic": true
+}

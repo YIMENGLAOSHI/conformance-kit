@@ -1,0 +1,5 @@
+{
+  "artifact_kind": "ifc",
+  "note": "合成夹具：故意违反多条 EXPRESS 约束，用于验证 FAIL 路径与失败信息模板。",
+  "synthetic": true
+}

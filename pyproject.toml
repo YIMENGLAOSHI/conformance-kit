@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "conformance-kit"
+version = "0.1.0"
+description = "Standards as code: cross-domain conformance kits and deterministic evidence receipts (IFC/ISO 19650, GxP data integrity, MIDI/MusicXML)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "yimeng2026" }]
+keywords = [
+    "conformance",
+    "standards-as-code",
+    "ifc",
+    "iso-19650",
+    "data-integrity",
+    "gxp",
+    "musicxml",
+    "midi",
+    "audit-receipt",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/yimeng2026/conformance-kit"
+
+[tool.setuptools]
+packages = ["conformance", "conformance.kits"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+addopts = "-ra"

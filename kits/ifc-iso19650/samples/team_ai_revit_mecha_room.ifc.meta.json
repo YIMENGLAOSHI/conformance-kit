@@ -1,0 +1,12 @@
+{
+  "artifact_kind": "ifc",
+  "note": "团队产物副本（逐字节复制），用于验证检查器在真实产物上的表现。",
+  "source": {
+    "commit": "bdc87b8a4905cd6d0fa2bbe8e9eb42109131c208",
+    "license": "MIT",
+    "path": "examples/mecha_room.ifc",
+    "repo": "yimeng2026/ai-revit-refactored",
+    "sha256": "639f25a360f89a999b3c09c73543a90d3737f05bb9a4a5b140c6c6876cde353a"
+  },
+  "synthetic": false
+}

@@ -1,0 +1,39 @@
+{
+  "catalog": {
+    "catalog_version": "1.0.0",
+    "sha256": "8fa4a87dbe50573e3d2c0fa07aa78f6cacc8eda11afc479867cce5e3b62227e7"
+  },
+  "counts": {
+    "clauses": 86,
+    "domains": 3,
+    "machine_clauses": 59,
+    "machine_clauses_unverified": 6,
+    "machine_clauses_verified": 53,
+    "manual_clauses": 27,
+    "standards": 12
+  },
+  "kits": {
+    "gxp-data-integrity": {
+      "checks_on_unverified_clauses": 0,
+      "checks_on_verified_clauses": 30,
+      "machine_checks": 30,
+      "manual_clauses": 16,
+      "samples": 4
+    },
+    "ifc-iso19650": {
+      "checks_on_unverified_clauses": 2,
+      "checks_on_verified_clauses": 11,
+      "machine_checks": 13,
+      "manual_clauses": 8,
+      "samples": 4
+    },
+    "midi-musicxml": {
+      "checks_on_unverified_clauses": 4,
+      "checks_on_verified_clauses": 12,
+      "machine_checks": 16,
+      "manual_clauses": 3,
+      "samples": 5
+    }
+  },
+  "note": "由 tools/build_tables.py 生成。"
+}

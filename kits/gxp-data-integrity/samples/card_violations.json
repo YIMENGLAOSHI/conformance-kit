@@ -1,0 +1,138 @@
+{
+  "access_control": {
+    "authorized_users": [
+      {
+        "id": "analyst-01",
+        "role": "analyst"
+      },
+      {
+        "id": "qa-01",
+        "role": "qa_reviewer"
+      }
+    ],
+    "mechanism": "",
+    "role_permissions": {
+      "analyst": [
+        "create",
+        "modify"
+      ],
+      "qa_reviewer": [
+        "approve",
+        "sign"
+      ]
+    }
+  },
+  "audit_trail": {
+    "computer_generated": false,
+    "entries": [
+      {
+        "action": "create",
+        "actor": "analyst-01",
+        "at": "2026-12-01T09:00:00Z",
+        "authority": "SOP-DI-001",
+        "field": null,
+        "new_value": {
+          "test_mae_rf": 0.432079
+        },
+        "old_value": null,
+        "reason": null,
+        "seq": 1
+      },
+      {
+        "action": "modify",
+        "actor": "ghost-99",
+        "at": "2026-12-01T09:30:00Z",
+        "authority": "",
+        "field": "test_mae_rf",
+        "new_value": 0.43208,
+        "reason": "",
+        "seq": 2
+      },
+      {
+        "action": "delete",
+        "actor": "analyst-01",
+        "at": "",
+        "authority": "SOP-DI-001",
+        "field": "outlier_row",
+        "old_value": "row-17",
+        "reason": null,
+        "seq": 3
+      }
+    ],
+    "review": {
+      "at": "2026-12-02T10:00:00Z",
+      "reviewer": ""
+    },
+    "secure": true
+  },
+  "availability": {
+    "establishment": "Demo site A",
+    "readily_available": false
+  },
+  "backup": {
+    "exists": false,
+    "location": "backup-vault"
+  },
+  "batch": {
+    "expiration_date": "2027-06-30",
+    "id": "BATCH-DEMO-01"
+  },
+  "copies": {
+    "electronic": false,
+    "human_readable": true
+  },
+  "io_verification": {
+    "basis": "系统复杂度中等",
+    "method": "双人复核"
+  },
+  "manual_entries": [
+    {
+      "critical": true,
+      "field": "batch_id"
+    }
+  ],
+  "record": {
+    "created_at": "2026-12-01T09:00:00Z",
+    "created_by": "analyst-01",
+    "gmp_relevant": true,
+    "id": "REC-DEMO-0001",
+    "original": false,
+    "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "true_copy": null,
+    "type": "admet_run_record"
+  },
+  "retention": {
+    "audit_trail_until": "2027-06-30",
+    "record_until": "2027-12-31"
+  },
+  "retrieval": {
+    "ready_retrieval": true,
+    "throughout_retention": false
+  },
+  "schema": "conformance-kit/data-integrity-card/1",
+  "signatures": [
+    {
+      "actor": "qa-01",
+      "authority": "SOP-QA-010",
+      "executed_at": "2026-12-02",
+      "id": "SIG-1",
+      "meaning": "",
+      "record_sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+    }
+  ],
+  "storage": {
+    "accessibility_checked_at": "2026-12-01T00:00:00Z",
+    "physical": "机房门禁"
+  },
+  "system_interfaces": {
+    "exchanges_data": true
+  },
+  "validation": {
+    "change_control_refs": [
+      "CC-2026-0007"
+    ],
+    "deviations": "none",
+    "lifecycle_steps_covered": false,
+    "version": "1.2"
+  }
+}

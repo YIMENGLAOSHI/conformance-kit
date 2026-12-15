@@ -1,0 +1,5 @@
+{
+  "artifact_kind": "ifc",
+  "note": "合成夹具：FILE_SCHEMA 声明为 IFC4X3，用于验证 unsupported 路径。",
+  "synthetic": true
+}

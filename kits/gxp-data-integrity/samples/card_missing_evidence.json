@@ -1,0 +1,13 @@
+{
+  "record": {
+    "created_at": "2026-12-01T09:00:00Z",
+    "created_by": "analyst-01",
+    "id": "REC-DEMO-0002",
+    "sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+    "type": "admet_run_record"
+  },
+  "schema": "conformance-kit/data-integrity-card/1",
+  "system_interfaces": {
+    "exchanges_data": false
+  }
+}

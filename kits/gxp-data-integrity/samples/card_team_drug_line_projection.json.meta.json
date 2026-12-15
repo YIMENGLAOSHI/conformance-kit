@@ -1,0 +1,20 @@
+{
+  "artifact_kind": "data-integrity-card",
+  "note": "团队产物的字段投影（本仓构造，非 drug-line 原始产物）：record.sha256 与 created_at 取自 data/snapshots/caco2_wang.meta.json 的 snapshot.sha256 与 retrieved_utc。",
+  "source": {
+    "commit": "62f11f33803212819f256546dfb7015f13b032f2",
+    "files": [
+      "data/snapshots/caco2_wang.meta.json",
+      "data/snapshots/caco2_wang.csv",
+      "reports/admet_baseline_run.json"
+    ],
+    "files_sha256": {
+      "data/snapshots/caco2_wang.csv": "59b851ecd9b2801302fc71fa692e26c442030cab92c801a32afed68d80b07305",
+      "data/snapshots/caco2_wang.meta.json": "09f05e02128231a8d0a476e855dbf8c2077336a6d34c65fa871585f0c9fab87c",
+      "reports/admet_baseline_run.json": "e7f7e436d3f23ef515c1a23687be84764d805431fa021e8bb94e49582b1a222e"
+    },
+    "license": "MIT",
+    "repo": "yimeng2026/drug-line"
+  },
+  "synthetic": true
+}

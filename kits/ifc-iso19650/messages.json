@@ -1,0 +1,62 @@
+{
+  "checks": {
+    "ifc.aggregate_no_self_reference": {
+      "FAIL": "[{check_id}] {clause_id}：{bad} 个 IfcRelAggregates 自引用（共 {count} 个）。示例：{example}。修复：RelatingObject 不得出现在自身 RelatedObjects 中。",
+      "PASS": "[{check_id}] {clause_id}：{count} 个 IfcRelAggregates 均无自引用。"
+    },
+    "ifc.context_north2d": {
+      "FAIL": "[{check_id}] {clause_id}：{bad} 个几何表达上下文的 TrueNorth 不是二维方向（共 {count} 个）。示例：{example}。修复：TrueNorth 的 DirectionRatios 必须恰有 2 个分量。",
+      "PASS": "[{check_id}] {clause_id}：{count} 个几何表达上下文的 TrueNorth 为二维方向或未设置。"
+    },
+    "ifc.context_same_wcs": {
+      "FAIL": "[{check_id}] {clause_id}：{count} 个几何表达上下文未共享同一 WorldCoordinateSystem。修复：统一上下文的世界坐标系与精度。",
+      "PASS": "[{check_id}] {clause_id}：{count} 个几何表达上下文共享同一 WorldCoordinateSystem 与 Precision。"
+    },
+    "ifc.guid_charset": {
+      "NOT_VERIFIED": "[{check_id}] {clause_id} 未判定（reason={reason}）：{detail}"
+    },
+    "ifc.guid_length": {
+      "FAIL": "[{check_id}] {clause_id}：{bad} 个 GlobalId 不是 22 字符（共 {count} 个实例）。示例：{example}。修复：按 IfcGloballyUniqueId = STRING(22) FIXED 重新生成 GlobalId。",
+      "PASS": "[{check_id}] {clause_id}：{count} 个 IfcRoot 实例的 GlobalId 均为 22 字符。"
+    },
+    "ifc.guid_unique": {
+      "FAIL": "[{check_id}] {clause_id}：{duplicates} 个 GlobalId 重复（共 {count} 个实例）。示例：{example}。修复：为每个 IfcRoot 实例生成唯一 GlobalId。",
+      "PASS": "[{check_id}] {clause_id}：{count} 个 IfcRoot 实例的 GlobalId 互不重复。"
+    },
+    "ifc.project_correct_context": {
+      "FAIL": "[{check_id}] {clause_id}：{bad} 个 IfcProject 的 RepresentationContexts 含 IfcGeometricRepresentationSubContext（共 {count} 个）。示例：{example}。修复：项目上下文只引用非子上下文类型。",
+      "PASS": "[{check_id}] {clause_id}：{count} 个 IfcProject 的 RepresentationContexts 未含几何子上下文。"
+    },
+    "ifc.project_has_name": {
+      "FAIL": "[{check_id}] {clause_id}：{missing} 个 IfcProject 缺少 Name（共 {count} 个）。示例：{example}。修复：给每个 IfcProject 填 Name。",
+      "PASS": "[{check_id}] {clause_id}：{count} 个 IfcProject 均有 Name。"
+    },
+    "ifc.project_no_decomposition": {
+      "FAIL": "[{check_id}] {clause_id}：{bad} 个 IfcProject 被 IfcRelAggregates 分解（共 {count} 个）。示例：{example}。修复：项目不得作为分解关系的子对象。",
+      "PASS": "[{check_id}] {clause_id}：{count} 个 IfcProject 均未被 IfcRelAggregates 分解。"
+    },
+    "ifc.single_project": {
+      "FAIL": "[{check_id}] {clause_id}：文件含 {count} 个 IfcProject，违反 SIZEOF(IfcProject) <= 1。修复：只保留一个 IfcProject 实例。",
+      "PASS": "[{check_id}] {clause_id}：文件含 {count} 个 IfcProject（规则要求至多 1 个）。"
+    },
+    "ifc.spatial_decomposition": {
+      "FAIL": "[{check_id}] {clause_id}：{bad} 个空间结构元素违反 WR41（共 {count} 个）。示例：{example}。修复：每个空间结构元素恰被一个 IfcRelAggregates 分解，且父对象为 IfcProject 或空间结构元素。",
+      "PASS": "[{check_id}] {clause_id}：{count} 个空间结构元素均恰被一个 IfcRelAggregates 分解，且父对象是项目或空间结构元素。"
+    },
+    "ifc.step_encoding": {
+      "NOT_VERIFIED": "[{check_id}] {clause_id} 未判定（reason={reason}）：{detail}"
+    },
+    "ifc.unit_assignment": {
+      "FAIL": "[{check_id}] {clause_id}：{bad} 处单位类型重复或货币单位超过一个（共 {count} 个 IfcUnitAssignment）。示例：{example}。修复：同一 UnitType（USERDEFINED 除外）只保留一个单位。",
+      "PASS": "[{check_id}] {clause_id}：{count} 个 IfcUnitAssignment 内单位类型无重复，货币单位不超过一个。"
+    }
+  },
+  "defaults": {
+    "FAIL": "[{check_id}] {clause_id}（{clause_locator}）：发现与条款不符的内容。{detail}",
+    "NOT_VERIFIED": "[{check_id}] {clause_id} 未判定（reason={reason}）：{detail}",
+    "PASS": "[{check_id}] {clause_id}（{clause_locator}）：未发现与条款不符的内容。"
+  },
+  "manual_review": {
+    "NOT_VERIFIED": "[{clause_id}] 人工核查项（{clause_locator}）：{detail}"
+  }
+}

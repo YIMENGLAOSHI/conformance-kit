@@ -1,0 +1,552 @@
+{
+  "boundary": "本回执由 conformance-kit 自动生成，只记录本工具对所列条款可机器检查子集的判定；不构成认证、不构成审计结论、不构成法律意见。",
+  "command": "python -m conformance.run --kit midi-musicxml --input kits/midi-musicxml/samples/timewise.musicxml --receipt kits/midi-musicxml/expected/timewise.musicxml.receipt.json",
+  "core": {
+    "boundary": "本回执由 conformance-kit 自动生成，只记录本工具对所列条款可机器检查子集的判定；不构成认证、不构成审计结论、不构成法律意见。",
+    "catalog": {
+      "catalog_version": "1.0.0",
+      "schema": "conformance-kit/catalog/1",
+      "sha256": "8fa4a87dbe50573e3d2c0fa07aa78f6cacc8eda11afc479867cce5e3b62227e7"
+    },
+    "checks": [
+      {
+        "check_id": "MXML-M-SEMANTICS",
+        "clause_id": "MXML-M-SEMANTICS",
+        "evidence": {
+          "checklist": "人工或用专门工具确认每小节时值合计与拍号一致、声部与谱表引用正确等语义问题。",
+          "locator": "待核（超出 XSD 约束范围）",
+          "source_url": "https://www.w3.org/2021/06/musicxml40/",
+          "verification": "unverified"
+        },
+        "kind": "manual",
+        "message": "[MXML-M-SEMANTICS] 人工核查项（待核（超出 XSD 约束范围））：人工或用专门工具确认每小节时值合计与拍号一致、声部与谱表引用正确等语义问题。",
+        "reason": "manual_review",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "MXML-M-XSD-VALIDATION",
+        "clause_id": "MXML-M-XSD-VALIDATION",
+        "evidence": {
+          "checklist": "用支持 XML Schema 的校验器（如 lxml / xmlschema）对 musicxml.xsd 做完整校验；本工具只覆盖上表列出的子集。",
+          "locator": "待核（本工具未实现完整 XSD 校验）",
+          "source_url": "https://www.w3.org/2021/06/musicxml40/listings/musicxml.xsd",
+          "verification": "unverified"
+        },
+        "kind": "manual",
+        "message": "[MXML-M-XSD-VALIDATION] 人工核查项（待核（本工具未实现完整 XSD 校验））：用支持 XML Schema 的校验器（如 lxml / xmlschema）对 musicxml.xsd 做完整校验；本工具只覆盖上表列出的子集。",
+        "reason": "manual_review",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "SMF-M-SPEC-TEXT",
+        "clause_id": "SMF-M-SPEC-TEXT",
+        "evidence": {
+          "checklist": "取得 RP-001 正文后，人工核对本工具对头块、轨块、变长增量时间与元事件的解析假设，再决定是否把 SMF 检查项升级为 verified。",
+          "locator": "待核（未取得 RP-001 正文）",
+          "source_url": "https://midi.org/standard-midi-files-specification/",
+          "verification": "unverified"
+        },
+        "kind": "manual",
+        "message": "[SMF-M-SPEC-TEXT] 人工核查项（待核（未取得 RP-001 正文））：取得 RP-001 正文后，人工核对本工具对头块、轨块、变长增量时间与元事件的解析假设，再决定是否把 SMF 检查项升级为 verified。",
+        "reason": "manual_review",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "music.duration_positive",
+        "clause_id": "MXML-DURATION-POSITIVE",
+        "evidence": {
+          "bad_count": 0,
+          "value_count": 2
+        },
+        "kind": "machine",
+        "message": "[music.duration_positive] MXML-DURATION-POSITIVE（musicxml.xsd · simpleType positive-divisions）：未发现与条款不符的内容。",
+        "status": "PASS"
+      },
+      {
+        "check_id": "music.header_order",
+        "clause_id": "MXML-SCORE-HEADER-ORDER",
+        "evidence": {
+          "bad_count": 0,
+          "child_names": [
+            "work",
+            "part-list",
+            "measure"
+          ],
+          "root": "score-timewise"
+        },
+        "kind": "machine",
+        "message": "[music.header_order] MXML-SCORE-HEADER-ORDER（musicxml.xsd · xs:group name=\"score-header\"）：未发现与条款不符的内容。",
+        "status": "PASS"
+      },
+      {
+        "check_id": "music.measure_number",
+        "clause_id": "MXML-MEASURE-NUMBER",
+        "evidence": {
+          "bad_count": 0,
+          "measure_count": 1
+        },
+        "kind": "machine",
+        "message": "[music.measure_number] MXML-MEASURE-NUMBER（musicxml.xsd · attributeGroup measure-attributes）：未发现与条款不符的内容。",
+        "status": "PASS"
+      },
+      {
+        "check_id": "music.no_namespace",
+        "clause_id": "MXML-NO-NAMESPACE",
+        "evidence": {
+          "element_count": 16,
+          "namespaced_count": 0
+        },
+        "kind": "machine",
+        "message": "[music.no_namespace] MXML-NO-NAMESPACE（musicxml.xsd · xs:annotation）：未发现与条款不符的内容。",
+        "status": "PASS"
+      },
+      {
+        "check_id": "music.note_duration",
+        "clause_id": "MXML-NOTE-DURATION-REQUIRED",
+        "evidence": {
+          "bad_count": 0,
+          "note_count": 1
+        },
+        "kind": "machine",
+        "message": "[music.note_duration] MXML-NOTE-DURATION-REQUIRED（musicxml.xsd · complexType note（含文档注释））：未发现与条款不符的内容。",
+        "status": "PASS"
+      },
+      {
+        "check_id": "music.note_order",
+        "clause_id": "MXML-NOTE-ORDER",
+        "evidence": {
+          "bad_count": 0,
+          "note_count": 1
+        },
+        "kind": "machine",
+        "message": "[music.note_order] MXML-NOTE-ORDER（musicxml.xsd · complexType note）：未发现与条款不符的内容。",
+        "status": "PASS"
+      },
+      {
+        "check_id": "music.part_id",
+        "clause_id": "MXML-PART-ID",
+        "evidence": {
+          "bad_count": 0,
+          "part_count": 1,
+          "score_part_count": 1
+        },
+        "kind": "machine",
+        "message": "[music.part_id] MXML-PART-ID（musicxml.xsd · attributeGroup part-attributes / complexType score-part）：未发现与条款不符的内容。",
+        "status": "PASS"
+      },
+      {
+        "check_id": "music.part_id_reference",
+        "clause_id": "MXML-PART-ID-REFERENCE",
+        "evidence": {
+          "bad_count": 0,
+          "declared_ids": [
+            "P1"
+          ],
+          "part_count": 1
+        },
+        "kind": "machine",
+        "message": "[music.part_id_reference] MXML-PART-ID-REFERENCE（musicxml.xsd · part/@id 为 xs:IDREF，score-part/@id 为 xs:ID）：未发现与条款不符的内容。",
+        "status": "PASS"
+      },
+      {
+        "check_id": "music.part_list",
+        "clause_id": "MXML-PART-LIST-REQUIRED",
+        "evidence": {
+          "bad_count": 0,
+          "part_list_count": 1,
+          "score_part_count": 1
+        },
+        "kind": "machine",
+        "message": "[music.part_list] MXML-PART-LIST-REQUIRED（musicxml.xsd · complexType part-list）：未发现与条款不符的内容。",
+        "status": "PASS"
+      },
+      {
+        "check_id": "music.part_measures",
+        "clause_id": "MXML-PART-REQUIRED",
+        "evidence": {
+          "bad_count": 0,
+          "container_count": 1,
+          "root": "score-timewise"
+        },
+        "kind": "machine",
+        "message": "[music.part_measures] MXML-PART-REQUIRED（musicxml.xsd · 元素 score-partwise / part / measure）：未发现与条款不符的内容。",
+        "status": "PASS"
+      },
+      {
+        "check_id": "music.root_element",
+        "clause_id": "MXML-ROOT-ELEMENT",
+        "evidence": {
+          "namespace": "",
+          "root": "score-timewise"
+        },
+        "kind": "machine",
+        "message": "[music.root_element] MXML-ROOT-ELEMENT（musicxml.xsd · 全局元素 score-partwise / score-timewise）：未发现与条款不符的内容。",
+        "status": "PASS"
+      },
+      {
+        "check_id": "music.score_part_name",
+        "clause_id": "MXML-SCORE-PART-NAME",
+        "evidence": {
+          "bad_count": 0,
+          "score_part_count": 1
+        },
+        "kind": "machine",
+        "message": "[music.score_part_name] MXML-SCORE-PART-NAME（musicxml.xsd · complexType score-part）：未发现与条款不符的内容。",
+        "status": "PASS"
+      },
+      {
+        "check_id": "music.smf_division",
+        "clause_id": "SMF-DIVISION",
+        "kind": "machine",
+        "message": "[music.smf_division] SMF-DIVISION 未判定（reason=not_applicable）：输入类型为 musicxml，本检查项只适用于 smf",
+        "reason": "not_applicable",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "music.smf_end_of_track",
+        "clause_id": "SMF-END-OF-TRACK",
+        "kind": "machine",
+        "message": "[music.smf_end_of_track] SMF-END-OF-TRACK 未判定（reason=not_applicable）：输入类型为 musicxml，本检查项只适用于 smf",
+        "reason": "not_applicable",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "music.smf_header",
+        "clause_id": "SMF-HEADER-CHUNK",
+        "kind": "machine",
+        "message": "[music.smf_header] SMF-HEADER-CHUNK 未判定（reason=not_applicable）：输入类型为 musicxml，本检查项只适用于 smf",
+        "reason": "not_applicable",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "music.smf_tracks",
+        "clause_id": "SMF-TRACK-CHUNK",
+        "kind": "machine",
+        "message": "[music.smf_tracks] SMF-TRACK-CHUNK 未判定（reason=not_applicable）：输入类型为 musicxml，本检查项只适用于 smf",
+        "reason": "not_applicable",
+        "status": "NOT_VERIFIED"
+      }
+    ],
+    "clauses": [
+      {
+        "domain_id": "music",
+        "id": "MXML-DURATION-POSITIVE",
+        "kind": "machine",
+        "locator": "musicxml.xsd · simpleType positive-divisions",
+        "quote": "The positive-divisions type restricts divisions values to positive numbers.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://www.w3.org/2021/06/musicxml40/listings/musicxml.xsd",
+        "standard_id": "musicxml-4.0",
+        "title": "duration 与 divisions 必须为正",
+        "verification": "verified"
+      },
+      {
+        "checklist": "人工或用专门工具确认每小节时值合计与拍号一致、声部与谱表引用正确等语义问题。",
+        "domain_id": "music",
+        "id": "MXML-M-SEMANTICS",
+        "kind": "manual",
+        "locator": "待核（超出 XSD 约束范围）",
+        "quote_status": "not_retrieved",
+        "source_url": "https://www.w3.org/2021/06/musicxml40/",
+        "standard_id": "musicxml-4.0",
+        "title": "音乐语义一致性",
+        "verification": "unverified"
+      },
+      {
+        "checklist": "用支持 XML Schema 的校验器（如 lxml / xmlschema）对 musicxml.xsd 做完整校验；本工具只覆盖上表列出的子集。",
+        "domain_id": "music",
+        "id": "MXML-M-XSD-VALIDATION",
+        "kind": "manual",
+        "locator": "待核（本工具未实现完整 XSD 校验）",
+        "quote_status": "not_retrieved",
+        "source_url": "https://www.w3.org/2021/06/musicxml40/listings/musicxml.xsd",
+        "standard_id": "musicxml-4.0",
+        "title": "完整 XSD 校验",
+        "verification": "unverified"
+      },
+      {
+        "domain_id": "music",
+        "id": "MXML-MEASURE-NUMBER",
+        "kind": "machine",
+        "locator": "musicxml.xsd · attributeGroup measure-attributes",
+        "quote": "Measures have a required number attribute (going from partwise to timewise, measures are grouped via the number).",
+        "retrieved": "2026-12-15",
+        "source_url": "https://www.w3.org/2021/06/musicxml40/listings/musicxml.xsd",
+        "standard_id": "musicxml-4.0",
+        "title": "measure 的 number 属性必需",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "music",
+        "id": "MXML-NO-NAMESPACE",
+        "kind": "machine",
+        "locator": "musicxml.xsd · xs:annotation",
+        "quote": "The MusicXML 4.0 DTD has no namespace, so for compatibility the MusicXML 4.0 XSD has no namespace either.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://www.w3.org/2021/06/musicxml40/listings/musicxml.xsd",
+        "standard_id": "musicxml-4.0",
+        "title": "MusicXML 4.0 XSD 无命名空间",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "music",
+        "id": "MXML-NOTE-DURATION-REQUIRED",
+        "kind": "machine",
+        "locator": "musicxml.xsd · complexType note（含文档注释）",
+        "quote": "Thus grace notes do not have a <duration> element. Cue notes have a <duration> element, as do <forward> elements, but no <tie> elements.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://www.w3.org/2021/06/musicxml40/listings/musicxml.xsd",
+        "standard_id": "musicxml-4.0",
+        "title": "非 grace 音符必须有 duration，grace 音符不得有 duration",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "music",
+        "id": "MXML-NOTE-ORDER",
+        "kind": "machine",
+        "locator": "musicxml.xsd · complexType note",
+        "note": "本工具按 XSD 序列检查子元素相对顺序：chord?、(pitch|unpitched|rest)、duration、tie*、instrument*、footnote?、level?、voice?、type?、dot*、accidental*、time-modification?、stem?、notehead?、notehead-text?、staff?、beam*、notations*、lyric*、play?、listen?。",
+        "quote": "<xs:sequence> <xs:choice> ... <xs:group ref=\"full-note\"/> <xs:group ref=\"duration\"/> ...",
+        "retrieved": "2026-12-15",
+        "source_url": "https://www.w3.org/2021/06/musicxml40/listings/musicxml.xsd",
+        "standard_id": "musicxml-4.0",
+        "title": "note 子元素顺序",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "music",
+        "id": "MXML-PART-ID",
+        "kind": "machine",
+        "locator": "musicxml.xsd · attributeGroup part-attributes / complexType score-part",
+        "quote": "<xs:attribute name=\"id\" type=\"xs:IDREF\" use=\"required\">",
+        "retrieved": "2026-12-15",
+        "source_url": "https://www.w3.org/2021/06/musicxml40/listings/musicxml.xsd",
+        "standard_id": "musicxml-4.0",
+        "title": "part/@id 与 score-part/@id 必需",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "music",
+        "id": "MXML-PART-ID-REFERENCE",
+        "kind": "machine",
+        "locator": "musicxml.xsd · part/@id 为 xs:IDREF，score-part/@id 为 xs:ID",
+        "quote": "<xs:attribute name=\"id\" type=\"xs:ID\" use=\"required\">",
+        "retrieved": "2026-12-15",
+        "source_url": "https://www.w3.org/2021/06/musicxml40/listings/musicxml.xsd",
+        "standard_id": "musicxml-4.0",
+        "title": "part/@id 必须解析到 score-part/@id",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "music",
+        "id": "MXML-PART-LIST-REQUIRED",
+        "kind": "machine",
+        "locator": "musicxml.xsd · complexType part-list",
+        "quote": "There must be at least one score-part, combined as desired with part-group elements that indicate braces and brackets.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://www.w3.org/2021/06/musicxml40/listings/musicxml.xsd",
+        "standard_id": "musicxml-4.0",
+        "title": "part-list 必需且至少一个 score-part",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "music",
+        "id": "MXML-PART-REQUIRED",
+        "kind": "machine",
+        "locator": "musicxml.xsd · 元素 score-partwise / part / measure",
+        "quote": "<xs:element name=\"part\" maxOccurs=\"unbounded\"> ... <xs:element name=\"measure\" maxOccurs=\"unbounded\">",
+        "retrieved": "2026-12-15",
+        "source_url": "https://www.w3.org/2021/06/musicxml40/listings/musicxml.xsd",
+        "standard_id": "musicxml-4.0",
+        "title": "score-partwise 至少一个 part，每个 part 至少一个 measure",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "music",
+        "id": "MXML-ROOT-ELEMENT",
+        "kind": "machine",
+        "locator": "musicxml.xsd · 全局元素 score-partwise / score-timewise",
+        "quote": "The <score-partwise> element is the root element for a partwise MusicXML score. It includes score header information followed by a series of <part> elements with <measure> elements inside.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://www.w3.org/2021/06/musicxml40/listings/musicxml.xsd",
+        "standard_id": "musicxml-4.0",
+        "title": "文档根元素",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "music",
+        "id": "MXML-SCORE-HEADER-ORDER",
+        "kind": "machine",
+        "locator": "musicxml.xsd · xs:group name=\"score-header\"",
+        "note": "序列为 work?、movement-number?、movement-title?、identification?、defaults?、credit*、part-list。",
+        "quote": "The score-header group contains basic score metadata about the work and movement, score-wide defaults for layout and fonts, credits that appear on the first or following pages, and the part list.",
+        "retrieved": "2026-12-15",
+        "source_url": "https://www.w3.org/2021/06/musicxml40/listings/musicxml.xsd",
+        "standard_id": "musicxml-4.0",
+        "title": "score-header 组的内容顺序",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "music",
+        "id": "MXML-SCORE-PART-NAME",
+        "kind": "machine",
+        "locator": "musicxml.xsd · complexType score-part",
+        "quote": "<xs:element name=\"part-name\" type=\"part-name\">",
+        "retrieved": "2026-12-15",
+        "source_url": "https://www.w3.org/2021/06/musicxml40/listings/musicxml.xsd",
+        "standard_id": "musicxml-4.0",
+        "title": "score-part 必须有 part-name",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "music",
+        "id": "SMF-DIVISION",
+        "kind": "machine",
+        "locator": "待核（未取得 RP-001 正文，条款号未核）",
+        "quote_status": "not_retrieved",
+        "source_url": "https://midi.org/standard-midi-files-specification/",
+        "standard_id": "midi-smf-1.0",
+        "title": "时间分辨率字段",
+        "verification": "unverified"
+      },
+      {
+        "domain_id": "music",
+        "id": "SMF-END-OF-TRACK",
+        "kind": "machine",
+        "locator": "待核（未取得 RP-001 正文，条款号未核）",
+        "quote_status": "not_retrieved",
+        "source_url": "https://midi.org/standard-midi-files-specification/",
+        "standard_id": "midi-smf-1.0",
+        "title": "轨尾标记",
+        "verification": "unverified"
+      },
+      {
+        "domain_id": "music",
+        "id": "SMF-HEADER-CHUNK",
+        "kind": "machine",
+        "locator": "待核（未取得 RP-001 正文，条款号未核）",
+        "quote_status": "not_retrieved",
+        "source_url": "https://midi.org/standard-midi-files-specification/",
+        "standard_id": "midi-smf-1.0",
+        "title": "头块结构",
+        "verification": "unverified"
+      },
+      {
+        "checklist": "取得 RP-001 正文后，人工核对本工具对头块、轨块、变长增量时间与元事件的解析假设，再决定是否把 SMF 检查项升级为 verified。",
+        "domain_id": "music",
+        "id": "SMF-M-SPEC-TEXT",
+        "kind": "manual",
+        "locator": "待核（未取得 RP-001 正文）",
+        "quote_status": "not_retrieved",
+        "source_url": "https://midi.org/standard-midi-files-specification/",
+        "standard_id": "midi-smf-1.0",
+        "title": "对照 RP-001 原文核对本工具的解析假设",
+        "verification": "unverified"
+      },
+      {
+        "domain_id": "music",
+        "id": "SMF-TRACK-CHUNK",
+        "kind": "machine",
+        "locator": "待核（未取得 RP-001 正文，条款号未核）",
+        "quote_status": "not_retrieved",
+        "source_url": "https://midi.org/standard-midi-files-specification/",
+        "standard_id": "midi-smf-1.0",
+        "title": "轨块结构",
+        "verification": "unverified"
+      }
+    ],
+    "disclosures": [
+      "MusicXML 检查只覆盖 MusicXML 4.0 XSD 的已列子集，不等于完整 XSD 校验。",
+      "SMF（RP-001）正文未取得，四个 SMF 检查项一律 NOT_VERIFIED，只输出观测值；对 .mid 的解析依赖未核的结构假设。",
+      "音乐语义（时值合计、谱号与调号一致性等）不在本工具判定范围内。",
+      "NOT_VERIFIED 既不等于通过也不等于不通过；reason 字段说明未判定的原因。",
+      "core 不含时间戳与路径，core_sha256 可由同一输入重算复现；时间戳、路径与命令行只在外层信封。",
+      "本工具对条款「可机器检查子集」的解释是本仓解释，不是标准原文的等价形式化。"
+    ],
+    "engine": {
+      "name": "conformance-kit",
+      "version": "0.1.0"
+    },
+    "evidence": {
+      "attestation": {
+        "kind": "machine_receipt",
+        "mock": false
+      },
+      "ceiling": "machine_checked",
+      "level": "executed",
+      "note": "level 只描述本工具本次运行的可声称强度；synthetic 输入与仅含 NOT_VERIFIED 的运行上限为 executed。本回执不是 evidence-schema 记录，升级为记录时须另补 machineCheck 字段。",
+      "scale_ref": "evidence-schema · mappings/levels.json（五级科学证据量表）",
+      "synthetic_input": true
+    },
+    "input": {
+      "bytes": 562,
+      "meta": {
+        "artifact_kind": "musicxml",
+        "note": "合成夹具：score-timewise 文档，用于验证 timewise 分支。",
+        "synthetic": true
+      },
+      "name": "timewise.musicxml",
+      "sha256": "f9c762079d0b3d6a4a5f7bfc49100871f9069eb0e953cc89733e1fafd6a85ad9",
+      "synthetic": true
+    },
+    "kit": {
+      "artifact_kind": "musicxml",
+      "id": "midi-musicxml",
+      "version": "0.1.0"
+    },
+    "standards": [
+      {
+        "domain_id": "music",
+        "id": "midi-smf-1.0",
+        "name": "Standard MIDI Files 1.0（RP-001）",
+        "normative_status": "industry_specification",
+        "notes": [
+          "midi.org 条目页可公开访问，但规范 PDF 需加入 MIDI Association 才能下载，且本环境的 Google Drive 链接不可达，因此没有任何条款原文被核对。",
+          "公开的二手转述（例如 FOLDOC 镜像、课程讲义）存在，但本仓不据二手转述给出 PASS/FAIL。"
+        ],
+        "publisher": "The MIDI Association",
+        "retrieved": "2026-12-15",
+        "scope": "带时间戳的 MIDI 数据交换文件格式；本目录只登记条目页与公开说明，条款级原文未取得。",
+        "source_urls": [
+          "https://midi.org/standard-midi-files-specification/"
+        ],
+        "status": "published",
+        "verification": "unverified",
+        "version": "RP-001 v1.0（文件名标注 96-1-4）"
+      },
+      {
+        "domain_id": "music",
+        "id": "musicxml-4.0",
+        "name": "MusicXML 4.0",
+        "normative_status": "community_specification",
+        "notes": [
+          "规范页自述：It is not a W3C Standard nor is it on the W3C Standards Track。",
+          "本仓钉版的 XSD 副本取自 w3c/musicxml 仓库 gh-pages 分支 schema/musicxml.xsd，sha256 为 4ff8897da018229286deca9ae4f6d34a45bf80bef3616fd985cb22d5c82db211。"
+        ],
+        "publisher": "W3C Music Notation Community Group",
+        "retrieved": "2026-12-15",
+        "scope": "数字乐谱交换格式；本目录引用 MusicXML 4.0 XSD（musicxml.xsd）中的元素、属性与内容模型。",
+        "source_urls": [
+          "https://www.w3.org/2021/06/musicxml40/",
+          "https://www.w3.org/2021/06/musicxml40/listings/musicxml.xsd"
+        ],
+        "status": "published",
+        "verification": "verified",
+        "version": "4.0（Final Community Group Report, 2021-06-01）"
+      }
+    ],
+    "summary": {
+      "fail": 0,
+      "machine_checks": 16,
+      "manual_checks": 3,
+      "not_verified": 7,
+      "pass": 12,
+      "total": 19
+    }
+  },
+  "core_sha256": "aa96d9a4ab48f0f76a41d394bd23363278218e3a4478810719052f0b5fffd0ad",
+  "cwd": ".",
+  "generated_at": "1970-01-01T00:00:00Z",
+  "input_path": "kits/midi-musicxml/samples/timewise.musicxml",
+  "schema": "conformance-kit/receipt/1"
+}

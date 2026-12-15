@@ -1,0 +1,1980 @@
+{
+  "counts": {
+    "manual_clauses": 27,
+    "sample_not_verified_findings": 232,
+    "unverified_clauses": 17
+  },
+  "manual_clauses": [
+    {
+      "checklist": "人工确认风险管理文档覆盖患者安全、数据完整性与产品质量。",
+      "clause_id": "A11-M-1-RISK-MANAGEMENT",
+      "domain_id": "pharma",
+      "locator": "Annex 11 §1",
+      "standard_id": "eu-gmp-annex11"
+    },
+    {
+      "checklist": "人工确认系统与配置变更按既定程序受控。",
+      "clause_id": "A11-M-10-CHANGE-MGMT",
+      "domain_id": "pharma",
+      "locator": "Annex 11 §10",
+      "standard_id": "eu-gmp-annex11"
+    },
+    {
+      "checklist": "人工确认定期评估记录。",
+      "clause_id": "A11-M-11-PERIODIC-EVAL",
+      "domain_id": "pharma",
+      "locator": "Annex 11 §11",
+      "standard_id": "eu-gmp-annex11"
+    },
+    {
+      "checklist": "人工确认归档数据的可访问性、可读性与完整性检查记录。",
+      "clause_id": "A11-M-17-ARCHIVING",
+      "domain_id": "pharma",
+      "locator": "Annex 11 §17",
+      "standard_id": "eu-gmp-annex11"
+    },
+    {
+      "checklist": "人工确认备份是原始记录的真实副本、在保留期内安全保存，且包含元数据。",
+      "clause_id": "FDA-DI-M-Q1e-BACKUP",
+      "domain_id": "pharma",
+      "locator": "Q1.e",
+      "standard_id": "fda-di-guidance-2018"
+    },
+    {
+      "checklist": "人工确认审计轨迹审核由记录审核责任人执行。",
+      "clause_id": "FDA-DI-M-Q7-WHO-REVIEWS",
+      "domain_id": "pharma",
+      "locator": "Q7",
+      "standard_id": "fda-di-guidance-2018"
+    },
+    {
+      "checklist": "人工确认审计轨迹审核频率与法规要求或风险评估一致。",
+      "clause_id": "FDA-DI-M-Q8-FREQUENCY",
+      "domain_id": "pharma",
+      "locator": "Q8",
+      "standard_id": "fda-di-guidance-2018"
+    },
+    {
+      "checklist": "人工确认电子副本保留原始记录的内容、含义与全部元数据。",
+      "clause_id": "FDA-DI-M-Q9-TRUE-COPY",
+      "domain_id": "pharma",
+      "locator": "Q9",
+      "standard_id": "fda-di-guidance-2018"
+    },
+    {
+      "checklist": "人工或用专门工具确认几何、属性集与构件语义正确；本工具不做几何校验。",
+      "clause_id": "IFC4-M-GEOMETRY-SEMANTICS",
+      "domain_id": "bim",
+      "locator": "待核（超出 EXPRESS 可机器检查子集）",
+      "standard_id": "ifc4-add2-tc1"
+    },
+    {
+      "checklist": "人工确认 IfcProject → IfcSite → IfcBuilding → IfcBuildingStorey 的分解层级与项目实际空间结构一致；本工具只检查 EXPRESS 的 WR41，不检查概念模板约定。",
+      "clause_id": "IFC4-M-SPATIAL-CHAIN",
+      "domain_id": "bim",
+      "locator": "待核（IFC4 概念模板 Spatial Decomposition 的规范页在本环境不可达）",
+      "standard_id": "ifc4-add2-tc1"
+    },
+    {
+      "checklist": "人工确认头段声明的 ViewDefinition / MVD 与文件实际包含的实体集合相符。",
+      "clause_id": "IFC4-M-VIEW-DEFINITION",
+      "domain_id": "bim",
+      "locator": "待核（IFC4 MVD 与 FILE_DESCRIPTION 语义的规范页在本环境不可达）",
+      "standard_id": "ifc4-add2-tc1"
+    },
+    {
+      "checklist": "人工对照 ISO 10303-21 正文确认头段实体（FILE_DESCRIPTION / FILE_NAME / FILE_SCHEMA）与数据段结构完整、顺序正确。",
+      "clause_id": "ISO10303-21-M-HEADER",
+      "domain_id": "bim",
+      "locator": "待核（未取得正文）",
+      "standard_id": "iso-10303-21"
+    },
+    {
+      "checklist": "人工确认项目是否定义了信息的交换、记录、版本与组织方式，以及各参与方的职责；具体条款号与术语待核。",
+      "clause_id": "ISO19650-1-M-FRAMEWORK",
+      "domain_id": "bim",
+      "locator": "待核（条款号未核；仅核到公开摘要）",
+      "standard_id": "iso-19650-1-2018"
+    },
+    {
+      "checklist": "人工确认信息管理安排覆盖资产全生命周期（摘要：applicable to the whole life cycle of any built asset）。",
+      "clause_id": "ISO19650-1-M-LIFECYCLE",
+      "domain_id": "bim",
+      "locator": "待核（条款号未核；仅核到公开摘要）",
+      "standard_id": "iso-19650-1-2018"
+    },
+    {
+      "checklist": "人工确认信息容器的命名规则、状态与版本记录符合项目约定；本工具包 v0.1 不对该项做任何机器判定。",
+      "clause_id": "ISO19650-2-M-CONTAINER-METADATA",
+      "domain_id": "bim",
+      "locator": "待核（条款号与术语未核；本仓不据此给出 PASS/FAIL）",
+      "standard_id": "iso-19650-2-2018"
+    },
+    {
+      "checklist": "人工确认交付阶段的信息管理过程与每次信息交换的责任、时点与验收要求已定义并被遵循；具体条款号待核。",
+      "clause_id": "ISO19650-2-M-PROCESS",
+      "domain_id": "bim",
+      "locator": "待核（条款号未核；仅核到公开摘要）",
+      "standard_id": "iso-19650-2-2018"
+    },
+    {
+      "checklist": "人工或用专门工具确认每小节时值合计与拍号一致、声部与谱表引用正确等语义问题。",
+      "clause_id": "MXML-M-SEMANTICS",
+      "domain_id": "music",
+      "locator": "待核（超出 XSD 约束范围）",
+      "standard_id": "musicxml-4.0"
+    },
+    {
+      "checklist": "用支持 XML Schema 的校验器（如 lxml / xmlschema）对 musicxml.xsd 做完整校验；本工具只覆盖上表列出的子集。",
+      "clause_id": "MXML-M-XSD-VALIDATION",
+      "domain_id": "music",
+      "locator": "待核（本工具未实现完整 XSD 校验）",
+      "standard_id": "musicxml-4.0"
+    },
+    {
+      "checklist": "人工确认系统是否按流程强制步骤与事件顺序；本工具无法从记录级卡片判定。",
+      "clause_id": "P11-M-11.10f-SEQUENCING",
+      "domain_id": "pharma",
+      "locator": "21 CFR 11.10(f)",
+      "standard_id": "us-21cfr11"
+    },
+    {
+      "checklist": "人工确认数据输入来源的有效性检查机制。",
+      "clause_id": "P11-M-11.10h-DEVICE",
+      "domain_id": "pharma",
+      "locator": "21 CFR 11.10(h)",
+      "standard_id": "us-21cfr11"
+    },
+    {
+      "checklist": "人工确认相关人员的教育、培训与经验记录。",
+      "clause_id": "P11-M-11.10i-TRAINING",
+      "domain_id": "pharma",
+      "locator": "21 CFR 11.10(i)",
+      "standard_id": "us-21cfr11"
+    },
+    {
+      "checklist": "人工确认书面政策存在且被执行。",
+      "clause_id": "P11-M-11.10j-POLICIES",
+      "domain_id": "pharma",
+      "locator": "21 CFR 11.10(j)",
+      "standard_id": "us-21cfr11"
+    },
+    {
+      "checklist": "人工确认系统文档的分发、访问、使用与修订控制。",
+      "clause_id": "P11-M-11.10k-DOC-CONTROL",
+      "domain_id": "pharma",
+      "locator": "21 CFR 11.10(k)",
+      "standard_id": "us-21cfr11"
+    },
+    {
+      "checklist": "人工确认年度评估记录与书面程序。",
+      "clause_id": "P211-M-211.180e-ANNUAL-REVIEW",
+      "domain_id": "pharma",
+      "locator": "21 CFR 211.180(e)",
+      "standard_id": "us-21cfr211"
+    },
+    {
+      "checklist": "人工确认通报程序与记录。",
+      "clause_id": "P211-M-211.180f-NOTIFICATION",
+      "domain_id": "pharma",
+      "locator": "21 CFR 211.180(f)",
+      "standard_id": "us-21cfr211"
+    },
+    {
+      "checklist": "人工确认设备校准/检查程序与书面记录。",
+      "clause_id": "P211-M-211.68a-CALIBRATION",
+      "domain_id": "pharma",
+      "locator": "21 CFR 211.68(a)",
+      "standard_id": "us-21cfr211"
+    },
+    {
+      "checklist": "取得 RP-001 正文后，人工核对本工具对头块、轨块、变长增量时间与元事件的解析假设，再决定是否把 SMF 检查项升级为 verified。",
+      "clause_id": "SMF-M-SPEC-TEXT",
+      "domain_id": "music",
+      "locator": "待核（未取得 RP-001 正文）",
+      "standard_id": "midi-smf-1.0"
+    }
+  ],
+  "note": "由 tools/build_tables.py 生成；未验证项不等于通过，也不等于不通过。",
+  "sample_not_verified_findings": [
+    {
+      "check_id": "A11-M-1-RISK-MANAGEMENT",
+      "clause_id": "A11-M-1-RISK-MANAGEMENT",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "A11-M-10-CHANGE-MGMT",
+      "clause_id": "A11-M-10-CHANGE-MGMT",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "A11-M-11-PERIODIC-EVAL",
+      "clause_id": "A11-M-11-PERIODIC-EVAL",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "A11-M-17-ARCHIVING",
+      "clause_id": "A11-M-17-ARCHIVING",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "FDA-DI-M-Q1e-BACKUP",
+      "clause_id": "FDA-DI-M-Q1e-BACKUP",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "FDA-DI-M-Q7-WHO-REVIEWS",
+      "clause_id": "FDA-DI-M-Q7-WHO-REVIEWS",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "FDA-DI-M-Q8-FREQUENCY",
+      "clause_id": "FDA-DI-M-Q8-FREQUENCY",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "FDA-DI-M-Q9-TRUE-COPY",
+      "clause_id": "FDA-DI-M-Q9-TRUE-COPY",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "P11-M-11.10f-SEQUENCING",
+      "clause_id": "P11-M-11.10f-SEQUENCING",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "P11-M-11.10h-DEVICE",
+      "clause_id": "P11-M-11.10h-DEVICE",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "P11-M-11.10i-TRAINING",
+      "clause_id": "P11-M-11.10i-TRAINING",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "P11-M-11.10j-POLICIES",
+      "clause_id": "P11-M-11.10j-POLICIES",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "P11-M-11.10k-DOC-CONTROL",
+      "clause_id": "P11-M-11.10k-DOC-CONTROL",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "P211-M-211.180e-ANNUAL-REVIEW",
+      "clause_id": "P211-M-211.180e-ANNUAL-REVIEW",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "P211-M-211.180f-NOTIFICATION",
+      "clause_id": "P211-M-211.180f-NOTIFICATION",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "P211-M-211.68a-CALIBRATION",
+      "clause_id": "P211-M-211.68a-CALIBRATION",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "gxp.a11_accuracy_check",
+      "clause_id": "A11-6-ACCURACY-CHECK",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "gxp.a11_audit_reason",
+      "clause_id": "A11-9-AUDIT-TRAIL-REASON",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "gxp.a11_audit_review",
+      "clause_id": "A11-9-AUDIT-TRAIL-REVIEW",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "gxp.a11_backup",
+      "clause_id": "A11-7.2-BACKUP",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "gxp.a11_builtin_checks",
+      "clause_id": "A11-5-BUILT-IN-CHECKS",
+      "kit": "gxp-data-integrity",
+      "reason": "not_applicable",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "gxp.a11_change_control",
+      "clause_id": "A11-4.2-CHANGE-CONTROL-DEVIATIONS",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "gxp.a11_operator_identity",
+      "clause_id": "A11-12.4-OPERATOR-IDENTITY",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "gxp.a11_security",
+      "clause_id": "A11-12.1-SECURITY",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "gxp.a11_sig_link",
+      "clause_id": "A11-14b-SIGNATURE-LINK",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "gxp.a11_sig_time",
+      "clause_id": "A11-14c-SIGNATURE-TIME",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "gxp.a11_storage",
+      "clause_id": "A11-7.1-STORAGE",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "gxp.a11_validation_doc",
+      "clause_id": "A11-4.1-VALIDATION-DOC",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "gxp.fda_audit_trail_def",
+      "clause_id": "FDA-DI-Q1c-AUDIT-TRAIL-DEF",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "gxp.p11_access",
+      "clause_id": "P11-11.10d-ACCESS",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "gxp.p11_audit_retention",
+      "clause_id": "P11-11.10e-AUDIT-RETENTION",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "gxp.p11_audit_trail",
+      "clause_id": "P11-11.10e-AUDIT-TRAIL",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "gxp.p11_authority",
+      "clause_id": "P11-11.10g-AUTHORITY",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "gxp.p11_copies",
+      "clause_id": "P11-11.10b-COPIES",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "gxp.p11_retrieval",
+      "clause_id": "P11-11.10c-RETENTION",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "gxp.p11_sig_datetime",
+      "clause_id": "P11-11.50a2-DATETIME",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "gxp.p11_sig_linking",
+      "clause_id": "P11-11.70-LINKING",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "gxp.p11_sig_meaning",
+      "clause_id": "P11-11.50a3-MEANING",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "gxp.p11_sig_name",
+      "clause_id": "P11-11.50a1-NAME",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "gxp.p11_validation",
+      "clause_id": "P11-11.10a-VALIDATION",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "gxp.p211_authorized_changes",
+      "clause_id": "P211-211.68b-AUTHORIZED-CHANGES",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "gxp.p211_availability",
+      "clause_id": "P211-211.180c-AVAILABILITY",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "gxp.p211_backup",
+      "clause_id": "P211-211.68b-BACKUP",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "gxp.p211_io_verification",
+      "clause_id": "P211-211.68b-IO-VERIFICATION",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "gxp.p211_original_or_copy",
+      "clause_id": "P211-211.180d-ORIGINAL-OR-TRUE-COPY",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "gxp.p211_retention",
+      "clause_id": "P211-211.180a-RETENTION",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "check_id": "A11-M-1-RISK-MANAGEMENT",
+      "clause_id": "A11-M-1-RISK-MANAGEMENT",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_ok.json"
+    },
+    {
+      "check_id": "A11-M-10-CHANGE-MGMT",
+      "clause_id": "A11-M-10-CHANGE-MGMT",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_ok.json"
+    },
+    {
+      "check_id": "A11-M-11-PERIODIC-EVAL",
+      "clause_id": "A11-M-11-PERIODIC-EVAL",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_ok.json"
+    },
+    {
+      "check_id": "A11-M-17-ARCHIVING",
+      "clause_id": "A11-M-17-ARCHIVING",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_ok.json"
+    },
+    {
+      "check_id": "FDA-DI-M-Q1e-BACKUP",
+      "clause_id": "FDA-DI-M-Q1e-BACKUP",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_ok.json"
+    },
+    {
+      "check_id": "FDA-DI-M-Q7-WHO-REVIEWS",
+      "clause_id": "FDA-DI-M-Q7-WHO-REVIEWS",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_ok.json"
+    },
+    {
+      "check_id": "FDA-DI-M-Q8-FREQUENCY",
+      "clause_id": "FDA-DI-M-Q8-FREQUENCY",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_ok.json"
+    },
+    {
+      "check_id": "FDA-DI-M-Q9-TRUE-COPY",
+      "clause_id": "FDA-DI-M-Q9-TRUE-COPY",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_ok.json"
+    },
+    {
+      "check_id": "P11-M-11.10f-SEQUENCING",
+      "clause_id": "P11-M-11.10f-SEQUENCING",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_ok.json"
+    },
+    {
+      "check_id": "P11-M-11.10h-DEVICE",
+      "clause_id": "P11-M-11.10h-DEVICE",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_ok.json"
+    },
+    {
+      "check_id": "P11-M-11.10i-TRAINING",
+      "clause_id": "P11-M-11.10i-TRAINING",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_ok.json"
+    },
+    {
+      "check_id": "P11-M-11.10j-POLICIES",
+      "clause_id": "P11-M-11.10j-POLICIES",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_ok.json"
+    },
+    {
+      "check_id": "P11-M-11.10k-DOC-CONTROL",
+      "clause_id": "P11-M-11.10k-DOC-CONTROL",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_ok.json"
+    },
+    {
+      "check_id": "P211-M-211.180e-ANNUAL-REVIEW",
+      "clause_id": "P211-M-211.180e-ANNUAL-REVIEW",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_ok.json"
+    },
+    {
+      "check_id": "P211-M-211.180f-NOTIFICATION",
+      "clause_id": "P211-M-211.180f-NOTIFICATION",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_ok.json"
+    },
+    {
+      "check_id": "P211-M-211.68a-CALIBRATION",
+      "clause_id": "P211-M-211.68a-CALIBRATION",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_ok.json"
+    },
+    {
+      "check_id": "A11-M-1-RISK-MANAGEMENT",
+      "clause_id": "A11-M-1-RISK-MANAGEMENT",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "A11-M-10-CHANGE-MGMT",
+      "clause_id": "A11-M-10-CHANGE-MGMT",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "A11-M-11-PERIODIC-EVAL",
+      "clause_id": "A11-M-11-PERIODIC-EVAL",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "A11-M-17-ARCHIVING",
+      "clause_id": "A11-M-17-ARCHIVING",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "FDA-DI-M-Q1e-BACKUP",
+      "clause_id": "FDA-DI-M-Q1e-BACKUP",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "FDA-DI-M-Q7-WHO-REVIEWS",
+      "clause_id": "FDA-DI-M-Q7-WHO-REVIEWS",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "FDA-DI-M-Q8-FREQUENCY",
+      "clause_id": "FDA-DI-M-Q8-FREQUENCY",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "FDA-DI-M-Q9-TRUE-COPY",
+      "clause_id": "FDA-DI-M-Q9-TRUE-COPY",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "P11-M-11.10f-SEQUENCING",
+      "clause_id": "P11-M-11.10f-SEQUENCING",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "P11-M-11.10h-DEVICE",
+      "clause_id": "P11-M-11.10h-DEVICE",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "P11-M-11.10i-TRAINING",
+      "clause_id": "P11-M-11.10i-TRAINING",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "P11-M-11.10j-POLICIES",
+      "clause_id": "P11-M-11.10j-POLICIES",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "P11-M-11.10k-DOC-CONTROL",
+      "clause_id": "P11-M-11.10k-DOC-CONTROL",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "P211-M-211.180e-ANNUAL-REVIEW",
+      "clause_id": "P211-M-211.180e-ANNUAL-REVIEW",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "P211-M-211.180f-NOTIFICATION",
+      "clause_id": "P211-M-211.180f-NOTIFICATION",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "P211-M-211.68a-CALIBRATION",
+      "clause_id": "P211-M-211.68a-CALIBRATION",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "gxp.a11_accuracy_check",
+      "clause_id": "A11-6-ACCURACY-CHECK",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "gxp.a11_audit_reason",
+      "clause_id": "A11-9-AUDIT-TRAIL-REASON",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "gxp.a11_audit_review",
+      "clause_id": "A11-9-AUDIT-TRAIL-REVIEW",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "gxp.a11_backup",
+      "clause_id": "A11-7.2-BACKUP",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "gxp.a11_builtin_checks",
+      "clause_id": "A11-5-BUILT-IN-CHECKS",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "gxp.a11_change_control",
+      "clause_id": "A11-4.2-CHANGE-CONTROL-DEVIATIONS",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "gxp.a11_operator_identity",
+      "clause_id": "A11-12.4-OPERATOR-IDENTITY",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "gxp.a11_security",
+      "clause_id": "A11-12.1-SECURITY",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "gxp.a11_sig_link",
+      "clause_id": "A11-14b-SIGNATURE-LINK",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "gxp.a11_sig_time",
+      "clause_id": "A11-14c-SIGNATURE-TIME",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "gxp.a11_storage",
+      "clause_id": "A11-7.1-STORAGE",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "gxp.a11_validation_doc",
+      "clause_id": "A11-4.1-VALIDATION-DOC",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "gxp.fda_audit_trail_def",
+      "clause_id": "FDA-DI-Q1c-AUDIT-TRAIL-DEF",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "gxp.p11_access",
+      "clause_id": "P11-11.10d-ACCESS",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "gxp.p11_audit_retention",
+      "clause_id": "P11-11.10e-AUDIT-RETENTION",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "gxp.p11_audit_trail",
+      "clause_id": "P11-11.10e-AUDIT-TRAIL",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "gxp.p11_authority",
+      "clause_id": "P11-11.10g-AUTHORITY",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "gxp.p11_copies",
+      "clause_id": "P11-11.10b-COPIES",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "gxp.p11_retrieval",
+      "clause_id": "P11-11.10c-RETENTION",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "gxp.p11_sig_datetime",
+      "clause_id": "P11-11.50a2-DATETIME",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "gxp.p11_sig_linking",
+      "clause_id": "P11-11.70-LINKING",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "gxp.p11_sig_meaning",
+      "clause_id": "P11-11.50a3-MEANING",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "gxp.p11_sig_name",
+      "clause_id": "P11-11.50a1-NAME",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "gxp.p11_validation",
+      "clause_id": "P11-11.10a-VALIDATION",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "gxp.p211_authorized_changes",
+      "clause_id": "P211-211.68b-AUTHORIZED-CHANGES",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "gxp.p211_availability",
+      "clause_id": "P211-211.180c-AVAILABILITY",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "gxp.p211_backup",
+      "clause_id": "P211-211.68b-BACKUP",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "gxp.p211_io_verification",
+      "clause_id": "P211-211.68b-IO-VERIFICATION",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "gxp.p211_original_or_copy",
+      "clause_id": "P211-211.180d-ORIGINAL-OR-TRUE-COPY",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "gxp.p211_retention",
+      "clause_id": "P211-211.180a-RETENTION",
+      "kit": "gxp-data-integrity",
+      "reason": "input_missing",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "check_id": "A11-M-1-RISK-MANAGEMENT",
+      "clause_id": "A11-M-1-RISK-MANAGEMENT",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_violations.json"
+    },
+    {
+      "check_id": "A11-M-10-CHANGE-MGMT",
+      "clause_id": "A11-M-10-CHANGE-MGMT",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_violations.json"
+    },
+    {
+      "check_id": "A11-M-11-PERIODIC-EVAL",
+      "clause_id": "A11-M-11-PERIODIC-EVAL",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_violations.json"
+    },
+    {
+      "check_id": "A11-M-17-ARCHIVING",
+      "clause_id": "A11-M-17-ARCHIVING",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_violations.json"
+    },
+    {
+      "check_id": "FDA-DI-M-Q1e-BACKUP",
+      "clause_id": "FDA-DI-M-Q1e-BACKUP",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_violations.json"
+    },
+    {
+      "check_id": "FDA-DI-M-Q7-WHO-REVIEWS",
+      "clause_id": "FDA-DI-M-Q7-WHO-REVIEWS",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_violations.json"
+    },
+    {
+      "check_id": "FDA-DI-M-Q8-FREQUENCY",
+      "clause_id": "FDA-DI-M-Q8-FREQUENCY",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_violations.json"
+    },
+    {
+      "check_id": "FDA-DI-M-Q9-TRUE-COPY",
+      "clause_id": "FDA-DI-M-Q9-TRUE-COPY",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_violations.json"
+    },
+    {
+      "check_id": "P11-M-11.10f-SEQUENCING",
+      "clause_id": "P11-M-11.10f-SEQUENCING",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_violations.json"
+    },
+    {
+      "check_id": "P11-M-11.10h-DEVICE",
+      "clause_id": "P11-M-11.10h-DEVICE",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_violations.json"
+    },
+    {
+      "check_id": "P11-M-11.10i-TRAINING",
+      "clause_id": "P11-M-11.10i-TRAINING",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_violations.json"
+    },
+    {
+      "check_id": "P11-M-11.10j-POLICIES",
+      "clause_id": "P11-M-11.10j-POLICIES",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_violations.json"
+    },
+    {
+      "check_id": "P11-M-11.10k-DOC-CONTROL",
+      "clause_id": "P11-M-11.10k-DOC-CONTROL",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_violations.json"
+    },
+    {
+      "check_id": "P211-M-211.180e-ANNUAL-REVIEW",
+      "clause_id": "P211-M-211.180e-ANNUAL-REVIEW",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_violations.json"
+    },
+    {
+      "check_id": "P211-M-211.180f-NOTIFICATION",
+      "clause_id": "P211-M-211.180f-NOTIFICATION",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_violations.json"
+    },
+    {
+      "check_id": "P211-M-211.68a-CALIBRATION",
+      "clause_id": "P211-M-211.68a-CALIBRATION",
+      "kit": "gxp-data-integrity",
+      "reason": "manual_review",
+      "sample": "card_violations.json"
+    },
+    {
+      "check_id": "IFC4-M-GEOMETRY-SEMANTICS",
+      "clause_id": "IFC4-M-GEOMETRY-SEMANTICS",
+      "kit": "ifc-iso19650",
+      "reason": "manual_review",
+      "sample": "minimal_ok.ifc"
+    },
+    {
+      "check_id": "IFC4-M-SPATIAL-CHAIN",
+      "clause_id": "IFC4-M-SPATIAL-CHAIN",
+      "kit": "ifc-iso19650",
+      "reason": "manual_review",
+      "sample": "minimal_ok.ifc"
+    },
+    {
+      "check_id": "IFC4-M-VIEW-DEFINITION",
+      "clause_id": "IFC4-M-VIEW-DEFINITION",
+      "kit": "ifc-iso19650",
+      "reason": "manual_review",
+      "sample": "minimal_ok.ifc"
+    },
+    {
+      "check_id": "ISO10303-21-M-HEADER",
+      "clause_id": "ISO10303-21-M-HEADER",
+      "kit": "ifc-iso19650",
+      "reason": "manual_review",
+      "sample": "minimal_ok.ifc"
+    },
+    {
+      "check_id": "ISO19650-1-M-FRAMEWORK",
+      "clause_id": "ISO19650-1-M-FRAMEWORK",
+      "kit": "ifc-iso19650",
+      "reason": "manual_review",
+      "sample": "minimal_ok.ifc"
+    },
+    {
+      "check_id": "ISO19650-1-M-LIFECYCLE",
+      "clause_id": "ISO19650-1-M-LIFECYCLE",
+      "kit": "ifc-iso19650",
+      "reason": "manual_review",
+      "sample": "minimal_ok.ifc"
+    },
+    {
+      "check_id": "ISO19650-2-M-CONTAINER-METADATA",
+      "clause_id": "ISO19650-2-M-CONTAINER-METADATA",
+      "kit": "ifc-iso19650",
+      "reason": "manual_review",
+      "sample": "minimal_ok.ifc"
+    },
+    {
+      "check_id": "ISO19650-2-M-PROCESS",
+      "clause_id": "ISO19650-2-M-PROCESS",
+      "kit": "ifc-iso19650",
+      "reason": "manual_review",
+      "sample": "minimal_ok.ifc"
+    },
+    {
+      "check_id": "ifc.guid_charset",
+      "clause_id": "IFC4-GUID-CHARSET",
+      "kit": "ifc-iso19650",
+      "reason": "clause_unverified",
+      "sample": "minimal_ok.ifc"
+    },
+    {
+      "check_id": "ifc.step_encoding",
+      "clause_id": "ISO10303-21-CLEAR-TEXT",
+      "kit": "ifc-iso19650",
+      "reason": "clause_unverified",
+      "sample": "minimal_ok.ifc"
+    },
+    {
+      "check_id": "IFC4-M-GEOMETRY-SEMANTICS",
+      "clause_id": "IFC4-M-GEOMETRY-SEMANTICS",
+      "kit": "ifc-iso19650",
+      "reason": "manual_review",
+      "sample": "team_ai_revit_mecha_room.ifc"
+    },
+    {
+      "check_id": "IFC4-M-SPATIAL-CHAIN",
+      "clause_id": "IFC4-M-SPATIAL-CHAIN",
+      "kit": "ifc-iso19650",
+      "reason": "manual_review",
+      "sample": "team_ai_revit_mecha_room.ifc"
+    },
+    {
+      "check_id": "IFC4-M-VIEW-DEFINITION",
+      "clause_id": "IFC4-M-VIEW-DEFINITION",
+      "kit": "ifc-iso19650",
+      "reason": "manual_review",
+      "sample": "team_ai_revit_mecha_room.ifc"
+    },
+    {
+      "check_id": "ISO10303-21-M-HEADER",
+      "clause_id": "ISO10303-21-M-HEADER",
+      "kit": "ifc-iso19650",
+      "reason": "manual_review",
+      "sample": "team_ai_revit_mecha_room.ifc"
+    },
+    {
+      "check_id": "ISO19650-1-M-FRAMEWORK",
+      "clause_id": "ISO19650-1-M-FRAMEWORK",
+      "kit": "ifc-iso19650",
+      "reason": "manual_review",
+      "sample": "team_ai_revit_mecha_room.ifc"
+    },
+    {
+      "check_id": "ISO19650-1-M-LIFECYCLE",
+      "clause_id": "ISO19650-1-M-LIFECYCLE",
+      "kit": "ifc-iso19650",
+      "reason": "manual_review",
+      "sample": "team_ai_revit_mecha_room.ifc"
+    },
+    {
+      "check_id": "ISO19650-2-M-CONTAINER-METADATA",
+      "clause_id": "ISO19650-2-M-CONTAINER-METADATA",
+      "kit": "ifc-iso19650",
+      "reason": "manual_review",
+      "sample": "team_ai_revit_mecha_room.ifc"
+    },
+    {
+      "check_id": "ISO19650-2-M-PROCESS",
+      "clause_id": "ISO19650-2-M-PROCESS",
+      "kit": "ifc-iso19650",
+      "reason": "manual_review",
+      "sample": "team_ai_revit_mecha_room.ifc"
+    },
+    {
+      "check_id": "ifc.guid_charset",
+      "clause_id": "IFC4-GUID-CHARSET",
+      "kit": "ifc-iso19650",
+      "reason": "clause_unverified",
+      "sample": "team_ai_revit_mecha_room.ifc"
+    },
+    {
+      "check_id": "ifc.step_encoding",
+      "clause_id": "ISO10303-21-CLEAR-TEXT",
+      "kit": "ifc-iso19650",
+      "reason": "clause_unverified",
+      "sample": "team_ai_revit_mecha_room.ifc"
+    },
+    {
+      "check_id": "IFC4-M-GEOMETRY-SEMANTICS",
+      "clause_id": "IFC4-M-GEOMETRY-SEMANTICS",
+      "kit": "ifc-iso19650",
+      "reason": "manual_review",
+      "sample": "unsupported_ifc4x3.ifc"
+    },
+    {
+      "check_id": "IFC4-M-SPATIAL-CHAIN",
+      "clause_id": "IFC4-M-SPATIAL-CHAIN",
+      "kit": "ifc-iso19650",
+      "reason": "manual_review",
+      "sample": "unsupported_ifc4x3.ifc"
+    },
+    {
+      "check_id": "IFC4-M-VIEW-DEFINITION",
+      "clause_id": "IFC4-M-VIEW-DEFINITION",
+      "kit": "ifc-iso19650",
+      "reason": "manual_review",
+      "sample": "unsupported_ifc4x3.ifc"
+    },
+    {
+      "check_id": "ISO10303-21-M-HEADER",
+      "clause_id": "ISO10303-21-M-HEADER",
+      "kit": "ifc-iso19650",
+      "reason": "manual_review",
+      "sample": "unsupported_ifc4x3.ifc"
+    },
+    {
+      "check_id": "ISO19650-1-M-FRAMEWORK",
+      "clause_id": "ISO19650-1-M-FRAMEWORK",
+      "kit": "ifc-iso19650",
+      "reason": "manual_review",
+      "sample": "unsupported_ifc4x3.ifc"
+    },
+    {
+      "check_id": "ISO19650-1-M-LIFECYCLE",
+      "clause_id": "ISO19650-1-M-LIFECYCLE",
+      "kit": "ifc-iso19650",
+      "reason": "manual_review",
+      "sample": "unsupported_ifc4x3.ifc"
+    },
+    {
+      "check_id": "ISO19650-2-M-CONTAINER-METADATA",
+      "clause_id": "ISO19650-2-M-CONTAINER-METADATA",
+      "kit": "ifc-iso19650",
+      "reason": "manual_review",
+      "sample": "unsupported_ifc4x3.ifc"
+    },
+    {
+      "check_id": "ISO19650-2-M-PROCESS",
+      "clause_id": "ISO19650-2-M-PROCESS",
+      "kit": "ifc-iso19650",
+      "reason": "manual_review",
+      "sample": "unsupported_ifc4x3.ifc"
+    },
+    {
+      "check_id": "ifc.aggregate_no_self_reference",
+      "clause_id": "IFC4-AGGREGATE-NO-SELF-REFERENCE",
+      "kit": "ifc-iso19650",
+      "reason": "unsupported",
+      "sample": "unsupported_ifc4x3.ifc"
+    },
+    {
+      "check_id": "ifc.context_north2d",
+      "clause_id": "IFC4-CONTEXT-NORTH2D",
+      "kit": "ifc-iso19650",
+      "reason": "unsupported",
+      "sample": "unsupported_ifc4x3.ifc"
+    },
+    {
+      "check_id": "ifc.context_same_wcs",
+      "clause_id": "IFC4-CONTEXT-SAME-WCS",
+      "kit": "ifc-iso19650",
+      "reason": "unsupported",
+      "sample": "unsupported_ifc4x3.ifc"
+    },
+    {
+      "check_id": "ifc.guid_charset",
+      "clause_id": "IFC4-GUID-CHARSET",
+      "kit": "ifc-iso19650",
+      "reason": "unsupported",
+      "sample": "unsupported_ifc4x3.ifc"
+    },
+    {
+      "check_id": "ifc.guid_length",
+      "clause_id": "IFC4-GUID-LENGTH",
+      "kit": "ifc-iso19650",
+      "reason": "unsupported",
+      "sample": "unsupported_ifc4x3.ifc"
+    },
+    {
+      "check_id": "ifc.guid_unique",
+      "clause_id": "IFC4-GUID-UNIQUE",
+      "kit": "ifc-iso19650",
+      "reason": "unsupported",
+      "sample": "unsupported_ifc4x3.ifc"
+    },
+    {
+      "check_id": "ifc.project_correct_context",
+      "clause_id": "IFC4-PROJECT-CORRECT-CONTEXT",
+      "kit": "ifc-iso19650",
+      "reason": "unsupported",
+      "sample": "unsupported_ifc4x3.ifc"
+    },
+    {
+      "check_id": "ifc.project_has_name",
+      "clause_id": "IFC4-PROJECT-HAS-NAME",
+      "kit": "ifc-iso19650",
+      "reason": "unsupported",
+      "sample": "unsupported_ifc4x3.ifc"
+    },
+    {
+      "check_id": "ifc.project_no_decomposition",
+      "clause_id": "IFC4-PROJECT-NO-DECOMPOSITION",
+      "kit": "ifc-iso19650",
+      "reason": "unsupported",
+      "sample": "unsupported_ifc4x3.ifc"
+    },
+    {
+      "check_id": "ifc.single_project",
+      "clause_id": "IFC4-SINGLE-PROJECT",
+      "kit": "ifc-iso19650",
+      "reason": "unsupported",
+      "sample": "unsupported_ifc4x3.ifc"
+    },
+    {
+      "check_id": "ifc.spatial_decomposition",
+      "clause_id": "IFC4-SPATIAL-DECOMPOSITION-WR41",
+      "kit": "ifc-iso19650",
+      "reason": "unsupported",
+      "sample": "unsupported_ifc4x3.ifc"
+    },
+    {
+      "check_id": "ifc.step_encoding",
+      "clause_id": "ISO10303-21-CLEAR-TEXT",
+      "kit": "ifc-iso19650",
+      "reason": "clause_unverified",
+      "sample": "unsupported_ifc4x3.ifc"
+    },
+    {
+      "check_id": "ifc.unit_assignment",
+      "clause_id": "IFC4-UNIT-ASSIGNMENT-WR01",
+      "kit": "ifc-iso19650",
+      "reason": "unsupported",
+      "sample": "unsupported_ifc4x3.ifc"
+    },
+    {
+      "check_id": "IFC4-M-GEOMETRY-SEMANTICS",
+      "clause_id": "IFC4-M-GEOMETRY-SEMANTICS",
+      "kit": "ifc-iso19650",
+      "reason": "manual_review",
+      "sample": "violations.ifc"
+    },
+    {
+      "check_id": "IFC4-M-SPATIAL-CHAIN",
+      "clause_id": "IFC4-M-SPATIAL-CHAIN",
+      "kit": "ifc-iso19650",
+      "reason": "manual_review",
+      "sample": "violations.ifc"
+    },
+    {
+      "check_id": "IFC4-M-VIEW-DEFINITION",
+      "clause_id": "IFC4-M-VIEW-DEFINITION",
+      "kit": "ifc-iso19650",
+      "reason": "manual_review",
+      "sample": "violations.ifc"
+    },
+    {
+      "check_id": "ISO10303-21-M-HEADER",
+      "clause_id": "ISO10303-21-M-HEADER",
+      "kit": "ifc-iso19650",
+      "reason": "manual_review",
+      "sample": "violations.ifc"
+    },
+    {
+      "check_id": "ISO19650-1-M-FRAMEWORK",
+      "clause_id": "ISO19650-1-M-FRAMEWORK",
+      "kit": "ifc-iso19650",
+      "reason": "manual_review",
+      "sample": "violations.ifc"
+    },
+    {
+      "check_id": "ISO19650-1-M-LIFECYCLE",
+      "clause_id": "ISO19650-1-M-LIFECYCLE",
+      "kit": "ifc-iso19650",
+      "reason": "manual_review",
+      "sample": "violations.ifc"
+    },
+    {
+      "check_id": "ISO19650-2-M-CONTAINER-METADATA",
+      "clause_id": "ISO19650-2-M-CONTAINER-METADATA",
+      "kit": "ifc-iso19650",
+      "reason": "manual_review",
+      "sample": "violations.ifc"
+    },
+    {
+      "check_id": "ISO19650-2-M-PROCESS",
+      "clause_id": "ISO19650-2-M-PROCESS",
+      "kit": "ifc-iso19650",
+      "reason": "manual_review",
+      "sample": "violations.ifc"
+    },
+    {
+      "check_id": "ifc.guid_charset",
+      "clause_id": "IFC4-GUID-CHARSET",
+      "kit": "ifc-iso19650",
+      "reason": "clause_unverified",
+      "sample": "violations.ifc"
+    },
+    {
+      "check_id": "ifc.step_encoding",
+      "clause_id": "ISO10303-21-CLEAR-TEXT",
+      "kit": "ifc-iso19650",
+      "reason": "clause_unverified",
+      "sample": "violations.ifc"
+    },
+    {
+      "check_id": "MXML-M-SEMANTICS",
+      "clause_id": "MXML-M-SEMANTICS",
+      "kit": "midi-musicxml",
+      "reason": "manual_review",
+      "sample": "bad_root.xml"
+    },
+    {
+      "check_id": "MXML-M-XSD-VALIDATION",
+      "clause_id": "MXML-M-XSD-VALIDATION",
+      "kit": "midi-musicxml",
+      "reason": "manual_review",
+      "sample": "bad_root.xml"
+    },
+    {
+      "check_id": "SMF-M-SPEC-TEXT",
+      "clause_id": "SMF-M-SPEC-TEXT",
+      "kit": "midi-musicxml",
+      "reason": "manual_review",
+      "sample": "bad_root.xml"
+    },
+    {
+      "check_id": "music.duration_positive",
+      "clause_id": "MXML-DURATION-POSITIVE",
+      "kit": "midi-musicxml",
+      "reason": "input_missing",
+      "sample": "bad_root.xml"
+    },
+    {
+      "check_id": "music.header_order",
+      "clause_id": "MXML-SCORE-HEADER-ORDER",
+      "kit": "midi-musicxml",
+      "reason": "input_missing",
+      "sample": "bad_root.xml"
+    },
+    {
+      "check_id": "music.measure_number",
+      "clause_id": "MXML-MEASURE-NUMBER",
+      "kit": "midi-musicxml",
+      "reason": "input_missing",
+      "sample": "bad_root.xml"
+    },
+    {
+      "check_id": "music.note_duration",
+      "clause_id": "MXML-NOTE-DURATION-REQUIRED",
+      "kit": "midi-musicxml",
+      "reason": "input_missing",
+      "sample": "bad_root.xml"
+    },
+    {
+      "check_id": "music.note_order",
+      "clause_id": "MXML-NOTE-ORDER",
+      "kit": "midi-musicxml",
+      "reason": "input_missing",
+      "sample": "bad_root.xml"
+    },
+    {
+      "check_id": "music.part_id",
+      "clause_id": "MXML-PART-ID",
+      "kit": "midi-musicxml",
+      "reason": "input_missing",
+      "sample": "bad_root.xml"
+    },
+    {
+      "check_id": "music.part_id_reference",
+      "clause_id": "MXML-PART-ID-REFERENCE",
+      "kit": "midi-musicxml",
+      "reason": "input_missing",
+      "sample": "bad_root.xml"
+    },
+    {
+      "check_id": "music.part_list",
+      "clause_id": "MXML-PART-LIST-REQUIRED",
+      "kit": "midi-musicxml",
+      "reason": "input_missing",
+      "sample": "bad_root.xml"
+    },
+    {
+      "check_id": "music.part_measures",
+      "clause_id": "MXML-PART-REQUIRED",
+      "kit": "midi-musicxml",
+      "reason": "input_missing",
+      "sample": "bad_root.xml"
+    },
+    {
+      "check_id": "music.score_part_name",
+      "clause_id": "MXML-SCORE-PART-NAME",
+      "kit": "midi-musicxml",
+      "reason": "input_missing",
+      "sample": "bad_root.xml"
+    },
+    {
+      "check_id": "music.smf_division",
+      "clause_id": "SMF-DIVISION",
+      "kit": "midi-musicxml",
+      "reason": "not_applicable",
+      "sample": "bad_root.xml"
+    },
+    {
+      "check_id": "music.smf_end_of_track",
+      "clause_id": "SMF-END-OF-TRACK",
+      "kit": "midi-musicxml",
+      "reason": "not_applicable",
+      "sample": "bad_root.xml"
+    },
+    {
+      "check_id": "music.smf_header",
+      "clause_id": "SMF-HEADER-CHUNK",
+      "kit": "midi-musicxml",
+      "reason": "not_applicable",
+      "sample": "bad_root.xml"
+    },
+    {
+      "check_id": "music.smf_tracks",
+      "clause_id": "SMF-TRACK-CHUNK",
+      "kit": "midi-musicxml",
+      "reason": "not_applicable",
+      "sample": "bad_root.xml"
+    },
+    {
+      "check_id": "MXML-M-SEMANTICS",
+      "clause_id": "MXML-M-SEMANTICS",
+      "kit": "midi-musicxml",
+      "reason": "manual_review",
+      "sample": "minimal_ok.musicxml"
+    },
+    {
+      "check_id": "MXML-M-XSD-VALIDATION",
+      "clause_id": "MXML-M-XSD-VALIDATION",
+      "kit": "midi-musicxml",
+      "reason": "manual_review",
+      "sample": "minimal_ok.musicxml"
+    },
+    {
+      "check_id": "SMF-M-SPEC-TEXT",
+      "clause_id": "SMF-M-SPEC-TEXT",
+      "kit": "midi-musicxml",
+      "reason": "manual_review",
+      "sample": "minimal_ok.musicxml"
+    },
+    {
+      "check_id": "music.smf_division",
+      "clause_id": "SMF-DIVISION",
+      "kit": "midi-musicxml",
+      "reason": "not_applicable",
+      "sample": "minimal_ok.musicxml"
+    },
+    {
+      "check_id": "music.smf_end_of_track",
+      "clause_id": "SMF-END-OF-TRACK",
+      "kit": "midi-musicxml",
+      "reason": "not_applicable",
+      "sample": "minimal_ok.musicxml"
+    },
+    {
+      "check_id": "music.smf_header",
+      "clause_id": "SMF-HEADER-CHUNK",
+      "kit": "midi-musicxml",
+      "reason": "not_applicable",
+      "sample": "minimal_ok.musicxml"
+    },
+    {
+      "check_id": "music.smf_tracks",
+      "clause_id": "SMF-TRACK-CHUNK",
+      "kit": "midi-musicxml",
+      "reason": "not_applicable",
+      "sample": "minimal_ok.musicxml"
+    },
+    {
+      "check_id": "MXML-M-SEMANTICS",
+      "clause_id": "MXML-M-SEMANTICS",
+      "kit": "midi-musicxml",
+      "reason": "manual_review",
+      "sample": "team_score_bian.mid"
+    },
+    {
+      "check_id": "MXML-M-XSD-VALIDATION",
+      "clause_id": "MXML-M-XSD-VALIDATION",
+      "kit": "midi-musicxml",
+      "reason": "manual_review",
+      "sample": "team_score_bian.mid"
+    },
+    {
+      "check_id": "SMF-M-SPEC-TEXT",
+      "clause_id": "SMF-M-SPEC-TEXT",
+      "kit": "midi-musicxml",
+      "reason": "manual_review",
+      "sample": "team_score_bian.mid"
+    },
+    {
+      "check_id": "music.duration_positive",
+      "clause_id": "MXML-DURATION-POSITIVE",
+      "kit": "midi-musicxml",
+      "reason": "not_applicable",
+      "sample": "team_score_bian.mid"
+    },
+    {
+      "check_id": "music.header_order",
+      "clause_id": "MXML-SCORE-HEADER-ORDER",
+      "kit": "midi-musicxml",
+      "reason": "not_applicable",
+      "sample": "team_score_bian.mid"
+    },
+    {
+      "check_id": "music.measure_number",
+      "clause_id": "MXML-MEASURE-NUMBER",
+      "kit": "midi-musicxml",
+      "reason": "not_applicable",
+      "sample": "team_score_bian.mid"
+    },
+    {
+      "check_id": "music.no_namespace",
+      "clause_id": "MXML-NO-NAMESPACE",
+      "kit": "midi-musicxml",
+      "reason": "not_applicable",
+      "sample": "team_score_bian.mid"
+    },
+    {
+      "check_id": "music.note_duration",
+      "clause_id": "MXML-NOTE-DURATION-REQUIRED",
+      "kit": "midi-musicxml",
+      "reason": "not_applicable",
+      "sample": "team_score_bian.mid"
+    },
+    {
+      "check_id": "music.note_order",
+      "clause_id": "MXML-NOTE-ORDER",
+      "kit": "midi-musicxml",
+      "reason": "not_applicable",
+      "sample": "team_score_bian.mid"
+    },
+    {
+      "check_id": "music.part_id",
+      "clause_id": "MXML-PART-ID",
+      "kit": "midi-musicxml",
+      "reason": "not_applicable",
+      "sample": "team_score_bian.mid"
+    },
+    {
+      "check_id": "music.part_id_reference",
+      "clause_id": "MXML-PART-ID-REFERENCE",
+      "kit": "midi-musicxml",
+      "reason": "not_applicable",
+      "sample": "team_score_bian.mid"
+    },
+    {
+      "check_id": "music.part_list",
+      "clause_id": "MXML-PART-LIST-REQUIRED",
+      "kit": "midi-musicxml",
+      "reason": "not_applicable",
+      "sample": "team_score_bian.mid"
+    },
+    {
+      "check_id": "music.part_measures",
+      "clause_id": "MXML-PART-REQUIRED",
+      "kit": "midi-musicxml",
+      "reason": "not_applicable",
+      "sample": "team_score_bian.mid"
+    },
+    {
+      "check_id": "music.root_element",
+      "clause_id": "MXML-ROOT-ELEMENT",
+      "kit": "midi-musicxml",
+      "reason": "not_applicable",
+      "sample": "team_score_bian.mid"
+    },
+    {
+      "check_id": "music.score_part_name",
+      "clause_id": "MXML-SCORE-PART-NAME",
+      "kit": "midi-musicxml",
+      "reason": "not_applicable",
+      "sample": "team_score_bian.mid"
+    },
+    {
+      "check_id": "music.smf_division",
+      "clause_id": "SMF-DIVISION",
+      "kit": "midi-musicxml",
+      "reason": "clause_unverified",
+      "sample": "team_score_bian.mid"
+    },
+    {
+      "check_id": "music.smf_end_of_track",
+      "clause_id": "SMF-END-OF-TRACK",
+      "kit": "midi-musicxml",
+      "reason": "clause_unverified",
+      "sample": "team_score_bian.mid"
+    },
+    {
+      "check_id": "music.smf_header",
+      "clause_id": "SMF-HEADER-CHUNK",
+      "kit": "midi-musicxml",
+      "reason": "clause_unverified",
+      "sample": "team_score_bian.mid"
+    },
+    {
+      "check_id": "music.smf_tracks",
+      "clause_id": "SMF-TRACK-CHUNK",
+      "kit": "midi-musicxml",
+      "reason": "clause_unverified",
+      "sample": "team_score_bian.mid"
+    },
+    {
+      "check_id": "MXML-M-SEMANTICS",
+      "clause_id": "MXML-M-SEMANTICS",
+      "kit": "midi-musicxml",
+      "reason": "manual_review",
+      "sample": "timewise.musicxml"
+    },
+    {
+      "check_id": "MXML-M-XSD-VALIDATION",
+      "clause_id": "MXML-M-XSD-VALIDATION",
+      "kit": "midi-musicxml",
+      "reason": "manual_review",
+      "sample": "timewise.musicxml"
+    },
+    {
+      "check_id": "SMF-M-SPEC-TEXT",
+      "clause_id": "SMF-M-SPEC-TEXT",
+      "kit": "midi-musicxml",
+      "reason": "manual_review",
+      "sample": "timewise.musicxml"
+    },
+    {
+      "check_id": "music.smf_division",
+      "clause_id": "SMF-DIVISION",
+      "kit": "midi-musicxml",
+      "reason": "not_applicable",
+      "sample": "timewise.musicxml"
+    },
+    {
+      "check_id": "music.smf_end_of_track",
+      "clause_id": "SMF-END-OF-TRACK",
+      "kit": "midi-musicxml",
+      "reason": "not_applicable",
+      "sample": "timewise.musicxml"
+    },
+    {
+      "check_id": "music.smf_header",
+      "clause_id": "SMF-HEADER-CHUNK",
+      "kit": "midi-musicxml",
+      "reason": "not_applicable",
+      "sample": "timewise.musicxml"
+    },
+    {
+      "check_id": "music.smf_tracks",
+      "clause_id": "SMF-TRACK-CHUNK",
+      "kit": "midi-musicxml",
+      "reason": "not_applicable",
+      "sample": "timewise.musicxml"
+    },
+    {
+      "check_id": "MXML-M-SEMANTICS",
+      "clause_id": "MXML-M-SEMANTICS",
+      "kit": "midi-musicxml",
+      "reason": "manual_review",
+      "sample": "violations.musicxml"
+    },
+    {
+      "check_id": "MXML-M-XSD-VALIDATION",
+      "clause_id": "MXML-M-XSD-VALIDATION",
+      "kit": "midi-musicxml",
+      "reason": "manual_review",
+      "sample": "violations.musicxml"
+    },
+    {
+      "check_id": "SMF-M-SPEC-TEXT",
+      "clause_id": "SMF-M-SPEC-TEXT",
+      "kit": "midi-musicxml",
+      "reason": "manual_review",
+      "sample": "violations.musicxml"
+    },
+    {
+      "check_id": "music.smf_division",
+      "clause_id": "SMF-DIVISION",
+      "kit": "midi-musicxml",
+      "reason": "not_applicable",
+      "sample": "violations.musicxml"
+    },
+    {
+      "check_id": "music.smf_end_of_track",
+      "clause_id": "SMF-END-OF-TRACK",
+      "kit": "midi-musicxml",
+      "reason": "not_applicable",
+      "sample": "violations.musicxml"
+    },
+    {
+      "check_id": "music.smf_header",
+      "clause_id": "SMF-HEADER-CHUNK",
+      "kit": "midi-musicxml",
+      "reason": "not_applicable",
+      "sample": "violations.musicxml"
+    },
+    {
+      "check_id": "music.smf_tracks",
+      "clause_id": "SMF-TRACK-CHUNK",
+      "kit": "midi-musicxml",
+      "reason": "not_applicable",
+      "sample": "violations.musicxml"
+    }
+  ],
+  "unverified_clauses": [
+    {
+      "clause_id": "IFC4-GUID-CHARSET",
+      "domain_id": "bim",
+      "kind": "machine",
+      "locator": "待核（IFC4 文档 IfcGloballyUniqueId 定义页在本环境不可达；EXPRESS 只规定定长 22，未规定字符集）",
+      "source_url": "https://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/link/ifcgloballyuniqueid.htm",
+      "standard_id": "ifc4-add2-tc1",
+      "verification": "unverified"
+    },
+    {
+      "clause_id": "IFC4-M-GEOMETRY-SEMANTICS",
+      "domain_id": "bim",
+      "kind": "manual",
+      "locator": "待核（超出 EXPRESS 可机器检查子集）",
+      "source_url": "https://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/",
+      "standard_id": "ifc4-add2-tc1",
+      "verification": "unverified"
+    },
+    {
+      "clause_id": "IFC4-M-SPATIAL-CHAIN",
+      "domain_id": "bim",
+      "kind": "manual",
+      "locator": "待核（IFC4 概念模板 Spatial Decomposition 的规范页在本环境不可达）",
+      "source_url": "https://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/",
+      "standard_id": "ifc4-add2-tc1",
+      "verification": "unverified"
+    },
+    {
+      "clause_id": "IFC4-M-VIEW-DEFINITION",
+      "domain_id": "bim",
+      "kind": "manual",
+      "locator": "待核（IFC4 MVD 与 FILE_DESCRIPTION 语义的规范页在本环境不可达）",
+      "source_url": "https://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/",
+      "standard_id": "ifc4-add2-tc1",
+      "verification": "unverified"
+    },
+    {
+      "clause_id": "ISO10303-21-CLEAR-TEXT",
+      "domain_id": "bim",
+      "kind": "machine",
+      "locator": "待核（未取得任何版本正文，条款号未核）",
+      "source_url": "https://www.iso.org/standard/20580.html",
+      "standard_id": "iso-10303-21",
+      "verification": "unverified"
+    },
+    {
+      "clause_id": "ISO10303-21-M-HEADER",
+      "domain_id": "bim",
+      "kind": "manual",
+      "locator": "待核（未取得正文）",
+      "source_url": "https://www.iso.org/standard/20580.html",
+      "standard_id": "iso-10303-21",
+      "verification": "unverified"
+    },
+    {
+      "clause_id": "ISO19650-1-M-FRAMEWORK",
+      "domain_id": "bim",
+      "kind": "manual",
+      "locator": "待核（条款号未核；仅核到公开摘要）",
+      "source_url": "https://www.iso.org/standard/68078.html",
+      "standard_id": "iso-19650-1-2018",
+      "verification": "unverified"
+    },
+    {
+      "clause_id": "ISO19650-1-M-LIFECYCLE",
+      "domain_id": "bim",
+      "kind": "manual",
+      "locator": "待核（条款号未核；仅核到公开摘要）",
+      "source_url": "https://www.iso.org/standard/68078.html",
+      "standard_id": "iso-19650-1-2018",
+      "verification": "unverified"
+    },
+    {
+      "clause_id": "ISO19650-2-M-CONTAINER-METADATA",
+      "domain_id": "bim",
+      "kind": "manual",
+      "locator": "待核（条款号与术语未核；本仓不据此给出 PASS/FAIL）",
+      "source_url": "https://www.iso.org/standard/68080.html",
+      "standard_id": "iso-19650-2-2018",
+      "verification": "unverified"
+    },
+    {
+      "clause_id": "ISO19650-2-M-PROCESS",
+      "domain_id": "bim",
+      "kind": "manual",
+      "locator": "待核（条款号未核；仅核到公开摘要）",
+      "source_url": "https://www.iso.org/standard/68080.html",
+      "standard_id": "iso-19650-2-2018",
+      "verification": "unverified"
+    },
+    {
+      "clause_id": "MXML-M-SEMANTICS",
+      "domain_id": "music",
+      "kind": "manual",
+      "locator": "待核（超出 XSD 约束范围）",
+      "source_url": "https://www.w3.org/2021/06/musicxml40/",
+      "standard_id": "musicxml-4.0",
+      "verification": "unverified"
+    },
+    {
+      "clause_id": "MXML-M-XSD-VALIDATION",
+      "domain_id": "music",
+      "kind": "manual",
+      "locator": "待核（本工具未实现完整 XSD 校验）",
+      "source_url": "https://www.w3.org/2021/06/musicxml40/listings/musicxml.xsd",
+      "standard_id": "musicxml-4.0",
+      "verification": "unverified"
+    },
+    {
+      "clause_id": "SMF-DIVISION",
+      "domain_id": "music",
+      "kind": "machine",
+      "locator": "待核（未取得 RP-001 正文，条款号未核）",
+      "source_url": "https://midi.org/standard-midi-files-specification/",
+      "standard_id": "midi-smf-1.0",
+      "verification": "unverified"
+    },
+    {
+      "clause_id": "SMF-END-OF-TRACK",
+      "domain_id": "music",
+      "kind": "machine",
+      "locator": "待核（未取得 RP-001 正文，条款号未核）",
+      "source_url": "https://midi.org/standard-midi-files-specification/",
+      "standard_id": "midi-smf-1.0",
+      "verification": "unverified"
+    },
+    {
+      "clause_id": "SMF-HEADER-CHUNK",
+      "domain_id": "music",
+      "kind": "machine",
+      "locator": "待核（未取得 RP-001 正文，条款号未核）",
+      "source_url": "https://midi.org/standard-midi-files-specification/",
+      "standard_id": "midi-smf-1.0",
+      "verification": "unverified"
+    },
+    {
+      "clause_id": "SMF-M-SPEC-TEXT",
+      "domain_id": "music",
+      "kind": "manual",
+      "locator": "待核（未取得 RP-001 正文）",
+      "source_url": "https://midi.org/standard-midi-files-specification/",
+      "standard_id": "midi-smf-1.0",
+      "verification": "unverified"
+    },
+    {
+      "clause_id": "SMF-TRACK-CHUNK",
+      "domain_id": "music",
+      "kind": "machine",
+      "locator": "待核（未取得 RP-001 正文，条款号未核）",
+      "source_url": "https://midi.org/standard-midi-files-specification/",
+      "standard_id": "midi-smf-1.0",
+      "verification": "unverified"
+    }
+  ]
+}

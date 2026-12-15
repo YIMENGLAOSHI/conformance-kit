@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<score-partwise xmlns="http://example.invalid/musicxml" version="4.0">
+  <identification>
+    <creator type="composer">conformance-kit fixtures</creator>
+  </identification>
+  <work>
+    <work-title>Violations</work-title>
+  </work>
+  <part id="P1">
+    <measure>
+      <attributes>
+        <divisions>0</divisions>
+      </attributes>
+      <note>
+        <pitch>
+          <step>C</step>
+          <octave>4</octave>
+        </pitch>
+        <type>quarter</type>
+        <duration>0</duration>
+      </note>
+      <note>
+        <grace/>
+        <pitch>
+          <step>D</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>1</duration>
+      </note>
+    </measure>
+  </part>
+  <part-list>
+    <score-part id="P1">
+      <part-abbreviation>M.</part-abbreviation>
+    </score-part>
+  </part-list>
+  <part id="P2">
+  </part>
+</score-partwise>

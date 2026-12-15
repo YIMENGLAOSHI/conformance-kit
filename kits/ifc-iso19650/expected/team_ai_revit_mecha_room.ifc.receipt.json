@@ -1,0 +1,686 @@
+{
+  "boundary": "本回执由 conformance-kit 自动生成，只记录本工具对所列条款可机器检查子集的判定；不构成认证、不构成审计结论、不构成法律意见。",
+  "command": "python -m conformance.run --kit ifc-iso19650 --input kits/ifc-iso19650/samples/team_ai_revit_mecha_room.ifc --receipt kits/ifc-iso19650/expected/team_ai_revit_mecha_room.ifc.receipt.json",
+  "core": {
+    "boundary": "本回执由 conformance-kit 自动生成，只记录本工具对所列条款可机器检查子集的判定；不构成认证、不构成审计结论、不构成法律意见。",
+    "catalog": {
+      "catalog_version": "1.0.0",
+      "schema": "conformance-kit/catalog/1",
+      "sha256": "8fa4a87dbe50573e3d2c0fa07aa78f6cacc8eda11afc479867cce5e3b62227e7"
+    },
+    "checks": [
+      {
+        "check_id": "IFC4-M-GEOMETRY-SEMANTICS",
+        "clause_id": "IFC4-M-GEOMETRY-SEMANTICS",
+        "evidence": {
+          "checklist": "人工或用专门工具确认几何、属性集与构件语义正确；本工具不做几何校验。",
+          "locator": "待核（超出 EXPRESS 可机器检查子集）",
+          "source_url": "https://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/",
+          "verification": "unverified"
+        },
+        "kind": "manual",
+        "message": "[IFC4-M-GEOMETRY-SEMANTICS] 人工核查项（待核（超出 EXPRESS 可机器检查子集））：人工或用专门工具确认几何、属性集与构件语义正确；本工具不做几何校验。",
+        "reason": "manual_review",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "IFC4-M-SPATIAL-CHAIN",
+        "clause_id": "IFC4-M-SPATIAL-CHAIN",
+        "evidence": {
+          "checklist": "人工确认 IfcProject → IfcSite → IfcBuilding → IfcBuildingStorey 的分解层级与项目实际空间结构一致；本工具只检查 EXPRESS 的 WR41，不检查概念模板约定。",
+          "locator": "待核（IFC4 概念模板 Spatial Decomposition 的规范页在本环境不可达）",
+          "source_url": "https://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/",
+          "verification": "unverified"
+        },
+        "kind": "manual",
+        "message": "[IFC4-M-SPATIAL-CHAIN] 人工核查项（待核（IFC4 概念模板 Spatial Decomposition 的规范页在本环境不可达））：人工确认 IfcProject → IfcSite → IfcBuilding → IfcBuildingStorey 的分解层级与项目实际空间结构一致；本工具只检查 EXPRESS 的 WR41，不检查概念模板约定。",
+        "reason": "manual_review",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "IFC4-M-VIEW-DEFINITION",
+        "clause_id": "IFC4-M-VIEW-DEFINITION",
+        "evidence": {
+          "checklist": "人工确认头段声明的 ViewDefinition / MVD 与文件实际包含的实体集合相符。",
+          "locator": "待核（IFC4 MVD 与 FILE_DESCRIPTION 语义的规范页在本环境不可达）",
+          "source_url": "https://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/",
+          "verification": "unverified"
+        },
+        "kind": "manual",
+        "message": "[IFC4-M-VIEW-DEFINITION] 人工核查项（待核（IFC4 MVD 与 FILE_DESCRIPTION 语义的规范页在本环境不可达））：人工确认头段声明的 ViewDefinition / MVD 与文件实际包含的实体集合相符。",
+        "reason": "manual_review",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "ISO10303-21-M-HEADER",
+        "clause_id": "ISO10303-21-M-HEADER",
+        "evidence": {
+          "checklist": "人工对照 ISO 10303-21 正文确认头段实体（FILE_DESCRIPTION / FILE_NAME / FILE_SCHEMA）与数据段结构完整、顺序正确。",
+          "locator": "待核（未取得正文）",
+          "source_url": "https://www.iso.org/standard/20580.html",
+          "verification": "unverified"
+        },
+        "kind": "manual",
+        "message": "[ISO10303-21-M-HEADER] 人工核查项（待核（未取得正文））：人工对照 ISO 10303-21 正文确认头段实体（FILE_DESCRIPTION / FILE_NAME / FILE_SCHEMA）与数据段结构完整、顺序正确。",
+        "reason": "manual_review",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "ISO19650-1-M-FRAMEWORK",
+        "clause_id": "ISO19650-1-M-FRAMEWORK",
+        "evidence": {
+          "checklist": "人工确认项目是否定义了信息的交换、记录、版本与组织方式，以及各参与方的职责；具体条款号与术语待核。",
+          "locator": "待核（条款号未核；仅核到公开摘要）",
+          "source_url": "https://www.iso.org/standard/68078.html",
+          "verification": "unverified"
+        },
+        "kind": "manual",
+        "message": "[ISO19650-1-M-FRAMEWORK] 人工核查项（待核（条款号未核；仅核到公开摘要））：人工确认项目是否定义了信息的交换、记录、版本与组织方式，以及各参与方的职责；具体条款号与术语待核。",
+        "reason": "manual_review",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "ISO19650-1-M-LIFECYCLE",
+        "clause_id": "ISO19650-1-M-LIFECYCLE",
+        "evidence": {
+          "checklist": "人工确认信息管理安排覆盖资产全生命周期（摘要：applicable to the whole life cycle of any built asset）。",
+          "locator": "待核（条款号未核；仅核到公开摘要）",
+          "source_url": "https://www.iso.org/standard/68078.html",
+          "verification": "unverified"
+        },
+        "kind": "manual",
+        "message": "[ISO19650-1-M-LIFECYCLE] 人工核查项（待核（条款号未核；仅核到公开摘要））：人工确认信息管理安排覆盖资产全生命周期（摘要：applicable to the whole life cycle of any built asset）。",
+        "reason": "manual_review",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "ISO19650-2-M-CONTAINER-METADATA",
+        "clause_id": "ISO19650-2-M-CONTAINER-METADATA",
+        "evidence": {
+          "checklist": "人工确认信息容器的命名规则、状态与版本记录符合项目约定；本工具包 v0.1 不对该项做任何机器判定。",
+          "locator": "待核（条款号与术语未核；本仓不据此给出 PASS/FAIL）",
+          "source_url": "https://www.iso.org/standard/68080.html",
+          "verification": "unverified"
+        },
+        "kind": "manual",
+        "message": "[ISO19650-2-M-CONTAINER-METADATA] 人工核查项（待核（条款号与术语未核；本仓不据此给出 PASS/FAIL））：人工确认信息容器的命名规则、状态与版本记录符合项目约定；本工具包 v0.1 不对该项做任何机器判定。",
+        "reason": "manual_review",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "ISO19650-2-M-PROCESS",
+        "clause_id": "ISO19650-2-M-PROCESS",
+        "evidence": {
+          "checklist": "人工确认交付阶段的信息管理过程与每次信息交换的责任、时点与验收要求已定义并被遵循；具体条款号待核。",
+          "locator": "待核（条款号未核；仅核到公开摘要）",
+          "source_url": "https://www.iso.org/standard/68080.html",
+          "verification": "unverified"
+        },
+        "kind": "manual",
+        "message": "[ISO19650-2-M-PROCESS] 人工核查项（待核（条款号未核；仅核到公开摘要））：人工确认交付阶段的信息管理过程与每次信息交换的责任、时点与验收要求已定义并被遵循；具体条款号待核。",
+        "reason": "manual_review",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "ifc.aggregate_no_self_reference",
+        "clause_id": "IFC4-AGGREGATE-NO-SELF-REFERENCE",
+        "evidence": {
+          "aggregate_count": 4,
+          "bad_count": 0
+        },
+        "kind": "machine",
+        "message": "[ifc.aggregate_no_self_reference] IFC4-AGGREGATE-NO-SELF-REFERENCE：4 个 IfcRelAggregates 均无自引用。",
+        "status": "PASS"
+      },
+      {
+        "check_id": "ifc.context_north2d",
+        "clause_id": "IFC4-CONTEXT-NORTH2D",
+        "evidence": {
+          "bad_count": 1,
+          "context_instances": 1,
+          "unresolved_count": 0
+        },
+        "kind": "machine",
+        "message": "[ifc.context_north2d] IFC4-CONTEXT-NORTH2D：1 个几何表达上下文的 TrueNorth 不是二维方向（共 1 个）。示例：#4 IFCGEOMETRICREPRESENTATIONCONTEXT TrueNorth #3 的 DirectionRatios 有 3 个分量（规则要求 2 个）。修复：TrueNorth 的 DirectionRatios 必须恰有 2 个分量。",
+        "status": "FAIL"
+      },
+      {
+        "check_id": "ifc.context_same_wcs",
+        "clause_id": "IFC4-CONTEXT-SAME-WCS",
+        "evidence": {
+          "context_instances": 1,
+          "note": "只有一个几何上下文，规则不触发"
+        },
+        "kind": "machine",
+        "message": "[ifc.context_same_wcs] IFC4-CONTEXT-SAME-WCS：1 个几何表达上下文共享同一 WorldCoordinateSystem 与 Precision。",
+        "status": "PASS"
+      },
+      {
+        "check_id": "ifc.guid_charset",
+        "clause_id": "IFC4-GUID-CHARSET",
+        "evidence": {
+          "observed": {
+            "character_count": 64,
+            "observed_characters": "$0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz",
+            "root_instances": 86
+          }
+        },
+        "kind": "machine",
+        "message": "[ifc.guid_charset] IFC4-GUID-CHARSET 未判定（reason=clause_unverified）：条款未核到公开原文（EXPRESS 只规定定长 22），本工具只输出观测到的字符集",
+        "reason": "clause_unverified",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "ifc.guid_length",
+        "clause_id": "IFC4-GUID-LENGTH",
+        "evidence": {
+          "bad_count": 0,
+          "root_instances": 86
+        },
+        "kind": "machine",
+        "message": "[ifc.guid_length] IFC4-GUID-LENGTH：86 个 IfcRoot 实例的 GlobalId 均为 22 字符。",
+        "status": "PASS"
+      },
+      {
+        "check_id": "ifc.guid_unique",
+        "clause_id": "IFC4-GUID-UNIQUE",
+        "evidence": {
+          "distinct_guids": 86,
+          "duplicate_count": 0,
+          "root_instances": 86
+        },
+        "kind": "machine",
+        "message": "[ifc.guid_unique] IFC4-GUID-UNIQUE：86 个 IfcRoot 实例的 GlobalId 互不重复。",
+        "status": "PASS"
+      },
+      {
+        "check_id": "ifc.project_correct_context",
+        "clause_id": "IFC4-PROJECT-CORRECT-CONTEXT",
+        "evidence": {
+          "bad_count": 0,
+          "project_instances": 1,
+          "unresolved_count": 0
+        },
+        "kind": "machine",
+        "message": "[ifc.project_correct_context] IFC4-PROJECT-CORRECT-CONTEXT：1 个 IfcProject 的 RepresentationContexts 未含几何子上下文。",
+        "status": "PASS"
+      },
+      {
+        "check_id": "ifc.project_has_name",
+        "clause_id": "IFC4-PROJECT-HAS-NAME",
+        "evidence": {
+          "missing_count": 0,
+          "project_instances": 1
+        },
+        "kind": "machine",
+        "message": "[ifc.project_has_name] IFC4-PROJECT-HAS-NAME：1 个 IfcProject 均有 Name。",
+        "status": "PASS"
+      },
+      {
+        "check_id": "ifc.project_no_decomposition",
+        "clause_id": "IFC4-PROJECT-NO-DECOMPOSITION",
+        "evidence": {
+          "aggregate_count": 4,
+          "bad_count": 0,
+          "project_instances": 1
+        },
+        "kind": "machine",
+        "message": "[ifc.project_no_decomposition] IFC4-PROJECT-NO-DECOMPOSITION：1 个 IfcProject 均未被 IfcRelAggregates 分解。",
+        "status": "PASS"
+      },
+      {
+        "check_id": "ifc.single_project",
+        "clause_id": "IFC4-SINGLE-PROJECT",
+        "evidence": {
+          "ids": [
+            16
+          ],
+          "project_instances": 1
+        },
+        "kind": "machine",
+        "message": "[ifc.single_project] IFC4-SINGLE-PROJECT：文件含 1 个 IfcProject（规则要求至多 1 个）。",
+        "status": "PASS"
+      },
+      {
+        "check_id": "ifc.spatial_decomposition",
+        "clause_id": "IFC4-SPATIAL-DECOMPOSITION-WR41",
+        "evidence": {
+          "aggregate_count": 4,
+          "bad_count": 2,
+          "spatial_instances": 6
+        },
+        "kind": "machine",
+        "message": "[ifc.spatial_decomposition] IFC4-SPATIAL-DECOMPOSITION-WR41：2 个空间结构元素违反 WR41（共 6 个）。示例：#626 IFCSPACE 被 0 个 IfcRelAggregates 分解（规则要求恰好 1 个）。修复：每个空间结构元素恰被一个 IfcRelAggregates 分解，且父对象为 IfcProject 或空间结构元素。",
+        "status": "FAIL"
+      },
+      {
+        "check_id": "ifc.step_encoding",
+        "clause_id": "ISO10303-21-CLEAR-TEXT",
+        "evidence": {
+          "observed": {
+            "data_instance_count": 699,
+            "end_marker": true,
+            "header_entities": [
+              "FILE_DESCRIPTION",
+              "FILE_NAME",
+              "FILE_SCHEMA"
+            ],
+            "iso_10303_21_declared": true,
+            "parse_warnings": [],
+            "section_order": [
+              "HEADER",
+              "DATA"
+            ]
+          }
+        },
+        "kind": "machine",
+        "message": "[ifc.step_encoding] ISO10303-21-CLEAR-TEXT 未判定（reason=clause_unverified）：条款未核到公开原文，本工具只输出观测值，不给出 PASS/FAIL",
+        "reason": "clause_unverified",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "ifc.unit_assignment",
+        "clause_id": "IFC4-UNIT-ASSIGNMENT-WR01",
+        "evidence": {
+          "assignment_count": 1,
+          "bad_count": 0,
+          "unresolved_count": 0
+        },
+        "kind": "machine",
+        "message": "[ifc.unit_assignment] IFC4-UNIT-ASSIGNMENT-WR01：1 个 IfcUnitAssignment 内单位类型无重复，货币单位不超过一个。",
+        "status": "PASS"
+      }
+    ],
+    "clauses": [
+      {
+        "domain_id": "bim",
+        "id": "IFC4-AGGREGATE-NO-SELF-REFERENCE",
+        "kind": "machine",
+        "locator": "EXPRESS · ENTITY IfcRelAggregates · WHERE NoSelfReference",
+        "quote": "NoSelfReference : SIZEOF(QUERY(Temp <* RelatedObjects | RelatingObject :=: Temp)) = 0;",
+        "retrieved": "2026-12-15",
+        "source_url": "https://raw.githubusercontent.com/buildingSMART/Standards-builds/main/IFC/RELEASE/IFC4/ADD2_TC1/EXPRESS/IFC4.exp",
+        "standard_id": "ifc4-add2-tc1",
+        "title": "IfcRelAggregates 不得自引用",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "bim",
+        "id": "IFC4-CONTEXT-NORTH2D",
+        "kind": "machine",
+        "locator": "EXPRESS · ENTITY IfcGeometricRepresentationContext · WHERE North2D",
+        "quote": "North2D : NOT(EXISTS(TrueNorth)) OR (HIINDEX(TrueNorth.DirectionRatios) = 2);",
+        "retrieved": "2026-12-15",
+        "source_url": "https://raw.githubusercontent.com/buildingSMART/Standards-builds/main/IFC/RELEASE/IFC4/ADD2_TC1/EXPRESS/IFC4.exp",
+        "standard_id": "ifc4-add2-tc1",
+        "title": "几何表达上下文的 TrueNorth 必须是二维方向",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "bim",
+        "id": "IFC4-CONTEXT-SAME-WCS",
+        "kind": "machine",
+        "locator": "EXPRESS · RULE IfcRepresentationContextSameWCS · WR1",
+        "note": "规则体用 IfcSameAxis2Placement / IfcSameValidPrecision 做几何比较；本工具只在引用同一实体且精度相同时判 PASS，否则记 NOT_VERIFIED。",
+        "quote": "RULE IfcRepresentationContextSameWCS FOR (IfcGeometricRepresentationContext); ... WHERE WR1 : IsDifferent = FALSE;",
+        "retrieved": "2026-12-15",
+        "source_url": "https://raw.githubusercontent.com/buildingSMART/Standards-builds/main/IFC/RELEASE/IFC4/ADD2_TC1/EXPRESS/IFC4.exp",
+        "standard_id": "ifc4-add2-tc1",
+        "title": "多个几何表达上下文必须共享同一世界坐标系与精度",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "bim",
+        "id": "IFC4-GUID-CHARSET",
+        "kind": "machine",
+        "locator": "待核（IFC4 文档 IfcGloballyUniqueId 定义页在本环境不可达；EXPRESS 只规定定长 22，未规定字符集）",
+        "note": "本工具只输出观测到的字符集，不给出 PASS/FAIL。",
+        "quote_status": "not_retrieved",
+        "retrieved": "2026-12-15",
+        "source_url": "https://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/link/ifcgloballyuniqueid.htm",
+        "standard_id": "ifc4-add2-tc1",
+        "title": "GlobalId 的 22 字符取值字符集",
+        "verification": "unverified"
+      },
+      {
+        "domain_id": "bim",
+        "id": "IFC4-GUID-LENGTH",
+        "kind": "machine",
+        "locator": "EXPRESS · TYPE IfcGloballyUniqueId",
+        "quote": "TYPE IfcGloballyUniqueId = STRING(22) FIXED;",
+        "retrieved": "2026-12-15",
+        "source_url": "https://raw.githubusercontent.com/buildingSMART/Standards-builds/main/IFC/RELEASE/IFC4/ADD2_TC1/EXPRESS/IFC4.exp",
+        "standard_id": "ifc4-add2-tc1",
+        "title": "IfcGloballyUniqueId 为定长 22 字符",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "bim",
+        "id": "IFC4-GUID-UNIQUE",
+        "kind": "machine",
+        "locator": "EXPRESS · ENTITY IfcRoot · UNIQUE UR1",
+        "note": "UNIQUE 约束作用于 IfcRoot 及其全部子类型实例。",
+        "quote": "UNIQUE UR1 : GlobalId;",
+        "retrieved": "2026-12-15",
+        "source_url": "https://raw.githubusercontent.com/buildingSMART/Standards-builds/main/IFC/RELEASE/IFC4/ADD2_TC1/EXPRESS/IFC4.exp",
+        "standard_id": "ifc4-add2-tc1",
+        "title": "IfcRoot 的 GlobalId 在全文件唯一",
+        "verification": "verified"
+      },
+      {
+        "checklist": "人工或用专门工具确认几何、属性集与构件语义正确；本工具不做几何校验。",
+        "domain_id": "bim",
+        "id": "IFC4-M-GEOMETRY-SEMANTICS",
+        "kind": "manual",
+        "locator": "待核（超出 EXPRESS 可机器检查子集）",
+        "quote_status": "not_retrieved",
+        "source_url": "https://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/",
+        "standard_id": "ifc4-add2-tc1",
+        "title": "几何与属性语义正确性",
+        "verification": "unverified"
+      },
+      {
+        "checklist": "人工确认 IfcProject → IfcSite → IfcBuilding → IfcBuildingStorey 的分解层级与项目实际空间结构一致；本工具只检查 EXPRESS 的 WR41，不检查概念模板约定。",
+        "domain_id": "bim",
+        "id": "IFC4-M-SPATIAL-CHAIN",
+        "kind": "manual",
+        "locator": "待核（IFC4 概念模板 Spatial Decomposition 的规范页在本环境不可达）",
+        "quote_status": "not_retrieved",
+        "source_url": "https://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/",
+        "standard_id": "ifc4-add2-tc1",
+        "title": "项目 → 场地 → 建筑 → 楼层的空间分解链",
+        "verification": "unverified"
+      },
+      {
+        "checklist": "人工确认头段声明的 ViewDefinition / MVD 与文件实际包含的实体集合相符。",
+        "domain_id": "bim",
+        "id": "IFC4-M-VIEW-DEFINITION",
+        "kind": "manual",
+        "locator": "待核（IFC4 MVD 与 FILE_DESCRIPTION 语义的规范页在本环境不可达）",
+        "quote_status": "not_retrieved",
+        "source_url": "https://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/",
+        "standard_id": "ifc4-add2-tc1",
+        "title": "FILE_DESCRIPTION 中声明的 ViewDefinition / MVD 与内容一致",
+        "verification": "unverified"
+      },
+      {
+        "domain_id": "bim",
+        "id": "IFC4-PROJECT-CORRECT-CONTEXT",
+        "kind": "machine",
+        "locator": "EXPRESS · ENTITY IfcProject · WHERE CorrectContext",
+        "quote": "CorrectContext : NOT(EXISTS(SELF\\IfcContext.RepresentationContexts)) OR (SIZEOF(QUERY(Temp <* SELF\\IfcContext.RepresentationContexts | 'IFC4.IFCGEOMETRICREPRESENTATIONSUBCONTEXT' IN TYPEOF(Temp) )) = 0);",
+        "retrieved": "2026-12-15",
+        "source_url": "https://raw.githubusercontent.com/buildingSMART/Standards-builds/main/IFC/RELEASE/IFC4/ADD2_TC1/EXPRESS/IFC4.exp",
+        "standard_id": "ifc4-add2-tc1",
+        "title": "IfcProject 的表达上下文不得含几何子上下文",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "bim",
+        "id": "IFC4-PROJECT-HAS-NAME",
+        "kind": "machine",
+        "locator": "EXPRESS · ENTITY IfcProject · WHERE HasName",
+        "quote": "HasName : EXISTS(SELF\\IfcRoot.Name);",
+        "retrieved": "2026-12-15",
+        "source_url": "https://raw.githubusercontent.com/buildingSMART/Standards-builds/main/IFC/RELEASE/IFC4/ADD2_TC1/EXPRESS/IFC4.exp",
+        "standard_id": "ifc4-add2-tc1",
+        "title": "IfcProject 必须有 Name",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "bim",
+        "id": "IFC4-PROJECT-NO-DECOMPOSITION",
+        "kind": "machine",
+        "locator": "EXPRESS · ENTITY IfcProject · WHERE NoDecomposition",
+        "quote": "NoDecomposition : SIZEOF(SELF\\IfcObjectDefinition.Decomposes) = 0;",
+        "retrieved": "2026-12-15",
+        "source_url": "https://raw.githubusercontent.com/buildingSMART/Standards-builds/main/IFC/RELEASE/IFC4/ADD2_TC1/EXPRESS/IFC4.exp",
+        "standard_id": "ifc4-add2-tc1",
+        "title": "IfcProject 不得被分解",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "bim",
+        "id": "IFC4-SINGLE-PROJECT",
+        "kind": "machine",
+        "locator": "EXPRESS · RULE IfcSingleProjectInstance · WR1",
+        "quote": "RULE IfcSingleProjectInstance FOR (IfcProject); WHERE WR1 : SIZEOF(IfcProject) <= 1;",
+        "retrieved": "2026-12-15",
+        "source_url": "https://raw.githubusercontent.com/buildingSMART/Standards-builds/main/IFC/RELEASE/IFC4/ADD2_TC1/EXPRESS/IFC4.exp",
+        "standard_id": "ifc4-add2-tc1",
+        "title": "全文件最多一个 IfcProject",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "bim",
+        "id": "IFC4-SPATIAL-DECOMPOSITION-WR41",
+        "kind": "machine",
+        "locator": "EXPRESS · ENTITY IfcSpatialStructureElement · WHERE WR41",
+        "quote": "WR41 : (HIINDEX(SELF\\IfcObjectDefinition.Decomposes) = 1) AND ('IFC4.IFCRELAGGREGATES' IN TYPEOF(SELF\\IfcObjectDefinition.Decomposes[1])) AND (('IFC4.IFCPROJECT' IN TYPEOF (SELF\\IfcObjectDefinition.Decomposes[1].RelatingObject)) OR ('IFC4.IFCSPATIALSTRUCTUREELEMENT' IN TYPEOF (SELF\\IfcObjectDefinition.Decomposes[1].RelatingObject)));",
+        "retrieved": "2026-12-15",
+        "source_url": "https://raw.githubusercontent.com/buildingSMART/Standards-builds/main/IFC/RELEASE/IFC4/ADD2_TC1/EXPRESS/IFC4.exp",
+        "standard_id": "ifc4-add2-tc1",
+        "title": "空间结构元素恰被一个 IfcRelAggregates 分解，且父对象是项目或空间结构元素",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "bim",
+        "id": "IFC4-UNIT-ASSIGNMENT-WR01",
+        "kind": "machine",
+        "locator": "EXPRESS · ENTITY IfcUnitAssignment · WHERE WR01（调用 FUNCTION IfcCorrectUnitAssignment）",
+        "note": "函数返回 (SIZEOF(NamedUnitNames) = NamedUnitNumber) AND (SIZEOF(DerivedUnitNames) = DerivedUnitNumber) AND (MonetaryUnitNumber <= 1)；即非 USERDEFINED 的命名单位/导出单位类型不得重复，货币单位至多一个。",
+        "quote": "WR01 : IfcCorrectUnitAssignment(Units);",
+        "retrieved": "2026-12-15",
+        "source_url": "https://raw.githubusercontent.com/buildingSMART/Standards-builds/main/IFC/RELEASE/IFC4/ADD2_TC1/EXPRESS/IFC4.exp",
+        "standard_id": "ifc4-add2-tc1",
+        "title": "全局单位指派中同一单位类型不得重复",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "bim",
+        "id": "ISO10303-21-CLEAR-TEXT",
+        "kind": "machine",
+        "locator": "待核（未取得任何版本正文，条款号未核）",
+        "note": "本工具只输出观测到的头段/数据段结构，不给出 PASS/FAIL。",
+        "quote_status": "not_retrieved",
+        "source_url": "https://www.iso.org/standard/20580.html",
+        "standard_id": "iso-10303-21",
+        "title": "交换文件的明文编码结构（头段与数据段）",
+        "verification": "unverified"
+      },
+      {
+        "checklist": "人工对照 ISO 10303-21 正文确认头段实体（FILE_DESCRIPTION / FILE_NAME / FILE_SCHEMA）与数据段结构完整、顺序正确。",
+        "domain_id": "bim",
+        "id": "ISO10303-21-M-HEADER",
+        "kind": "manual",
+        "locator": "待核（未取得正文）",
+        "quote_status": "not_retrieved",
+        "source_url": "https://www.iso.org/standard/20580.html",
+        "standard_id": "iso-10303-21",
+        "title": "头段实体完整性与顺序",
+        "verification": "unverified"
+      },
+      {
+        "checklist": "人工确认项目是否定义了信息的交换、记录、版本与组织方式，以及各参与方的职责；具体条款号与术语待核。",
+        "domain_id": "bim",
+        "id": "ISO19650-1-M-FRAMEWORK",
+        "kind": "manual",
+        "locator": "待核（条款号未核；仅核到公开摘要）",
+        "quote_status": "not_retrieved",
+        "source_url": "https://www.iso.org/standard/68078.html",
+        "standard_id": "iso-19650-1-2018",
+        "title": "信息交换、记录、版本与组织的框架",
+        "verification": "unverified"
+      },
+      {
+        "checklist": "人工确认信息管理安排覆盖资产全生命周期（摘要：applicable to the whole life cycle of any built asset）。",
+        "domain_id": "bim",
+        "id": "ISO19650-1-M-LIFECYCLE",
+        "kind": "manual",
+        "locator": "待核（条款号未核；仅核到公开摘要）",
+        "quote_status": "not_retrieved",
+        "source_url": "https://www.iso.org/standard/68078.html",
+        "standard_id": "iso-19650-1-2018",
+        "title": "全生命周期适用性",
+        "verification": "unverified"
+      },
+      {
+        "checklist": "人工确认信息容器的命名规则、状态与版本记录符合项目约定；本工具包 v0.1 不对该项做任何机器判定。",
+        "domain_id": "bim",
+        "id": "ISO19650-2-M-CONTAINER-METADATA",
+        "kind": "manual",
+        "locator": "待核（条款号与术语未核；本仓不据此给出 PASS/FAIL）",
+        "quote_status": "not_retrieved",
+        "source_url": "https://www.iso.org/standard/68080.html",
+        "standard_id": "iso-19650-2-2018",
+        "title": "信息容器的命名、状态与版本元数据",
+        "verification": "unverified"
+      },
+      {
+        "checklist": "人工确认交付阶段的信息管理过程与每次信息交换的责任、时点与验收要求已定义并被遵循；具体条款号待核。",
+        "domain_id": "bim",
+        "id": "ISO19650-2-M-PROCESS",
+        "kind": "manual",
+        "locator": "待核（条款号未核；仅核到公开摘要）",
+        "quote_status": "not_retrieved",
+        "source_url": "https://www.iso.org/standard/68080.html",
+        "standard_id": "iso-19650-2-2018",
+        "title": "交付阶段信息管理过程与信息交换",
+        "verification": "unverified"
+      }
+    ],
+    "disclosures": [
+      "IFC 解析器按 ISO 10303-21 明文编码的公开示例与团队产物实现；ISO 10303-21 正文未核（见 standards/catalog.yaml 的 iso-10303-21 条目），解析成功不等于符合该标准。",
+      "机器检查项只覆盖 IFC4 ADD2 TC1 EXPRESS 中已核的约束子集；概念模板、MVD、几何与属性语义不在本工具判定范围内。",
+      "本工具不声称覆盖 IFC4.3 / ISO 16739-1:2024；FILE_SCHEMA 非 IFC4 的输入一律 NOT_VERIFIED。",
+      "NOT_VERIFIED 既不等于通过也不等于不通过；reason 字段说明未判定的原因。",
+      "core 不含时间戳与路径，core_sha256 可由同一输入重算复现；时间戳、路径与命令行只在外层信封。",
+      "本工具对条款「可机器检查子集」的解释是本仓解释，不是标准原文的等价形式化。"
+    ],
+    "engine": {
+      "name": "conformance-kit",
+      "version": "0.1.0"
+    },
+    "evidence": {
+      "attestation": {
+        "kind": "machine_receipt",
+        "mock": false
+      },
+      "ceiling": "machine_checked",
+      "level": "machine_checked",
+      "note": "level 只描述本工具本次运行的可声称强度；synthetic 输入与仅含 NOT_VERIFIED 的运行上限为 executed。本回执不是 evidence-schema 记录，升级为记录时须另补 machineCheck 字段。",
+      "scale_ref": "evidence-schema · mappings/levels.json（五级科学证据量表）",
+      "synthetic_input": false
+    },
+    "input": {
+      "bytes": 38354,
+      "meta": {
+        "artifact_kind": "ifc",
+        "note": "团队产物副本（逐字节复制），用于验证检查器在真实产物上的表现。",
+        "source": {
+          "commit": "bdc87b8a4905cd6d0fa2bbe8e9eb42109131c208",
+          "license": "MIT",
+          "path": "examples/mecha_room.ifc",
+          "repo": "yimeng2026/ai-revit-refactored",
+          "sha256": "639f25a360f89a999b3c09c73543a90d3737f05bb9a4a5b140c6c6876cde353a"
+        },
+        "synthetic": false
+      },
+      "name": "team_ai_revit_mecha_room.ifc",
+      "sha256": "639f25a360f89a999b3c09c73543a90d3737f05bb9a4a5b140c6c6876cde353a",
+      "synthetic": false
+    },
+    "kit": {
+      "artifact_kind": "ifc",
+      "id": "ifc-iso19650",
+      "version": "0.1.0"
+    },
+    "standards": [
+      {
+        "domain_id": "bim",
+        "id": "ifc4-add2-tc1",
+        "name": "Industry Foundation Classes (IFC) 4 — Addendum 2, Technical Corrigendum 1",
+        "notes": [
+          "EXPRESS 源文件自带 Issue date: Sunday, October 29, 2017；本仓钉版的 sha256 为 a3e46d39a85c2b683e7167572165d74b4ff6f8ef7e7c1e7f314a4980a63c9edb。",
+          "buildingSMART 文档站（standards.buildingsmart.org）在本环境返回 403，因此条款原文取自 buildingSMART 官方 GitHub 仓库 Standards-builds 中同版本的 EXPRESS 文件。",
+          "IFC4 ADD2 TC1 的规范性引用包含 ISO 10303-11、ISO 10303-21、ISO 10303-28（见同仓库 HTML/schema/chapter-2.htm「Normative references」）。"
+        ],
+        "publisher": "buildingSMART International",
+        "retrieved": "2026-12-15",
+        "scope": "IFC4 的 EXPRESS 数据模式（ISO 10303-11）与由此派生的交换文件格式；本目录只引用 EXPRESS 模式中的规范性约束（属性类型、WHERE 规则、UNIQUE 约束、全局 RULE）。",
+        "source_urls": [
+          "https://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2_TC1/HTML/",
+          "https://raw.githubusercontent.com/buildingSMART/Standards-builds/main/IFC/RELEASE/IFC4/ADD2_TC1/EXPRESS/IFC4.exp"
+        ],
+        "status": "published",
+        "verification": "verified",
+        "version": "IFC4 ADD2 TC1"
+      },
+      {
+        "domain_id": "bim",
+        "id": "iso-10303-21",
+        "name": "Industrial automation systems and integration — Product data representation and exchange — Part 21: Implementation methods: Clear text encoding of the exchange structure",
+        "notes": [
+          "本环境只核到 ISO 10303-21:1994 的条目页（已撤回、由 ISO 10303-21:2002 修订），未取得任何版本正文；条款号与交换结构语法一律标 unverified。",
+          "本工具的 IFC 解析器按公开示例与团队产物实现的明文编码假设工作，该假设写入每份回执的 disclosures，不作为条款符合性判定。"
+        ],
+        "publisher": "ISO",
+        "retrieved": "2026-12-15",
+        "scope": "STEP 交换结构的明文编码；IFC 的 .ifc 交换文件按该编码书写。",
+        "source_urls": [
+          "https://www.iso.org/standard/20580.html"
+        ],
+        "status": "edition_unverified",
+        "verification": "unverified",
+        "version": "ISO 10303-21（1994 第 1 版已撤回；现行版本待核）"
+      },
+      {
+        "domain_id": "bim",
+        "id": "iso-19650-1-2018",
+        "name": "Organization and digitization of information about buildings and civil engineering works, including building information modelling (BIM) — Information management using building information modelling — Part 1: Concepts and principles",
+        "notes": [
+          "ISO 页面显示 2024 年复审确认，Stage 90.92（待修订），预计由 ISO/DIS 19650-1 取代；条款级正文为付费内容，本环境未取得，条款号一律标 unverified。"
+        ],
+        "publisher": "ISO",
+        "retrieved": "2026-12-15",
+        "scope": "BIM 成熟度下的信息管理概念与原则；摘要原文：This document provides recommendations for a framework to manage information including exchanging, recording, versioning and organizing for all actors.",
+        "source_urls": [
+          "https://www.iso.org/standard/68078.html"
+        ],
+        "status": "published",
+        "verification": "title_only",
+        "version": "ISO 19650-1:2018（Edition 1, 2018-12）"
+      },
+      {
+        "domain_id": "bim",
+        "id": "iso-19650-2-2018",
+        "name": "Organization and digitization of information about buildings and civil engineering works, including building information modelling (BIM) — Information management using building information modelling — Part 2: Delivery phase of the assets",
+        "notes": [
+          "ISO 页面显示 2024 年复审确认，Stage 90.92（待修订），预计由 ISO/DIS 19650-2 取代；条款级正文为付费内容，本环境未取得，条款号一律标 unverified。"
+        ],
+        "publisher": "ISO",
+        "retrieved": "2026-12-15",
+        "scope": "交付阶段的信息管理过程与信息交换要求；摘要原文：This document specifies requirements for information management, in the form of a management process, within the context of the delivery phase of assets and the exchanges of information within it, using building information modelling.",
+        "source_urls": [
+          "https://www.iso.org/standard/68080.html"
+        ],
+        "status": "published",
+        "verification": "title_only",
+        "version": "ISO 19650-2:2018（Edition 1, 2018-12）"
+      }
+    ],
+    "summary": {
+      "fail": 2,
+      "machine_checks": 13,
+      "manual_checks": 8,
+      "not_verified": 10,
+      "pass": 9,
+      "total": 21
+    }
+  },
+  "core_sha256": "6e0b019a26fe108a85b03277603ba1335847e6663917d0fbe23cebc861e550b3",
+  "cwd": ".",
+  "generated_at": "1970-01-01T00:00:00Z",
+  "input_path": "kits/ifc-iso19650/samples/team_ai_revit_mecha_room.ifc",
+  "schema": "conformance-kit/receipt/1"
+}

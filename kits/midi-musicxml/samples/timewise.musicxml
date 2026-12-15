@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<score-timewise version="4.0">
+  <work>
+    <work-title>Timewise</work-title>
+  </work>
+  <part-list>
+    <score-part id="P1">
+      <part-name>Music</part-name>
+    </score-part>
+  </part-list>
+  <measure number="1">
+    <part id="P1">
+      <attributes>
+        <divisions>1</divisions>
+      </attributes>
+      <note>
+        <pitch>
+          <step>E</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>2</duration>
+        <type>half</type>
+      </note>
+    </part>
+  </measure>
+</score-timewise>

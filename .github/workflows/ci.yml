@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: "Python ${{ matrix.python-version }}"
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+
+      - name: "安装测试依赖（运行期零依赖）"
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+
+      - name: "单元测试"
+        run: python -m pytest -q
+
+      - name: "样例复算与回执确定性"
+        run: python tools/verify_samples.py
+
+      - name: "表体生成器漂移检查"
+        run: python tools/build_tables.py --check
+
+      - name: "CLI 冒烟：三个 kit 与回执校验"
+        run: |
+          python -m conformance.run --list-kits
+          python -m conformance.run --kit ifc-iso19650 --input kits/ifc-iso19650/samples/minimal_ok.ifc --receipt /tmp/ifc.json --quiet
+          python -m conformance.run --kit gxp-data-integrity --input kits/gxp-data-integrity/samples/card_ok.json --receipt /tmp/gxp.json --quiet
+          python -m conformance.run --kit midi-musicxml --input kits/midi-musicxml/samples/minimal_ok.musicxml --receipt /tmp/music.json --quiet
+          python -m conformance.run --verify-receipt /tmp/ifc.json
+          python -m conformance.run --verify-receipt /tmp/gxp.json
+          python -m conformance.run --verify-receipt /tmp/music.json
+          python -m conformance.run --describe-kit ifc-iso19650 | head -5
+
+      - name: "kit 入口冒烟（含违规样例的非零退出码）"
+        run: |
+          python kits/ifc-iso19650/check.py --input kits/ifc-iso19650/samples/minimal_ok.ifc --quiet
+          set +e
+          python kits/gxp-data-integrity/check.py --input kits/gxp-data-integrity/samples/card_violations.json --quiet
+          rc=$?
+          set -e
+          test "$rc" -eq 1
+
+      - name: "测试不得污染工作树"
+        run: git diff --exit-code
+
+      - name: "上传回执"
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: receipts-${{ matrix.python-version }}
+          path: |
+            /tmp/ifc.json
+            /tmp/gxp.json
+            /tmp/music.json
+          if-no-files-found: ignore

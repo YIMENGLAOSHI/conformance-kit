@@ -1,0 +1,5 @@
+{
+  "artifact_kind": "musicxml",
+  "note": "合成夹具：根元素不是 score-partwise / score-timewise。",
+  "synthetic": true
+}

@@ -1,0 +1,12 @@
+{
+  "artifact_kind": "smf",
+  "note": "团队产物副本（逐字节复制）；SMF 条款未核，检查项只输出观测值。",
+  "source": {
+    "commit": "b55358dd4f46f32327d45f1b16f48c5d21942651",
+    "license": "MIT",
+    "path": "dist/bloom-native/bian.mid",
+    "repo": "yimeng2026/score-universal-ir",
+    "sha256": "45720a14c9837500f18a000e69183934f42a33ca9660abd01c10046b7b631f85"
+  },
+  "synthetic": false
+}
