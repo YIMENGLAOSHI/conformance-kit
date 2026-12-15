@@ -1,4 +1,4 @@
 # 仅测试用依赖；运行期零第三方依赖。
-pytest>=8.0
+pytest>=9.2.0
 # 可选：tests/test_yamlmini.py 用它交叉校验受限 YAML 解析器；缺失时该用例 skip 并记 NOT_VERIFIED。
 PyYAML>=6.0
