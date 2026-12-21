@@ -20,7 +20,7 @@ CLAUSE_ID_RE = re.compile(
 
 def test_catalog_shape(catalog):
     counts = catalog.counts()
-    assert counts["domains"] == 3
+    assert counts["domains"] == 4
     assert counts["standards"] >= 10
     assert counts["machine_clauses"] > 0
     assert counts["manual_clauses"] > 0

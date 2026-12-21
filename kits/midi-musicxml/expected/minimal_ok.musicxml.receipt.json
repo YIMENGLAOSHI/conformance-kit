@@ -6,7 +6,7 @@
     "catalog": {
       "catalog_version": "1.0.0",
       "schema": "conformance-kit/catalog/1",
-      "sha256": "8fa4a87dbe50573e3d2c0fa07aa78f6cacc8eda11afc479867cce5e3b62227e7"
+      "sha256": "68de51cb70258b4892abf054adca5e0f285af3c6628e78207bc95aa49ed61873"
     },
     "checks": [
       {
@@ -480,14 +480,14 @@
       "synthetic_input": true
     },
     "input": {
-      "bytes": 900,
+      "bytes": 940,
       "meta": {
         "artifact_kind": "musicxml",
         "note": "合成夹具：最小 score-partwise 文档。",
         "synthetic": true
       },
       "name": "minimal_ok.musicxml",
-      "sha256": "4dc573e8abdc912b4772998e629e6625266d78b675114fb2e40d50a1d4a905d3",
+      "sha256": "6a78f0ee976bafd912166abc099942b56fea747ebd12638f76a2507311d8f29a",
       "synthetic": true
     },
     "kit": {
@@ -545,7 +545,7 @@
       "total": 19
     }
   },
-  "core_sha256": "a011040b448c0a1193114e07245e6f7c2299c82ac091f669ef0423e99df4c6cf",
+  "core_sha256": "575f62d668aae168215261ddf2606ae0f6d7840e21e02a7de3fa40fedfa2dd2e",
   "cwd": ".",
   "generated_at": "1970-01-01T00:00:00Z",
   "input_path": "kits/midi-musicxml/samples/minimal_ok.musicxml",

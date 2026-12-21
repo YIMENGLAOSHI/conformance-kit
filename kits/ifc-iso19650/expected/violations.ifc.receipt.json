@@ -6,7 +6,7 @@
     "catalog": {
       "catalog_version": "1.0.0",
       "schema": "conformance-kit/catalog/1",
-      "sha256": "8fa4a87dbe50573e3d2c0fa07aa78f6cacc8eda11afc479867cce5e3b62227e7"
+      "sha256": "68de51cb70258b4892abf054adca5e0f285af3c6628e78207bc95aa49ed61873"
     },
     "checks": [
       {
@@ -582,14 +582,14 @@
       "synthetic_input": true
     },
     "input": {
-      "bytes": 1296,
+      "bytes": 1322,
       "meta": {
         "artifact_kind": "ifc",
         "note": "合成夹具：故意违反多条 EXPRESS 约束，用于验证 FAIL 路径与失败信息模板。",
         "synthetic": true
       },
       "name": "violations.ifc",
-      "sha256": "23efda015fb7f5d26cfd4f99c753d66d3e41b71dd37febc312e5126b34775620",
+      "sha256": "d6edeb44cf0756f22d108ef8867190e3020704b07936d3e89575f20e3845c7ef",
       "synthetic": true
     },
     "kit": {
@@ -680,7 +680,7 @@
       "total": 21
     }
   },
-  "core_sha256": "c212b299ca36e178b8e5f50b158e4b319c07305cc3478cd99b5e6c0920708d60",
+  "core_sha256": "d55ae0baf34ec4219c2919cba06e6379a9c69acf177df43c7785dc0c8bfcb4ef",
   "cwd": ".",
   "generated_at": "1970-01-01T00:00:00Z",
   "input_path": "kits/ifc-iso19650/samples/violations.ifc",

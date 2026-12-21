@@ -6,7 +6,7 @@
     "catalog": {
       "catalog_version": "1.0.0",
       "schema": "conformance-kit/catalog/1",
-      "sha256": "8fa4a87dbe50573e3d2c0fa07aa78f6cacc8eda11afc479867cce5e3b62227e7"
+      "sha256": "68de51cb70258b4892abf054adca5e0f285af3c6628e78207bc95aa49ed61873"
     },
     "checks": [
       {
@@ -573,7 +573,7 @@
       "synthetic_input": false
     },
     "input": {
-      "bytes": 38354,
+      "bytes": 39062,
       "meta": {
         "artifact_kind": "ifc",
         "note": "团队产物副本（逐字节复制），用于验证检查器在真实产物上的表现。",
@@ -587,7 +587,7 @@
         "synthetic": false
       },
       "name": "team_ai_revit_mecha_room.ifc",
-      "sha256": "639f25a360f89a999b3c09c73543a90d3737f05bb9a4a5b140c6c6876cde353a",
+      "sha256": "64893b77bd7aea854db69f255cf57e33d4f1761c24cd09b82f24a6ec7c57bbf2",
       "synthetic": false
     },
     "kit": {
@@ -678,7 +678,7 @@
       "total": 21
     }
   },
-  "core_sha256": "6e0b019a26fe108a85b03277603ba1335847e6663917d0fbe23cebc861e550b3",
+  "core_sha256": "123ef328adb40bdc23e74424b19ef20dcae11e79138540c4ac52d0161d63ddd9",
   "cwd": ".",
   "generated_at": "1970-01-01T00:00:00Z",
   "input_path": "kits/ifc-iso19650/samples/team_ai_revit_mecha_room.ifc",

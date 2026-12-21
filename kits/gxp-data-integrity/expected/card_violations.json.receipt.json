@@ -6,7 +6,7 @@
     "catalog": {
       "catalog_version": "1.0.0",
       "schema": "conformance-kit/catalog/1",
-      "sha256": "8fa4a87dbe50573e3d2c0fa07aa78f6cacc8eda11afc479867cce5e3b62227e7"
+      "sha256": "68de51cb70258b4892abf054adca5e0f285af3c6628e78207bc95aa49ed61873"
     },
     "checks": [
       {
@@ -1230,14 +1230,14 @@
       "synthetic_input": true
     },
     "input": {
-      "bytes": 2966,
+      "bytes": 3104,
       "meta": {
         "artifact_kind": "data-integrity-card",
         "note": "合成夹具：故意违反多条条款，用于验证 FAIL 路径与失败信息模板。",
         "synthetic": true
       },
       "name": "card_violations.json",
-      "sha256": "3b79697cd76bc71bf06a73ea5a14d0f4adb8e121ac48eeac8e994a982310a924",
+      "sha256": "49113ad80e3bb7d9a70f24660d00fe2979d5df71f539beac38547ef558f65636",
       "synthetic": true
     },
     "kit": {
@@ -1328,7 +1328,7 @@
       "total": 46
     }
   },
-  "core_sha256": "e9a800a2a84a82db7ee2bc6496988a4d87aa4c2ad0c2f6d7109720e01a5c3375",
+  "core_sha256": "af30be6f2dd5238bd080a1318df090b20faf423d2ca60b135a09d628f6d04059",
   "cwd": ".",
   "generated_at": "1970-01-01T00:00:00Z",
   "input_path": "kits/gxp-data-integrity/samples/card_violations.json",

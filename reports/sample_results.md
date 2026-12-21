@@ -6,16 +6,20 @@
 
 | kit | 样例 | 合成夹具 | 输入 sha256 | PASS | FAIL | NOT_VERIFIED | 证据等级 | 退出码 | core_sha256 |
 |---|---|---|---|---|---|---|---|---|---|
-| gxp-data-integrity | card_missing_evidence.json | 是 | c48e46eaef536b92 | 0 | 0 | 46 | executed | 0 | 4d8ebf3758705591 |
-| gxp-data-integrity | card_ok.json | 是 | 550b68c6c827ce59 | 30 | 0 | 16 | executed | 0 | a5d234e4af8089ab |
-| gxp-data-integrity | card_team_drug_line_projection.json | 是 | 0a491c132569a6b5 | 0 | 0 | 46 | executed | 0 | 4b6e6d7ff7e07e62 |
-| gxp-data-integrity | card_violations.json | 是 | 3b79697cd76bc71b | 0 | 30 | 16 | executed | 1 | e9a800a2a84a82db |
-| ifc-iso19650 | minimal_ok.ifc | 是 | 824ce0f52b49e64a | 11 | 0 | 10 | executed | 0 | f4e05273b0844378 |
-| ifc-iso19650 | team_ai_revit_mecha_room.ifc | 否 | 639f25a360f89a99 | 9 | 2 | 10 | machine_checked | 1 | 6e0b019a26fe108a |
-| ifc-iso19650 | unsupported_ifc4x3.ifc | 是 | c37604e3eaa6d8ab | 0 | 0 | 21 | executed | 0 | 18b606a7f78b358b |
-| ifc-iso19650 | violations.ifc | 是 | 23efda015fb7f5d2 | 1 | 10 | 10 | executed | 1 | c212b299ca36e178 |
-| midi-musicxml | bad_root.xml | 是 | 5f5a6373907ef26e | 1 | 1 | 17 | executed | 1 | 7a5ba17d47ff068b |
-| midi-musicxml | minimal_ok.musicxml | 是 | 4dc573e8abdc912b | 12 | 0 | 7 | executed | 0 | a011040b448c0a11 |
-| midi-musicxml | team_score_bian.mid | 否 | 45720a14c9837500 | 0 | 0 | 19 | executed | 0 | 3ec487836fd670f6 |
-| midi-musicxml | timewise.musicxml | 是 | f9c762079d0b3d6a | 12 | 0 | 7 | executed | 0 | aa96d9a4ab48f0f7 |
-| midi-musicxml | violations.musicxml | 是 | ca71709838089e8b | 2 | 10 | 7 | executed | 1 | a57b252592cf41a9 |
+| deed-quota | card_missing_ground.json | 是 | 96b5d516de1d9b46 | 2 | 1 | 1 | executed | 1 | e11dc0bd02b0c370 |
+| deed-quota | card_no_subject.json | 是 | 685cbcc05671228e | 3 | 0 | 1 | executed | 0 | 77e4fc2c888f6c54 |
+| deed-quota | card_ok.json | 是 | 27f7386041d7fc23 | 3 | 0 | 1 | executed | 0 | 06b24fbd93c11a66 |
+| deed-quota | card_r4_claim.json | 是 | 794a12e61cfcd151 | 2 | 1 | 1 | executed | 1 | 50cd008091d02ee5 |
+| gxp-data-integrity | card_missing_evidence.json | 是 | a0200a0de6ff605c | 0 | 0 | 46 | executed | 0 | 4e352375ed71d898 |
+| gxp-data-integrity | card_ok.json | 是 | 83738576933e1062 | 30 | 0 | 16 | executed | 0 | 26237f8bdafde1fd |
+| gxp-data-integrity | card_team_drug_line_projection.json | 是 | 7fd6872941e76995 | 0 | 0 | 46 | executed | 0 | 8f0828ad64a5a8ea |
+| gxp-data-integrity | card_violations.json | 是 | 49113ad80e3bb7d9 | 0 | 30 | 16 | executed | 1 | af30be6f2dd5238b |
+| ifc-iso19650 | minimal_ok.ifc | 是 | f85f9920491c15af | 11 | 0 | 10 | executed | 0 | afd2261564495da1 |
+| ifc-iso19650 | team_ai_revit_mecha_room.ifc | 否 | 64893b77bd7aea85 | 9 | 2 | 10 | machine_checked | 1 | 123ef328adb40bdc |
+| ifc-iso19650 | unsupported_ifc4x3.ifc | 是 | c43c930b591e669f | 0 | 0 | 21 | executed | 0 | 2c6d7fe752f1fde1 |
+| ifc-iso19650 | violations.ifc | 是 | d6edeb44cf0756f2 | 1 | 10 | 10 | executed | 1 | d55ae0baf34ec421 |
+| midi-musicxml | bad_root.xml | 是 | 73c55dbcb02e5650 | 1 | 1 | 17 | executed | 1 | 0f4323c1e14b2264 |
+| midi-musicxml | minimal_ok.musicxml | 是 | 6a78f0ee976bafd9 | 12 | 0 | 7 | executed | 0 | 575f62d668aae168 |
+| midi-musicxml | team_score_bian.mid | 否 | 45720a14c9837500 | 0 | 0 | 19 | executed | 0 | 40e74246e4376072 |
+| midi-musicxml | timewise.musicxml | 是 | b93d6a0adaba0937 | 12 | 0 | 7 | executed | 0 | 003979f78626ea27 |
+| midi-musicxml | violations.musicxml | 是 | ee35cc0dba286ae0 | 2 | 10 | 7 | executed | 1 | 1dc9eabc87ab683b |

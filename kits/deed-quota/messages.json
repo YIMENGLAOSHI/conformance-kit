@@ -1,0 +1,24 @@
+{
+  "checks": {
+    "dq.ground_field": {
+      "FAIL": "[{check_id}] {clause_id}：宣告了专名却没有 ground 句（示例：{example}）。修复：为每个被宣告的名字补一句无损的『他做过什么』。",
+      "NOT_VERIFIED": "[{check_id}] {clause_id}：卡片缺字段，无法判定（{detail}）。"
+    },
+    "dq.ground_lossless": {
+      "FAIL": "[{check_id}] {clause_id}：ground 句有 {bad} 处不合格（示例：{example}）。修复：主语指称+动作词，删除合并残留形容词。",
+      "NOT_VERIFIED": "[{check_id}] {clause_id}：卡片缺字段，无法判定（{detail}）。"
+    },
+    "dq.r4_claim": {
+      "FAIL": "[{check_id}] {clause_id}：检出 {bad} 处『统计→理解』推理（示例：{example}）。R4 层不存在：任何流传统计都不蕴含任何人的理解状态，删除该推理或改为语料层陈述。",
+      "NOT_VERIFIED": "[{check_id}] {clause_id}：卡片缺字段，无法判定（{detail}）。"
+    }
+  },
+  "defaults": {
+    "FAIL": "[{check_id}] {clause_id}（{clause_locator}）：发现与条款不符的内容。{detail}",
+    "NOT_VERIFIED": "[{check_id}] {clause_id} 未判定（reason={reason}）：{detail}",
+    "PASS": "[{check_id}] {clause_id}（{clause_locator}）：未发现与条款不符的内容。"
+  },
+  "manual_review": {
+    "NOT_VERIFIED": "[{clause_id}] 人工核查项（{clause_locator}）：{detail}"
+  }
+}

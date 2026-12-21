@@ -1,3 +1,10 @@
+## [Unreleased] — deed-quota kit（归属域，自布规范）
+
+### Added
+
+- `conformance/kits/deed_quota.py` + `kits/deed-quota/`：宣告卡片三条款（DQ-GROUND-FIELD / DQ-GROUND-LOSSLESS / DQ-R4-PROHIBITION）与四张合成判例；规范来源 evidence-schema docs/41（自布，proposal 在册）。
+- `standards/catalog.yaml` 新增域 `attribution`（含人工条款 DQ-THRESHOLD-GOV）；prereg §4.4 预注册判定表；STANDARDS-MAP §3.5。
+
 # CHANGELOG
 
 本文件记录**本仓库**的变更；标准版本与来源的变更记录在 [`standards/CHANGELOG.md`](standards/CHANGELOG.md)。

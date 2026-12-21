@@ -7,6 +7,10 @@
 
 | 域 | 条款 id | 类型 | 核验 | 标准 | 条款定位 | 检查项 | 样例状态 |
 |---|---|---|---|---|---|---|---|
+| attribution | DQ-GROUND-FIELD | machine | verified | sid-attribution-v1.2 | docs/41 §7 落地路线第 3 条 | dq.ground_field | PASS×3 FAIL×1 NOT_VERIFIED×0 |
+| attribution | DQ-GROUND-LOSSLESS | machine | verified | sid-attribution-v1.2 | docs/41 §3（命题七）/ 5K Groundwork | dq.ground_lossless | PASS×4 FAIL×0 NOT_VERIFIED×0 |
+| attribution | DQ-R4-PROHIBITION | machine | verified | sid-attribution-v1.2 | docs/41 §2（命题六） | dq.r4_claim | PASS×3 FAIL×1 NOT_VERIFIED×0 |
+| attribution | DQ-THRESHOLD-GOV | manual | verified | sid-attribution-v1.2 | docs/41 §8 自我审计 | （人工核查，无机器检查项） | PASS×0 FAIL×0 NOT_VERIFIED×4 |
 | bim | IFC4-AGGREGATE-NO-SELF-REFERENCE | machine | verified | ifc4-add2-tc1 | EXPRESS · ENTITY IfcRelAggregates · WHERE NoSelfReference | ifc.aggregate_no_self_reference | PASS×2 FAIL×1 NOT_VERIFIED×1 |
 | bim | IFC4-CONTEXT-NORTH2D | machine | verified | ifc4-add2-tc1 | EXPRESS · ENTITY IfcGeometricRepresentationContext · WHERE North2D | ifc.context_north2d | PASS×1 FAIL×2 NOT_VERIFIED×1 |
 | bim | IFC4-CONTEXT-SAME-WCS | machine | verified | ifc4-add2-tc1 | EXPRESS · RULE IfcRepresentationContextSameWCS · WR1 | ifc.context_same_wcs | PASS×3 FAIL×0 NOT_VERIFIED×1 |
