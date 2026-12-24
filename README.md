@@ -2,7 +2,7 @@
 
 > [!NOTE]
 > **📌 仓库状态** · 🟢 活跃 · `Python`（运行期零第三方依赖） · **标准与合规工具**
-> 🏠 [账户主页](https://github.com/yimeng2026) ｜ 🗂 [全目录 garden-index](https://github.com/yimeng2026/garden-index)
+> 🏠 [账户主页](https://github.com/YIMENGLAOSHI) ｜ 🗂 [全目录 garden-index](https://github.com/YIMENGLAOSHI/garden-index)
 
 **跨领域「标准即代码」符合性工具包：把公开标准条款变成可机器检查、可复算、可追溯的检查项与证据回执。**
 
@@ -144,11 +144,11 @@ conformance-kit/
 
 | 仓库 | 关系 |
 |---|---|
-| [`evidence-schema`](https://github.com/yimeng2026/evidence-schema) | 五级证据量表与「不可越级」不变量；本仓回执的证据等级对齐它 |
-| [`ria-lint`](https://github.com/yimeng2026/ria-lint) | 确定性回执（core + `core_sha256`，时间戳在 core 之外）的做法来源 |
-| [`ai-revit-refactored`](https://github.com/yimeng2026/ai-revit-refactored) | IFC 产物被检查对象（`examples/mecha_room.ifc`，钉版提交见 `UPSTREAM.md`） |
-| [`score-universal-ir`](https://github.com/yimeng2026/score-universal-ir) | MIDI 产物被检查对象（`dist/bloom-native/bian.mid`）；MusicXML 导出器为映射目标 |
-| [`drug-line`](https://github.com/yimeng2026/drug-line) | ADMET 记录被检查对象（字段投影样例） |
+| [`evidence-schema`](https://github.com/YIMENGLAOSHI/evidence-schema) | 五级证据量表与「不可越级」不变量；本仓回执的证据等级对齐它 |
+| [`ria-lint`](https://github.com/YIMENGLAOSHI/ria-lint) | 确定性回执（core + `core_sha256`，时间戳在 core 之外）的做法来源 |
+| [`ai-revit-refactored`](https://github.com/YIMENGLAOSHI/ai-revit-refactored) | IFC 产物被检查对象（`examples/mecha_room.ifc`，钉版提交见 `UPSTREAM.md`） |
+| [`score-universal-ir`](https://github.com/YIMENGLAOSHI/score-universal-ir) | MIDI 产物被检查对象（`dist/bloom-native/bian.mid`）；MusicXML 导出器为映射目标 |
+| [`drug-line`](https://github.com/YIMENGLAOSHI/drug-line) | ADMET 记录被检查对象（字段投影样例） |
 
 ## CI 与贡献约定
 
