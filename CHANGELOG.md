@@ -36,6 +36,13 @@
 - **写盘**：`receipt.dump_receipt()` 用默认文本模式，Windows 会把 `\n` 翻成 `\r\n`，回执字节与 Linux 不同。
   改为 `newline="\n"`；`tools/extract_ifc_schema.py` 同步修正。
 - CI 新增 `windows-latest` 作业：断言工作树无 CRLF、回执无 `\r`、`verify_samples` 与 Linux 逐字节一致。
+- **非 UTF-8 控制台**：`tools/build_tables.py --check` 在 Windows 打最后一行中文时抛
+  `UnicodeEncodeError`，以 1 退出，把"表体一致"误判成"表体漂移"。
+  新增 `conformance/console.py`（管道/重定向统一 UTF-8，交互终端降级为替换字符），
+  在包导入时兜底，覆盖 CLI、`tools/` 与 `kits/*/check.py` 全部入口；
+  `tests/test_console_encoding.py` 以 `PYTHONIOENCODING=cp1252` 固化此回归。
+- `tests/test_no_secrets.py` 改按 UTF-8 读 git 提交信息（Windows 默认语言编码解不了中文，
+  `proc.stdout` 会变 `None` 并在 `pattern.search` 处抛 `TypeError`）。
 
 ### 对外接入
 
