@@ -230,7 +230,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 0
 
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
-    with open(args.out, "w", encoding="utf-8") as fh:
+    with open(args.out, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(text)
     print("OK 写入 %s（%d 个实体）" % (args.out, table["entity_count"]))
     return 0

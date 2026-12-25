@@ -1,0 +1,114 @@
+# 接入：把 conformance-kit 当依赖用
+
+面向**第三方仓**：你要在自己的 CI 里跑这套检查、产出可复算回执，并让别人不用信任你也能重算。
+回执格式本身见 [`RECEIPT.md`](RECEIPT.md)；本页只讲**怎么接、怎么钉、坑在哪**。
+
+## 0. 三十秒跑通（零依赖）
+
+```bash
+git clone --branch v0.1.0 --depth 1 https://github.com/YIMENGLAOSHI/conformance-kit
+cd conformance-kit
+
+python -m conformance.run --kit midi-musicxml \
+  --input kits/midi-musicxml/samples/minimal_ok.musicxml --receipt /tmp/m.json
+python -m conformance.run --verify-receipt /tmp/m.json
+```
+
+期望：`core_sha256 = a011040b448c0a1193114e07245e6f7c2299c82ac091f669ef0423e99df4c6cf`，退出码 `0`。
+
+选 MIDI / MusicXML 作示例，是因为它是三个域里输入最小、最容易造样例的一个：
+一份几十行的 XML 就能覆盖 12 个机器检查项，不需要 IFC 的 STEP 体量。
+
+## 1. 钉版本：用 sha，不用 tag
+
+**tag 会移动，sha 不会。** 想让"三个月后还能重算出同一个数"，钉 sha：
+
+```yaml
+- uses: actions/checkout@v4
+  with:
+    repository: YIMENGLAOSHI/conformance-kit
+    ref: <v0.1.0 的 sha>        # v0.1.0
+    path: deps/conformance-kit
+```
+
+```bash
+# 本地等价写法
+git init deps/conformance-kit && cd deps/conformance-kit
+git remote add origin https://github.com/YIMENGLAOSHI/conformance-kit
+git fetch --depth 1 origin <sha> && git checkout <sha>
+```
+
+sha 自己取，别抄别人的（tag 若被移动，抄来的数会静默过期）：
+
+```bash
+git ls-remote https://github.com/YIMENGLAOSHI/conformance-kit 'refs/tags/v0.1.0^{}'
+```
+
+约定：**机器读 sha，人读注释里的 tag**。`v0.1.0` 对应的 sha 也写在 release 页正文里。
+
+## 2. 在你自己的仓里放什么
+
+| 位置 | 放什么 | 是否提交 |
+|---|---|---|
+| `deps/conformance-kit/` | 钉住的 kit 副本（或 CI 里 checkout 到该路径） | 不提交（CI 拉取） |
+| 输入 | 你要检查的产物，如 `data/card.json`、`out/model.ifc` | 提交 |
+| `compliance/receipts/*.json` | 回执 | **提交** |
+| 复算脚本 | 一条能重算出同一 `core_sha256` 的命令 | 提交 |
+
+不要提交：带绝对路径或当前时间戳的中间产物、`pytest` 副产物（如 `reports/verification_status.json`）。
+回执本身不含路径与时间戳在 `core` 内，所以**提交回执是安全的**——它不泄露你的机器布局。
+
+## 3. 最小 CI 步骤
+
+```yaml
+env:
+  PYTHONPATH: deps/conformance-kit
+
+steps:
+  - run: python -m conformance.run --kit gxp-data-integrity \
+           --input data/card.json --receipt compliance/receipts/card.json
+  - run: python -m conformance.run --verify-receipt compliance/receipts/card.json
+  - run: git diff --exit-code compliance/receipts   # 回执必须与提交的一致
+```
+
+最后一步是关键：**回执是产物，不是日志**。重跑后 `git diff` 有差异，说明你的输入或环境变了，
+不能靠"再提交一次新回执"糊过去——那等于把证据换成新的。
+
+退出码：
+
+| 码 | 含义 | CI 里怎么处理 |
+|---|---|---|
+| 0 | 没有 `FAIL`（可以含 `NOT_VERIFIED`） | 通过 |
+| 1 | 至少一项 `FAIL` | 失败 |
+| 2 | 用法 / I/O 错误（不写回执） | 失败 |
+| 3 | 仅 `--strict`：无 `FAIL` 但存在 `NOT_VERIFIED` | 按你的口径决定 |
+
+`NOT_VERIFIED` 是**设计输出**，不是失败：它表示"这条条款原文没拿到，机器不敢判"。
+把 `NOT_VERIFIED` 当红的仓，最后一定会去改断言——那是把诚实换成了绿灯。
+
+## 4. 回执契约（三条就够）
+
+1. `core` 里不含时间戳、路径、命令行；它们在外层信封，不参与哈希。
+2. `core_sha256 = sha256(canonical_json(core))`（`sort_keys=True`、`ensure_ascii=False`、UTF-8）。
+3. 同一输入重跑 → `core_sha256` 必然一致；改 `core` 任何字段再声称"重跑过" → `--verify-receipt` 报 `RECEIPT TAMPER`。
+
+## 5. 跨平台：最容易踩的坑
+
+回执里的哈希都是**字节**哈希（`catalog.sha256`、`input.sha256`）。任何"检出时被转换"或"写盘时被转换"，
+都会让同一份提交在不同平台算出不同的 `core_sha256`。两个已经踩过的实例：
+
+- **检出转 CRLF**：Windows 上 `core.autocrlf=true` 会把 `standards/catalog.yaml` 与文本样本转成 CRLF，
+  `catalog.sha256` 从 `8fa4a87d…` 变成 `e079e21c…`。本仓已用 [`.gitattributes`](../.gitattributes)
+  钉死 `* text=auto eol=lf`；你复制 kit 到别处时也要 `git clone -c core.autocrlf=false`。
+- **写盘转 CRLF**：Python 默认文本模式在 Windows 把 `\n` 写成 `\r\n`，回执字节就与 Linux 不同。
+  `dump_receipt()` 已固定 `newline="\n"`。你自己写回执时同样要显式指定。
+
+判据一句话：**"本地过、CI 不过"的哈希差异，先查换行符。**
+
+CI 同时跑 `ubuntu-latest` 与 `windows-latest`，其中 Windows 作业会断言工作树无 CRLF、回执无 `\r`。
+
+## 6. 边界
+
+本工具不构成认证、审计结论或法律意见，`boundary` 字段固定写明这一点。
+它给的是"在只引用可公开核到的条款原文这一约束下，能否机器判定、判定到什么级别"，
+证据分级见 [`EVIDENCE-LEVELS.md`](EVIDENCE-LEVELS.md)。用它对外说话时，别把 `PASS` 说成"合规"。

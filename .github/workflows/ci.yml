@@ -77,3 +77,49 @@ jobs:
             /tmp/gxp.json
             /tmp/music.json
           if-no-files-found: ignore
+
+  # 跨平台确定性必须被证明，不能只在 ubuntu 上成立：
+  # 回执绑定的是字节（catalog.sha256 / input.sha256），只要检出或写盘被平台转换，
+  # 同一份提交就会算出不同的 core_sha256。这个作业就是那道防回归的闸。
+  windows:
+    name: "Windows 跨平台确定性"
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+
+      - name: "检出必须按 LF 落盘（回执字节无关平台）"
+        shell: bash
+        run: |
+          crlf=$(git ls-files --eol | grep -c "w/crlf" || true)
+          echo "工作树含 CRLF 的文件数: $crlf"
+          test "$crlf" -eq 0
+
+      - name: "安装测试依赖"
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: "单元测试"
+        run: python -m pytest -q
+
+      - name: "样例复算与回执确定性（在 Windows 上与 Linux 逐字节一致）"
+        run: python tools/verify_samples.py
+
+      - name: "表体生成器漂移检查"
+        run: python tools/build_tables.py --check
+
+      - name: "回执写盘不产生 CRLF"
+        shell: bash
+        run: |
+          python -m conformance.run --kit midi-musicxml \
+            --input kits/midi-musicxml/samples/minimal_ok.musicxml --receipt "$RUNNER_TEMP/m.json" --quiet
+          if grep -q $'\r' "$RUNNER_TEMP/m.json"; then echo "回执含 CR"; exit 1; fi
+          python -m conformance.run --verify-receipt "$RUNNER_TEMP/m.json"
+
+      - name: "测试不得污染工作树"
+        run: git diff --exit-code
+

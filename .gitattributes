@@ -1,0 +1,7 @@
+# 回执绑定的是**字节**：catalog.sha256 取 standards/catalog.yaml 的字节哈希，
+# input.sha256 取样本文件的字节哈希。若检出时被平台转换，同一份 kit 提交会算出
+# 不同的 core_sha256（实例：Windows 检出把 catalog.yaml 转成 CRLF，
+# 使 core.catalog.sha256 从 8fa4a87d… 变成 e079e21c…，下游仓的 receipt --check 必红）。
+#
+# 因此：所有文本文件一律按 LF 检出；二进制（.mid 等）由 text=auto 自动跳过。
+* text=auto eol=lf

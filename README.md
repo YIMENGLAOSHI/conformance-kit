@@ -19,6 +19,7 @@
 | ③ | 统一 CLI + 确定性回执 | [`conformance/run.py`](conformance/run.py) · 回执规范 [`docs/RECEIPT.md`](docs/RECEIPT.md) |
 | ④ | 条款 → 检查项 → 团队产物映射 | [`docs/STANDARDS-MAP.md`](docs/STANDARDS-MAP.md) |
 | ⑤ | 测试 + CI（样例可复算、回执确定性） | [`tests/`](tests/) · [`tools/verify_samples.py`](tools/verify_samples.py) · [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
+| ⑥ | 第三方接入说明（钉版本、最小示例、跨平台约定） | [`docs/INTEGRATE.md`](docs/INTEGRATE.md) · [`.gitattributes`](.gitattributes) |
 
 另有：预注册 [`prereg/0001-conformance-kit.md`](prereg/0001-conformance-kit.md)、证据分级
 [`docs/EVIDENCE-LEVELS.md`](docs/EVIDENCE-LEVELS.md)、上游登记 [`UPSTREAM.md`](UPSTREAM.md)、
@@ -53,6 +54,31 @@ python -m pytest -q
 ```
 
 退出码：0 没有 `FAIL`；1 至少一项 `FAIL`；2 用法或 I/O 错误；3 仅在 `--strict` 下（没有 `FAIL` 但存在 `NOT_VERIFIED`）。
+
+## 接入（第三方）
+
+把本仓当依赖用只要三件事：**钉住一个 sha**、跑一次、**把回执提交进你的仓**。
+完整说明见 [`docs/INTEGRATE.md`](docs/INTEGRATE.md)（含最轻的 MIDI 示例、要提交什么、跨平台坑）。
+先用最轻的域试一遍：
+
+```bash
+git clone --branch v0.1.0 --depth 1 https://github.com/YIMENGLAOSHI/conformance-kit
+cd conformance-kit
+
+python -m conformance.run --kit midi-musicxml \
+  --input kits/midi-musicxml/samples/minimal_ok.musicxml --receipt /tmp/m.json
+python -m conformance.run --verify-receipt /tmp/m.json
+# 期望 core_sha256 = a011040b448c0a1193114e07245e6f7c2299c82ac091f669ef0423e99df4c6cf
+```
+
+版本钉 sha 而不是 tag（tag 会移动，sha 不会）：
+
+```bash
+git ls-remote https://github.com/YIMENGLAOSHI/conformance-kit 'refs/tags/v0.1.0^{}'
+```
+
+已按此方式接入的仓：[`drug-line`](https://github.com/YIMENGLAOSHI/drug-line)（钉 sha + 回执逐字节复算门禁，
+一条命令可外部复算，见其 `docs/REPRODUCE.md`）。
 
 ## 状态口径
 

@@ -26,7 +26,25 @@
 - `tools/verify_samples.py`：两次运行逐字节一致 + 与期望回执逐字节比对 + 独立重算 `core_sha256`。
 - `tools/build_tables.py`：生成 `reports/` 表体与未验证项清单。
 
-### 已知边界
+### 跨平台确定性（发布前修复）
+
+回执的两个哈希（`catalog.sha256`、`input.sha256`）都是字节哈希，此前有两个平台相关的漏口：
+
+- **检出**：Windows 上 `core.autocrlf=true` 会把 `standards/catalog.yaml` 与文本样本转成 CRLF，
+  `catalog.sha256` 从 `8fa4a87d…` 变为 `e079e21c…`，同一份提交在两个平台算出不同 `core_sha256`。
+  新增 `.gitattributes`（`* text=auto eol=lf`）钉死检出；不改任何 blob 字节，故已提交回执全部继续有效。
+- **写盘**：`receipt.dump_receipt()` 用默认文本模式，Windows 会把 `\n` 翻成 `\r\n`，回执字节与 Linux 不同。
+  改为 `newline="\n"`；`tools/extract_ifc_schema.py` 同步修正。
+- CI 新增 `windows-latest` 作业：断言工作树无 CRLF、回执无 `\r`、`verify_samples` 与 Linux 逐字节一致。
+
+### 对外接入
+
+- `docs/INTEGRATE.md`：钉版本（用 sha 不用 tag）、最轻的 MIDI 示例、要提交什么、
+  退出码口径、跨平台坑、以及"`NOT_VERIFIED` 是设计输出不是失败"的用法约定。
+- 首个 tag `v0.1.0` 与 GitHub release：此前版本号已写 0.1.0 但无任何 tag，
+  外部无法钉住一个版本——本版补齐。
+
+
 
 - ISO 19650-1/-2、ISO 10303-21、Standard MIDI Files 1.0 的条款级正文未取得，相关条目一律 `unverified`。
 - MusicXML 只覆盖 XSD 的已列子集，不等于完整 XSD 校验。

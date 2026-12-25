@@ -79,6 +79,8 @@ def verify_receipt(receipt: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def dump_receipt(receipt: Dict[str, Any], path: str) -> None:
-    with open(path, "w", encoding="utf-8") as fh:
+    # newline="\n"：默认文本模式在 Windows 会把 \n 翻成 \r\n，使同一份回执在两个平台
+    # 写出不同字节，"逐字节一致"就不成立了。回执是字节级产物，写入必须与平台无关。
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(json.dumps(receipt, ensure_ascii=False, indent=2, sort_keys=True))
         fh.write("\n")
