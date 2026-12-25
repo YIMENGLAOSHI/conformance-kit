@@ -8,6 +8,12 @@
 
 from __future__ import annotations
 
+from .console import harden_streams as _harden_streams
+
+# 所有入口（CLI、tools/、kits/*/check.py）都会导入本包，在这里统一兜住
+# Windows 非 UTF-8 标准输出导致的 UnicodeEncodeError（详见 conformance/console.py）。
+_harden_streams()
+
 __version__ = "0.1.0"
 ENGINE_NAME = "conformance-kit"
 RECEIPT_SCHEMA = "conformance-kit/receipt/1"

@@ -52,11 +52,16 @@ def test_no_token_like_strings_in_commit_messages():
             ["git", "-C", REPO_ROOT, "log", "--all", "--format=%B"],
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             timeout=60,
         )
     except (FileNotFoundError, subprocess.SubprocessError):
         pytest.skip("NOT_VERIFIED: 无法读取 git 提交历史")
     if proc.returncode != 0:
         pytest.skip("NOT_VERIFIED: 当前目录不是 git 仓库或没有提交历史")
+    # 提交信息一律按 UTF-8 读：Windows 的默认语言编码解不了中文提交信息，
+    # 会让 stdout 变成 None 而在 pattern.search(None) 处抛出 TypeError。
+    stdout = proc.stdout or ""
     for label, pattern in PATTERNS.items():
-        assert not pattern.search(proc.stdout), "提交信息里发现疑似令牌：%s" % label
+        assert not pattern.search(stdout), "提交信息里发现疑似令牌：%s" % label
