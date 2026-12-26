@@ -6,7 +6,7 @@
     "catalog": {
       "catalog_version": "1.0.0",
       "schema": "conformance-kit/catalog/1",
-      "sha256": "68de51cb70258b4892abf054adca5e0f285af3c6628e78207bc95aa49ed61873"
+      "sha256": "e1777d52b3d7dbc7d488dce5b982b4349b91018d37f5c99f38d5fbed0747e712"
     },
     "checks": [
       {
@@ -114,7 +114,7 @@
     ],
     "engine": {
       "name": "conformance-kit",
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     "evidence": {
       "attestation": {
@@ -128,14 +128,14 @@
       "synthetic_input": true
     },
     "input": {
-      "bytes": 290,
+      "bytes": 284,
       "meta": {
         "artifact_kind": "announcement-card",
         "note": "合成判例：ground 合格但含统计到理解推理",
         "synthetic": true
       },
       "name": "card_r4_claim.json",
-      "sha256": "794a12e61cfcd151c73ae04349ca03a41ddc55b9b82faae014e57cc559b670ad",
+      "sha256": "3a675adae65995b99615f7b5ab0f055842c9cc962ad0a4582c33059c808a7035",
       "synthetic": true
     },
     "kit": {
@@ -172,7 +172,7 @@
       "total": 4
     }
   },
-  "core_sha256": "50cd008091d02ee5c53cba6b52192cc3a84ed5b13af4d193fb6908766041050f",
+  "core_sha256": "a553ccc3a0ecc9132a41dba514a45885e1eeaf74839f00ba6437266aafc0e4b2",
   "cwd": ".",
   "generated_at": "1970-01-01T00:00:00Z",
   "input_path": "kits/deed-quota/samples/card_r4_claim.json",

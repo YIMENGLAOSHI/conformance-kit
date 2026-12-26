@@ -6,7 +6,7 @@
     "catalog": {
       "catalog_version": "1.0.0",
       "schema": "conformance-kit/catalog/1",
-      "sha256": "8fa4a87dbe50573e3d2c0fa07aa78f6cacc8eda11afc479867cce5e3b62227e7"
+      "sha256": "e1777d52b3d7dbc7d488dce5b982b4349b91018d37f5c99f38d5fbed0747e712"
     },
     "checks": [
       {
@@ -671,7 +671,7 @@
       "total": 21
     }
   },
-  "core_sha256": "df74949c7d42a76fd1b86fd45dfe45048134000f0b4f0d7bd0f446c54dc031f7",
+  "core_sha256": "a7f7d624a85dec321c8bcf40abb1f5e8ed4421384a81b48966257349c137160d",
   "cwd": ".",
   "generated_at": "1970-01-01T00:00:00Z",
   "input_path": "kits/ifc-iso19650/samples/minimal_ok.ifc",

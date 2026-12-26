@@ -2,23 +2,22 @@
   "schema": "conformance-kit/lock/1",
   "pin": {
     "repo": "YIMENGLAOSHI/conformance-kit",
-    "commit": "81b3bde31fdb15781e852ecc2059f32a52514976",
+    "commit": "1e6dcaeb6bc4421c67f368f467144ea222b7ade3",
     "version": "0.1.1"
   },
-  "note": "本仓随模板发的这份是自验用的：input 指向 kit 自己的 samples，只在 kit 仓里跑得通。你拷走后请用 tools/init_lock.py 对**你自己的输入**重新生成（它会自动填 core 与 pin），不要照抄这里的 core——输入路径会进 core.input，换路径就一定换哈希。",
   "entries": [
     {
       "kit": "midi-musicxml",
       "input": "kits/midi-musicxml/samples/minimal_ok.musicxml",
       "receipt": "kits/midi-musicxml/expected/minimal_ok.musicxml.receipt.json",
-      "core_sha256": "dc71890590f975b3af4a2a270fd01d808f3a396386aeaf93d98cd5b8b46369a3",
+      "core_sha256": "f1365335ad611f76c18861f8008d2d9576b0ebc678f6465c26bb71064a4fd165",
       "note": "最轻的域，先拿它试通链路"
     },
     {
       "kit": "gxp-data-integrity",
       "input": "kits/gxp-data-integrity/samples/card_ok.json",
       "receipt": "kits/gxp-data-integrity/expected/card_ok.json.receipt.json",
-      "core_sha256": "704227c9bf28475645b7974d1503b6b3e9aa11540f6a672590b6fe9f2e7c1955",
+      "core_sha256": "62926d8ba4651584489a8122aec70ad785b6508defbbbe8d45d4718a8a9d9480",
       "note": "换成一个必然 PASS 的输入，用来证明链路通；真实项目请换成你自己的卡面"
     }
   ]

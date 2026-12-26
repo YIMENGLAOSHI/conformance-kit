@@ -6,7 +6,7 @@
     "catalog": {
       "catalog_version": "1.0.0",
       "schema": "conformance-kit/catalog/1",
-      "sha256": "68de51cb70258b4892abf054adca5e0f285af3c6628e78207bc95aa49ed61873"
+      "sha256": "e1777d52b3d7dbc7d488dce5b982b4349b91018d37f5c99f38d5fbed0747e712"
     },
     "checks": [
       {
@@ -110,7 +110,7 @@
     ],
     "engine": {
       "name": "conformance-kit",
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     "evidence": {
       "attestation": {
@@ -124,14 +124,14 @@
       "synthetic_input": true
     },
     "input": {
-      "bytes": 222,
+      "bytes": 216,
       "meta": {
         "artifact_kind": "announcement-card",
         "note": "合成判例：宣告专名但 ground 为空 + 残留形容词",
         "synthetic": true
       },
       "name": "card_missing_ground.json",
-      "sha256": "96b5d516de1d9b46825db80fb5b796ac858c3d072fdeeccd6d0a8134c2388949",
+      "sha256": "c80cbb42d2d4ad28204a41fcd86e23b62582ad45a7d9a0715257fdf04ea57929",
       "synthetic": true
     },
     "kit": {
@@ -168,7 +168,7 @@
       "total": 4
     }
   },
-  "core_sha256": "e11dc0bd02b0c3701fe819f8717db7e80b218d6d03961789ce3fbab844884700",
+  "core_sha256": "0a8733104512ba2650a74da6ad3091e986fafc92e8cc91b11c2fea5d3fd6b3d9",
   "cwd": ".",
   "generated_at": "1970-01-01T00:00:00Z",
   "input_path": "kits/deed-quota/samples/card_missing_ground.json",

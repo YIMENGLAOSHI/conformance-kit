@@ -6,7 +6,7 @@
     "catalog": {
       "catalog_version": "1.0.0",
       "schema": "conformance-kit/catalog/1",
-      "sha256": "68de51cb70258b4892abf054adca5e0f285af3c6628e78207bc95aa49ed61873"
+      "sha256": "e1777d52b3d7dbc7d488dce5b982b4349b91018d37f5c99f38d5fbed0747e712"
     },
     "checks": [
       {
@@ -114,7 +114,7 @@
     ],
     "engine": {
       "name": "conformance-kit",
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     "evidence": {
       "attestation": {
@@ -128,14 +128,14 @@
       "synthetic_input": true
     },
     "input": {
-      "bytes": 348,
+      "bytes": 341,
       "meta": {
         "artifact_kind": "announcement-card",
         "note": "合成判例：三条款全过的正例",
         "synthetic": true
       },
       "name": "card_ok.json",
-      "sha256": "27f7386041d7fc23465d4c089c59a32fb0f1a471bf66c0f4fafd1a603e53cf53",
+      "sha256": "7bc1865cd8cb7594f3c5bbfb7b1948cb870d53db37821f8bdf021de318091e6b",
       "synthetic": true
     },
     "kit": {
@@ -172,7 +172,7 @@
       "total": 4
     }
   },
-  "core_sha256": "06b24fbd93c11a668bca97939291257729014a6540bb78290b5037ef0d09fb1b",
+  "core_sha256": "cbc50a212c90594fe2879716f24751ac04119f6fb5801818421fa7b66f19bb7d",
   "cwd": ".",
   "generated_at": "1970-01-01T00:00:00Z",
   "input_path": "kits/deed-quota/samples/card_ok.json",
