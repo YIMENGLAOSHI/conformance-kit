@@ -6,6 +6,11 @@
 
 **跨领域「标准即代码」符合性工具包：把公开标准条款变成可机器检查、可复算、可追溯的检查项与证据回执。**
 
+当前发布 **`v0.1.1`**（附注标签，`refs/tags/v0.1.1^{}` → `81b3bde31fdb15781e852ecc2059f32a52514976`）：
+[release 说明](https://github.com/YIMENGLAOSHI/conformance-kit/releases/tag/v0.1.1) ｜ 变更 [`CHANGELOG.md`](CHANGELOG.md)。
+`core.engine.version` 参与哈希，所以 0.1.1 的 13 份期望回执 core 与 0.1.0 全都不同——**要哈希不变就继续钉 `v0.1.0` 的
+`c64241e808f46b69632b0ffff2cd571fb69cdda5`**，两个版本都成立，只是指不同时刻的能力。
+
 本仓库覆盖三个域：**IFC / ISO 19650**、**药品数据完整性 / GxP**、**MIDI / MusicXML**。
 它**不是认证机构**，不给出认证结论或法律意见；它只回答「在只引用可公开核到的条款原文这一约束下，
 每个条款能机器判定到什么程度，不能判定的部分如何诚实地落到 `NOT_VERIFIED` 与人工核查清单」。
