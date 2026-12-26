@@ -16,7 +16,7 @@
 |---|---|---|
 | ① | 标准目录（id、名称、版本、发布机构、来源链接、适用范围、可机器检查条款、人工核查条款） | [`standards/catalog.yaml`](standards/catalog.yaml) · 说明 [`docs/CATALOG.md`](docs/CATALOG.md) · 版本变更记录 [`standards/CHANGELOG.md`](standards/CHANGELOG.md) |
 | ② | 三个可执行 kit（检查脚本、样例、期望输出、失败信息模板、`NOT_VERIFIED` 处理） | [`kits/ifc-iso19650/`](kits/ifc-iso19650/) · [`kits/gxp-data-integrity/`](kits/gxp-data-integrity/) · [`kits/midi-musicxml/`](kits/midi-musicxml/) |
-| ③ | 统一 CLI + 确定性回执 | [`conformance/run.py`](conformance/run.py) · 回执规范 [`docs/RECEIPT.md`](docs/RECEIPT.md) |
+| ③ | 统一 CLI + 确定性回执 | [`conformance/run.py`](conformance/run.py) · 回执规范 [`docs/RECEIPT.md`](docs/RECEIPT.md) · 与账号内另一套回执的对照 [`docs/RECEIPT-SCHEMAS.md`](docs/RECEIPT-SCHEMAS.md) |
 | ④ | 条款 → 检查项 → 团队产物映射 | [`docs/STANDARDS-MAP.md`](docs/STANDARDS-MAP.md) |
 | ⑤ | 测试 + CI（样例可复算、回执确定性） | [`tests/`](tests/) · [`tools/verify_samples.py`](tools/verify_samples.py) · [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
 | ⑥ | 第三方接入说明（钉版本、最小示例、跨平台约定） | [`docs/INTEGRATE.md`](docs/INTEGRATE.md) · [`.gitattributes`](.gitattributes) |
@@ -137,7 +137,7 @@ conformance-kit/
 │   ├── samples/                 样例输入 + .meta.json
 │   ├── expected/                期望回执（脚本生成）
 │   └── README.md
-├── docs/                        STANDARDS-MAP / EVIDENCE-LEVELS / CATALOG / RECEIPT
+├── docs/                        STANDARDS-MAP / EVIDENCE-LEVELS / CATALOG / RECEIPT / RECEIPT-SCHEMAS / INTEGRATE
 ├── tools/
 │   ├── verify_samples.py        样例复算 + 回执确定性
 │   ├── build_tables.py          生成 reports/ 表体
