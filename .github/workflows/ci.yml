@@ -44,6 +44,9 @@ jobs:
       - name: "表体生成器漂移检查"
         run: python tools/build_tables.py --check
 
+      - name: "消费方模板自验（锁文件 + 重跑一致）"
+        run: python tools/verify_lock.py --lock examples/consumer-template/conformance.lock.json --rerun
+
       - name: "CLI 冒烟：三个 kit 与回执校验"
         run: |
           python -m conformance.run --list-kits

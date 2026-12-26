@@ -1,0 +1,46 @@
+# 拷到你的仓：.github/workflows/conformance.yml
+# 作用：按 conformance.lock.json 里钉的 sha 检出 kit，核回执自洽 + 重跑一致。
+# 这不是"可选的额外检查"——它守的是"你的回执还是不是那串哈希"。
+name: conformance
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: conformance-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  conformance:
+    name: "合规回执复算"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: "按锁里的 sha 检出 kit（钉 sha，不钉 tag）"
+        run: |
+          set -euo pipefail
+          sha=$(python -c "import json;print(json.load(open('conformance.lock.json'))['pin']['commit'])")
+          echo "pinned kit: $sha"
+          git clone --filter=blob:none --no-checkout https://github.com/YIMENGLAOSHI/conformance-kit deps/conformance-kit
+          git -C deps/conformance-kit checkout "$sha"
+          git -C deps/conformance-kit rev-parse HEAD
+
+      - name: "核锁：回执自洽 + 重跑一致（核不了就失败，不跳过）"
+        env:
+          PYTHONPATH: deps/conformance-kit
+          PYTHONIOENCODING: utf-8
+        run: |
+          set -euo pipefail
+          python deps/conformance-kit/tools/verify_lock.py \
+            --lock conformance.lock.json --rerun --strict

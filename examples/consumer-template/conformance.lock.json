@@ -1,0 +1,25 @@
+{
+  "schema": "conformance-kit/lock/1",
+  "pin": {
+    "repo": "YIMENGLAOSHI/conformance-kit",
+    "commit": "81b3bde31fdb15781e852ecc2059f32a52514976",
+    "version": "0.1.1"
+  },
+  "note": "消费方钉版模板。pin.commit 换成你要钉的 40 位 sha；entries 里每个输入对应一行，core_sha256 是你第一次跑出来的值，此后每次 CI 都由 tools/verify_lock.py 核。input/receipt 用相对路径——在你自己的仓里换成你自己的文件。",
+  "entries": [
+    {
+      "kit": "midi-musicxml",
+      "input": "kits/midi-musicxml/samples/minimal_ok.musicxml",
+      "receipt": "kits/midi-musicxml/expected/minimal_ok.musicxml.receipt.json",
+      "core_sha256": "dc71890590f975b3af4a2a270fd01d808f3a396386aeaf93d98cd5b8b46369a3",
+      "note": "最轻的域，先拿它试通链路"
+    },
+    {
+      "kit": "gxp-data-integrity",
+      "input": "kits/gxp-data-integrity/samples/card_ok.json",
+      "receipt": "kits/gxp-data-integrity/expected/card_ok.json.receipt.json",
+      "core_sha256": "704227c9bf28475645b7974d1503b6b3e9aa11540f6a672590b6fe9f2e7c1955",
+      "note": "换成一个必然 PASS 的输入，用来证明链路通；真实项目请换成你自己的卡面"
+    }
+  ]
+}

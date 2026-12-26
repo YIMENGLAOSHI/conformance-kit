@@ -93,6 +93,34 @@ steps:
 `NOT_VERIFIED` 是**设计输出**，不是失败：它表示"这条条款原文没拿到，机器不敢判"。
 把 `NOT_VERIFIED` 当红的仓，最后一定会去改断言——那是把诚实换成了绿灯。
 
+## 3.5 用锁文件记住你钉的版本（推荐）
+
+上一节靠 `git diff --exit-code` 守"回执没被悄悄换掉"。它够用，但有个空档：
+**换了 kit 版本、或换了输入，再提交一份新回执**，`git diff` 是干净的，没人知道哈希为什么变了。
+
+补法是一份 `conformance.lock.json`：
+
+```json
+{
+  "schema": "conformance-kit/lock/1",
+  "pin": {"repo": "YIMENGLAOSHI/conformance-kit", "commit": "<40 位 sha>", "version": "0.1.1"},
+  "entries": [
+    {"kit": "midi-musicxml", "input": "data/your.xml",
+     "receipt": "compliance/receipts/your.json",
+     "core_sha256": "<你第一次跑出来的值>"}
+  ]
+}
+```
+
+然后用 `tools/verify_lock.py` 核两遍：回执自洽（重算 == 自报）、重算 == 锁里登记；
+加 `--rerun` 再直接重跑一遍比哈希——核的是"还能不能算出来"，不只是"文件没被改"。
+
+现成可拷的模板（含 workflow）：[`examples/consumer-template/`](../examples/consumer-template/)。
+本仓 CI 每次都拿它自验一次（锁 + 重跑），所以它不会烂在仓库里。
+
+升级 kit 时锁必须一起改，并且要在提交信息里说清"哪几行 core 变了、为什么"——
+版本参与哈希，换了版本必然换哈希，这不是需要遮掩的事。
+
 ## 4. 回执契约（三条就够）
 
 1. `core` 里不含时间戳、路径、命令行；它们在外层信封，不参与哈希。

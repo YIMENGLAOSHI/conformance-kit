@@ -28,6 +28,7 @@
 | ④ | 条款 → 检查项 → 团队产物映射 | [`docs/STANDARDS-MAP.md`](docs/STANDARDS-MAP.md) |
 | ⑤ | 测试 + CI（样例可复算、回执确定性） | [`tests/`](tests/) · [`tools/verify_samples.py`](tools/verify_samples.py) · [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
 | ⑥ | 第三方接入说明（钉版本、最小示例、跨平台约定） | [`docs/INTEGRATE.md`](docs/INTEGRATE.md) · [`.gitattributes`](.gitattributes) |
+| ⑦ | 消费方钉版模板（锁文件 + CI 门禁，可整目录拷走） | [`examples/consumer-template/`](examples/consumer-template/) · [`tools/verify_lock.py`](tools/verify_lock.py) |
 | ⑦ | 跨仓引用校验（谁钉了谁、那串哈希是否真对得上；外加扫描没登记的引用） | [`citations.json`](citations.json) · [`tools/verify_citations.py`](tools/verify_citations.py) |
 
 另有：预注册 [`prereg/0001-conformance-kit.md`](prereg/0001-conformance-kit.md)、证据分级
