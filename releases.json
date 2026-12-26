@@ -1,0 +1,30 @@
+{
+  "schema": "conformance-kit/releases/1",
+  "note": "已发布标签的指向登记。由 tools/verify_releases.py 核：远端有该标签、剥出来的提交等于登记的 commit、形态（附注/轻量）与 annotated 一致。标签移动不是错，移动了却不同步这里才是错——那种情况下所有写着旧 sha 的文档都已过期。核不了（无网络）报 NOT_VERIFIED，不降级成通过。",
+  "releases": [
+    {
+      "tag": "v0.1.0",
+      "commit": "c64241e808f46b69632b0ffff2cd571fb69cdda5",
+      "annotated": true,
+      "tag_object": "3dcd7b973939a911decb7c3b421f6d50aa60f0bc",
+      "named_in": [
+        "README.md",
+        "docs/INTEGRATE.md",
+        "docs/VERSION-PINNING.md"
+      ],
+      "why": "首个发布；标签曾被重指过一次（442598d → c64241e，Windows 作业红后修的），过程写在该 release 正文里"
+    },
+    {
+      "tag": "v0.1.1",
+      "commit": "81b3bde31fdb15781e852ecc2059f32a52514976",
+      "annotated": true,
+      "tag_object": "3205e91f69fde921120470643bafdf71cec59ae1",
+      "named_in": [
+        "README.md",
+        "docs/INTEGRATE.md",
+        "docs/VERSION-PINNING.md"
+      ],
+      "why": "把 0.1.0 之后三轮（引用登记、扫描闸门、跨仓核验）固化成可钉住的版本；13 份期望回执 core 全变"
+    }
+  ]
+}

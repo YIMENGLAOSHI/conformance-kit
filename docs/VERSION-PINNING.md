@@ -65,6 +65,11 @@ python -m conformance.run --kit midi-musicxml \
 **钉 40 位 sha，不要只写标签名。** 标签会移动：`v0.1.0` 就因为 Windows 作业红过而重指过一次
 （`442598d` → `c64241e`），过程写在那次的 release 正文里。
 
+不过"标签会移动"这句话本身也被守着了：`releases.json` 登记每个已发布标签**应当**指向哪个提交，
+CI 里的"标签指向校验"作业每次问一次远端——远端没有该标签、剥出来的提交不是登记值、
+或者标签被换成了轻量形态（`refs/tags/<tag>^{}` 会取不到东西），三种都红。
+移动标签不算错，移动了却不同步这里才算错：那意味着所有写着旧 sha 的地方都已经过期。
+
 ## 这条主张本身也被机器核
 
 `citations.json` 里有一条 `kit-two-versions-differ-only-in-version`，

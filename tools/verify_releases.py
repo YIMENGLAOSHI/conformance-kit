@@ -1,0 +1,196 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""校验已发布标签的指向：`releases.json` 说 `v0.1.1` 在哪，就必须在哪。
+
+为什么需要它：整个仓库都在教人"钉 40 位 sha，不要钉 tag，因为 tag 会移动"——
+`v0.1.0` 就真的移动过一次（`442598d` → `c64241e`，Windows 作业红了之后修的）。
+但"tag 会移动"这句话本身此前没有任何机器在守：移动之后，README、`docs/INTEGRATE.md`、
+release 正文里写下的 sha 就静默过期，而所有测试仍然是绿的。
+
+本工具核三件事（对 `releases.json` 里每条登记）：
+
+1. 远端确实有这个标签；
+2. 标签**剥出来的提交**（`refs/tags/<tag>^{}`）等于登记的 `commit`；
+3. 登记的 `annotated` 与实际形态一致——轻量标签不会产生 `^{}` 行，
+   而文档里让人执行的 `git ls-remote 'refs/tags/<tag>^{}'` 在轻量标签上返回空。
+   （这个坑本项目真踩过：`v0.1.1` 一开始用 API 建成轻量标签，那条命令空手而归。）
+
+标签移动不是罪：只要同步改 `releases.json` 与文档，本工具就是绿的。它的作用是把
+"移动了但没同步"变成一次红灯，而不是一次静默过期。
+
+退出码：0 全对得上；1 有对不上的；2 用法或 I/O 错误；3 仅 ``--strict`` 且存在
+``NOT_VERIFIED``（例如取不到远端）。
+
+用法::
+
+    python tools/verify_releases.py --check                 # 问远端（默认 origin）
+    python tools/verify_releases.py --check --offline       # 只看本地标签（未 fetch 则 NOT_VERIFIED）
+    python tools/verify_releases.py --check --remote https://github.com/YIMENGLAOSHI/conformance-kit
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+from typing import Dict, List, Optional, Tuple
+
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RELEASES_PATH = os.path.join(REPO_ROOT, "releases.json")
+
+SCHEMA = "conformance-kit/releases/1"
+PASS = "PASS"
+FAIL = "FAIL"
+NOT_VERIFIED = "NOT_VERIFIED"
+
+HEX40 = re.compile(r"^[0-9a-f]{40}$")
+
+
+def _ls_remote(remote: str, pattern: str) -> Optional[Dict[str, str]]:
+    """``git ls-remote <remote> <pattern>`` → {ref: sha}；取不到（无网络/无远端）返回 None。"""
+    try:
+        proc = subprocess.run(
+            ["git", "ls-remote", remote, pattern],
+            cwd=REPO_ROOT,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            timeout=90,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if proc.returncode != 0:
+        return None
+    refs: Dict[str, str] = {}
+    for line in proc.stdout.decode("utf-8", "replace").splitlines():
+        parts = line.split()
+        if len(parts) == 2:
+            refs[parts[1]] = parts[0]
+    return refs
+
+
+def _local_tag(tag: str) -> Optional[Tuple[str, str, str]]:
+    """本地标签 → (对象类型 tag/commit, 标签对象或提交的 sha, 剥出来的提交 sha)。
+
+    ``git ls-remote`` 只给 ``^{}`` 行来表示"这是附注标签"；本地则要看对象类型，
+    否则轻量标签会被当成附注标签放过去（离线模式就会假绿）。
+    """
+    def run(*args: str) -> Optional[str]:
+        try:
+            proc = subprocess.run(
+                ["git"] + list(args), cwd=REPO_ROOT,
+                stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+            )
+        except (OSError, subprocess.SubprocessError):
+            return None
+        if proc.returncode != 0:
+            return None
+        return proc.stdout.decode("utf-8", "replace").strip() or None
+
+    kind = run("cat-file", "-t", "refs/tags/%s" % tag)
+    direct = run("rev-parse", "refs/tags/%s" % tag)
+    peeled = run("rev-parse", "refs/tags/%s^{}" % tag)
+    if direct is None:
+        return None
+    return kind or "commit", direct, peeled or ""
+
+
+def check_release(release: Dict[str, str], remote: Optional[str], offline: bool) -> Tuple[str, List[str]]:
+    notes: List[str] = []
+    status = PASS
+    tag = release.get("tag", "")
+    want_commit = release.get("commit", "")
+    want_annotated = bool(release.get("annotated", True))
+    want_object = release.get("tag_object") or ""
+
+    if not tag or not HEX40.match(want_commit or ""):
+        return FAIL, ["登记不完整：tag=%r commit=%r" % (tag, want_commit)]
+
+    if offline:
+        local = _local_tag(tag)
+        if local is None:
+            return NOT_VERIFIED, ["本地没有标签 %s（git fetch --tags 可补齐）" % tag]
+        kind, direct, peeled = local
+        if want_annotated and kind != "tag":
+            notes.append("标签 %s 是轻量的（对象类型 %s），不是登记的附注标签" % (tag, kind))
+            notes.append("git ls-remote 'refs/tags/%s^{}' 会返回空——要么改成附注标签，要么改文档" % tag)
+            return FAIL, notes
+        peeled = peeled or ""
+    else:
+        # 用通配符问：只匹配精确 ref 时 git 不会附上 ^{} 那一行，形态就看不出来。
+        refs = _ls_remote(remote or "origin", "refs/tags/%s*" % tag)
+        if refs is None:
+            return NOT_VERIFIED, ["取不到远端 %r（无网络或无权限），未核" % (remote or "origin")]
+        direct = refs.get("refs/tags/%s" % tag, "")
+        peeled = refs.get("refs/tags/%s^{}" % tag, "")
+        if not direct:
+            return FAIL, ["远端没有标签 %s（登记表说有）" % tag]
+
+    if want_annotated and not peeled:
+        notes.append("标签 %s 是轻量的：refs/tags/%s^{} 取不到提交" % (tag, tag))
+        notes.append("文档里那条 git ls-remote 'refs/tags/%s^{}' 会返回空——要么改成附注标签，要么改文档" % tag)
+        return FAIL, notes
+
+    actual_commit = peeled or direct
+    if actual_commit != want_commit:
+        notes.append("标签 %s 指向 %s，登记值是 %s" % (tag, actual_commit[:12], want_commit[:12]))
+        notes.append("标签被移动过：同步 releases.json 与文档后再提交，否则所有写着这个 sha 的地方都已过期")
+        return FAIL, notes
+
+    if want_object and want_object != direct:
+        notes.append("标签对象已更换：%s → %s（提交没变）" % (want_object[:12], direct[:12]))
+        notes.append("同一提交重打过标签：release 正文与文档里的说明可能过期，确认后更新 tag_object")
+        return FAIL, notes
+
+    notes.append("%s → %s（%s）" % (tag, want_commit[:12], "附注" if peeled else "轻量"))
+    return status, notes
+
+
+def load(path: str) -> Dict:
+    with open(path, "r", encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="校验已发布标签的指向")
+    parser.add_argument("--check", action="store_true", help="执行校验（默认动作）")
+    parser.add_argument("--releases", default=RELEASES_PATH, help="发布登记文件（JSON）")
+    parser.add_argument("--remote", default="origin", help="询问哪个远端（默认 origin）")
+    parser.add_argument("--offline", action="store_true", help="只核本地标签，不问远端")
+    parser.add_argument("--strict", action="store_true", help="NOT_VERIFIED 时退出码为 3")
+    parser.add_argument("--quiet", action="store_true", help="只打印汇总")
+    args = parser.parse_args()
+
+    if not os.path.isfile(args.releases):
+        print("[releases] 找不到登记文件：%s" % args.releases, file=sys.stderr)
+        return 2
+    doc = load(args.releases)
+    if doc.get("schema") != SCHEMA:
+        print("[releases] schema 不符：%r" % doc.get("schema"), file=sys.stderr)
+        return 2
+
+    entries = doc.get("releases", [])
+    counts = {PASS: 0, FAIL: 0, NOT_VERIFIED: 0}
+    for release in entries:
+        status, notes = check_release(release, args.remote, args.offline)
+        counts[status] += 1
+        if not args.quiet:
+            print("[%s] %s" % (status, release.get("tag", "<no tag>")))
+            for note in notes:
+                print("      - %s" % note)
+
+    print(
+        "[releases] tags=%d pass=%d fail=%d not_verified=%d"
+        % (len(entries), counts[PASS], counts[FAIL], counts[NOT_VERIFIED])
+    )
+    if counts[FAIL]:
+        return 1
+    if args.strict and counts[NOT_VERIFIED]:
+        return 3
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

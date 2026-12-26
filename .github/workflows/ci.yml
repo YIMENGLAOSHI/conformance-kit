@@ -146,3 +146,25 @@ jobs:
 
       - name: "扫描文档里没登记的哈希（贴一串来源不明的哈希，这里就挂）"
         run: python tools/verify_citations.py --scan --strict-scan
+
+  # 这个仓库到处写着"钉 sha 不钉 tag，因为 tag 会移动"（v0.1.0 就真移动过一次）。
+  # 但那句话本身以前没人守：tag 移动之后文档里写的 sha 静默过期，测试照样全绿。
+  # 这个作业核三件事——远端有该标签、剥出来的提交等于登记值、形态与登记一致。
+  releases:
+    name: "标签指向校验"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: "问远端：标签是否还指向登记的提交"
+        run: python tools/verify_releases.py --check --remote origin
+
+      - name: "看本地：标签是附注还是轻量（轻量会让文档里那条 ^{} 命令返回空）"
+        run: python tools/verify_releases.py --check --offline
