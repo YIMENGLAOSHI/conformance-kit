@@ -139,3 +139,25 @@ def test_own_docs_are_fully_registered(capsys):
     with open(CITATIONS, encoding="utf-8") as fh:
         doc = json.load(fh)
     assert tool.scan(doc, [REPO_ROOT], quiet=False) == 0, capsys.readouterr().out
+
+
+def test_shallow_clone_is_not_verified_not_fail(monkeypatch):
+    """浅克隆里老提交取不到，是本地取样不全，不是引用写错——报 NOT_VERIFIED 并给补齐命令。"""
+    tool = _load_tool()
+    entry = {
+        "id": "old-pin",
+        "consumer_repo": "YIMENGLAOSHI/conformance-kit",
+        "cited_repo": "YIMENGLAOSHI/conformance-kit",
+        "cited_commit": "a" * 40,
+        "artifacts": [{"kind": "file", "path": "x", "sha256": "0" * 64}],
+    }
+    monkeypatch.setattr(tool, "_git", lambda *a, **k: (128, b""))
+    monkeypatch.setattr(tool, "_is_shallow", lambda *a, **k: True)
+    status, notes = tool.check_entry(entry, REPO_ROOT)
+    assert status == tool.NOT_VERIFIED
+    assert any("git fetch origin" in n for n in notes)
+
+    monkeypatch.setattr(tool, "_is_shallow", lambda *a, **k: False)
+    status, notes = tool.check_entry(entry, REPO_ROOT)
+    assert status == tool.FAIL
+    assert any("不存在" in n for n in notes)

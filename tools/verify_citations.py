@@ -133,6 +133,11 @@ def _check_artifact(
     return FAIL, "未知 kind=%r（只支持 file / receipt_core）" % kind
 
 
+def _is_shallow(repo_dir: str) -> bool:
+    code, out = _git(repo_dir, "rev-parse", "--is-shallow-repository")
+    return code == 0 and out.strip() == b"true"
+
+
 def check_entry(entry: Dict[str, Any], repos_root: Optional[str]) -> Tuple[str, List[str]]:
     notes: List[str] = []
     status = PASS
@@ -169,8 +174,18 @@ def check_entry(entry: Dict[str, Any], repos_root: Optional[str]) -> Tuple[str, 
     else:
         code, _ = _git(cited_dir, "cat-file", "-t", cited_commit)
         if code != 0:
-            notes.append("被引用提交不存在：%s" % cited_commit[:12])
-            status = FAIL
+            if _is_shallow(cited_dir):
+                # 浅克隆里老提交本来就不在：这是本地取样不全，不是引用写错。
+                # 报 NOT_VERIFIED 并给出补齐命令，别让人以为引用坏了。
+                notes.append(
+                    "被引用提交不在浅克隆里：%s（git fetch origin %s 可补齐）"
+                    % (cited_commit[:12], cited_commit)
+                )
+                if status == PASS:
+                    status = NOT_VERIFIED
+            else:
+                notes.append("被引用提交不存在：%s" % cited_commit[:12])
+                status = FAIL
         else:
             for artifact in entry.get("artifacts", []):
                 sub_status, note = _check_artifact(cited_dir, cited_commit, artifact)

@@ -186,6 +186,10 @@ conformance-kit/
 - 改 `.github/workflows/*.yml` 后先本地 `python -c "import yaml,sys; yaml.safe_load(open(sys.argv[1]))" <file>`：
   step `name:` 里的裸冒号会让整个 workflow 解析失败（表现为 0‑jobs 秒失败）。
 - 新增条款必须同时给出 `source_url`、`retrieved`；标 `verified` 必须给 `quote`（测试强制）。
+- 跨仓引用分两道：`ci.yml` 的 `citations` 作业管**本仓文档里那些哈希有没有登记**（`--scan --strict-scan`），
+  它只 checkout 自己，所以别的仓那些条目在那里只能是 `NOT_VERIFIED`；
+  `cross-repo.yml` 每周一把 `drug-line`、`TOE-SYLVA` 拉下来，用 `--check --strict` 真核一遍。
+  那个工作流红了不代表引用写错，而是"这次核不动"——兄弟仓拉不下来，或钉的提交在对方仓里没了。
 
 ## 许可证
 

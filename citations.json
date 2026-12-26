@@ -238,6 +238,35 @@
           "why": "1704 字节，隔离于 dfe27bbf7，后由 d9280555d 的批量拆分移出"
         }
       ]
+    },
+    {
+      "id": "gxp-projection-sample-traces-to-drug-line-commit",
+      "what": "GXP kit 里那份字段投影样本自称取自 drug-line 某个提交的三份文件；三串哈希必须等于那三份文件的字节，否则等于伪造来源",
+      "consumer_repo": "YIMENGLAOSHI/conformance-kit",
+      "consumer_file": "UPSTREAM.md",
+      "consumer_must_contain": "09f05e02128231a8d0a476e855dbf8c2077336a6d34c65fa871585f0c9fab87c",
+      "cited_repo": "YIMENGLAOSHI/drug-line",
+      "cited_commit": "62f11f33803212819f256546dfb7015f13b032f2",
+      "artifacts": [
+        {
+          "kind": "file",
+          "path": "data/snapshots/caco2_wang.meta.json",
+          "sha256": "09f05e02128231a8d0a476e855dbf8c2077336a6d34c65fa871585f0c9fab87c",
+          "why": "2,263 B；投影样本的 record.sha256 与 created_at 取自它"
+        },
+        {
+          "kind": "file",
+          "path": "data/snapshots/caco2_wang.csv",
+          "sha256": "59b851ecd9b2801302fc71fa692e26c442030cab92c801a32afed68d80b07305",
+          "why": "78,916 B；快照数据本体"
+        },
+        {
+          "kind": "file",
+          "path": "reports/admet_baseline_run.json",
+          "sha256": "e7f7e436d3f23ef515c1a23687be84764d805431fa021e8bb94e49582b1a222e",
+          "why": "2,623 B；基线运行报告"
+        }
+      ]
     }
   ],
   "external": [
@@ -260,24 +289,6 @@
       "sha256": "4ff8897da018229286deca9ae4f6d34a45bf80bef3616fd985cb22d5c82db211",
       "where": "UPSTREAM.md",
       "why": "MusicXML 4.0 XSD 上游文件，取自 W3C，仓内无原件"
-    },
-    {
-      "sha256": "09f05e02128231a8d0a476e855dbf8c2077336a6d34c65fa871585f0c9fab87c",
-      "where": "UPSTREAM.md",
-      "status": "UNRESOLVED",
-      "why": "指向 drug-line 卡片投影的三个变体（原始字节 / 规范化 / 投影结果），仓内只有投影结果一个文件；三者各自对应哪一个无法判定，不做猜测，留作未解决"
-    },
-    {
-      "sha256": "59b851ecd9b2801302fc71fa692e26c442030cab92c801a32afed68d80b07305",
-      "where": "UPSTREAM.md",
-      "status": "UNRESOLVED",
-      "why": "同上，三个变体之一，无法判定"
-    },
-    {
-      "sha256": "e7f7e436d3f23ef515c1a23687be84764d805431fa021e8bb94e49582b1a222e",
-      "where": "UPSTREAM.md",
-      "status": "UNRESOLVED",
-      "why": "同上，三个变体之一，无法判定"
     },
     {
       "sha256": "c6bb8dfe3e9cc3c7cafe51c9f1f5760554d6a1d21fda13f413f440a18d2bb477",

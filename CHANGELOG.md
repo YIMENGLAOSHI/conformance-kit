@@ -29,6 +29,12 @@
 - 登记从 3 条扩到 8 条：新增 drug-line GXP 文档里的卡片字节哈希、TOE-SYLVA 对外回执包的
   9 串门回执哈希、TOE 几篇审计文档引用的 5 串、TOE 隔离记录的 1 串、本仓两个样本副本的 2 串。
 - 扫出的真问题一并修掉：drug-line 那张表原来三个值与任何东西都对不上（详见该仓提交说明）。
+- 三个 `UNRESOLVED` 的身份查清了，不是"投影三变体"，而是 drug-line 提交 `62f11f33` 里
+  三份具名文件的字节哈希（答案一直写在样本的 `.meta.json` 里）；已改成正常登记，`UNRESOLVED` 归零。
+- 浅克隆不再被当成"引用坏了"：被引用提交在本地取不到且仓库是浅克隆时，报 `NOT_VERIFIED`
+  并给出 `git fetch origin <sha>`，只有非浅克隆里真缺这个提交才算 `FAIL`。
+- 新增 `cross-repo.yml`（每周一 + 手动触发）：拉 `drug-line`、`TOE-SYLVA`，用 `--check --strict`
+  把跨仓那几条真核一遍。本仓 CI 只 checkout 自己，那几条在那里只能是 `NOT_VERIFIED`。
 
 ### 文档
 
