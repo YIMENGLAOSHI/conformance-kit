@@ -59,7 +59,7 @@ kit 不能引用 TOE 的回执去证明"某标准某条款符合性"——那不
 | 一条研究结论是否已被外部确认 | TOE 式 | 状态机 + 签名栏；签名只能人来填，机器不许代填 |
 | 输出可被第三方复算（不装任何工具） | 两者都是 `core_sha256` | 8 行标准库即可重算 |
 | 同一份提交在不同平台字节一致 | 两者都要 `.gitattributes` + `newline="\n"` | 见 §5 |
-| 一条"某仓钉了某物"的事实 | **都不是** | 回那个仓 `git grep` |
+| 一条"某仓钉了某物"的事实 | 回那个仓 `git grep`；登记行可交给 `tools/verify_citations.py` | 回执只证它自己那次判定，不证别处的引用 |
 
 ## 5. 两边都踩过的同一个坑
 
@@ -93,3 +93,5 @@ python framework/external_receipt_probe.py --verify-receipt framework/external_r
 ```
 
 两者都只读已提交字节、都不采信文件自报的哈希字段——这一点是两套回执可以直接对话的基础。
+
+引用本身也有机器守：`citations.json` 登记"谁钉了谁、那串哈希该等于什么"，`python tools/verify_citations.py --check` 逐条核；查不到本地检出时报 `NOT_VERIFIED`，不联网猜、也不降级成通过。`--self-test` 会篡改一条登记的哈希，验证它确实会变红。

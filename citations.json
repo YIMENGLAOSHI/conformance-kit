@@ -1,0 +1,71 @@
+{
+  "schema": "conformance-kit/citations/1",
+  "note": "跨仓引用登记表。每条都写明：谁引用了谁、引用了哪个提交、那串哈希应当等于什么。由 tools/verify_citations.py 逐条核；查不到本地检出时报 NOT_VERIFIED，不猜、不降级成通过。",
+  "citations": [
+    {
+      "id": "drug-line-pins-kit-v0.1.0",
+      "what": "drug-line 把 kit 钉在 v0.1.0 的提交上，并依赖该提交里的标准目录与 MIDI 期望回执",
+      "consumer_repo": "YIMENGLAOSHI/drug-line",
+      "consumer_file": "docs/REPRODUCE.md",
+      "consumer_must_contain": "c64241e808f46b69632b0ffff2cd571fb69cdda5",
+      "cited_repo": "YIMENGLAOSHI/conformance-kit",
+      "cited_commit": "c64241e808f46b69632b0ffff2cd571fb69cdda5",
+      "artifacts": [
+        {
+          "kind": "file",
+          "path": "standards/catalog.yaml",
+          "sha256": "8fa4a87dbe50573e3d2c0fa07aa78f6cacc8eda11afc479867cce5e3b62227e7",
+          "why": "标准目录的字节哈希；目录一改，所有引用它的回执的 core 哈希全变"
+        },
+        {
+          "kind": "receipt_core",
+          "path": "kits/midi-musicxml/expected/minimal_ok.musicxml.receipt.json",
+          "core_sha256": "a011040b448c0a1193114e07245e6f7c2299c82ac091f669ef0423e99df4c6cf",
+          "why": "接入说明里那个最轻示例的期望值，必须在该提交里真实成立"
+        }
+      ]
+    },
+    {
+      "id": "drug-line-reproduce-table-matches-receipts",
+      "what": "drug-line 的复算样张表格里那三个 core_sha256，必须与其已提交回执逐一对得上",
+      "consumer_repo": "YIMENGLAOSHI/drug-line",
+      "consumer_file": "docs/REPRODUCE.md",
+      "consumer_must_contain": "d48659d53553a72a1e8df8037730d7552d1a49357546a56b9cf9977977853546",
+      "cited_repo": "YIMENGLAOSHI/drug-line",
+      "cited_commit": "34723fd851739393e5e8e88e7a34269f930eb055",
+      "artifacts": [
+        {
+          "kind": "receipt_core",
+          "path": "compliance/receipts/caco2_wang.receipt.json",
+          "core_sha256": "d48659d53553a72a1e8df8037730d7552d1a49357546a56b9cf9977977853546"
+        },
+        {
+          "kind": "receipt_core",
+          "path": "compliance/receipts/lipophilicity_astrazeneca.receipt.json",
+          "core_sha256": "b746e6487ac869b4218055272136381751c2fa223a5575bd320f53d830801014"
+        },
+        {
+          "kind": "receipt_core",
+          "path": "compliance/receipts/solubility_aqsoldb.receipt.json",
+          "core_sha256": "d59e1c60702b1f856b1b60f485baf3eda42d4cd76c03ff5bdea728041a66dd29"
+        }
+      ]
+    },
+    {
+      "id": "integrate-example-hash-is-real",
+      "what": "接入说明（docs/INTEGRATE.md）里给的那串示例 core_sha256，必须是 pinned 提交里真实算得出来的值",
+      "consumer_repo": "YIMENGLAOSHI/conformance-kit",
+      "consumer_file": "docs/INTEGRATE.md",
+      "consumer_must_contain": "a011040b448c0a1193114e07245e6f7c2299c82ac091f669ef0423e99df4c6cf",
+      "cited_repo": "YIMENGLAOSHI/conformance-kit",
+      "cited_commit": "c64241e808f46b69632b0ffff2cd571fb69cdda5",
+      "artifacts": [
+        {
+          "kind": "receipt_core",
+          "path": "kits/midi-musicxml/expected/minimal_ok.musicxml.receipt.json",
+          "core_sha256": "a011040b448c0a1193114e07245e6f7c2299c82ac091f669ef0423e99df4c6cf"
+        }
+      ]
+    }
+  ]
+}

@@ -2,6 +2,28 @@
 
 本文件记录**本仓库**的变更；标准版本与来源的变更记录在 [`standards/CHANGELOG.md`](standards/CHANGELOG.md)。
 
+## 未发布（main）
+
+不含破坏性变更；`__version__` 仍为 `0.1.0`，因此 `kits/*/expected/*.receipt.json` 无变化
+（回执的 `core.engine.version` 参与哈希，版本号不是随手能改的字段）。
+
+### 新增：跨仓引用校验
+
+- `citations.json`：登记"谁钉了谁、那串哈希该等于什么"。首批三条——drug-line 钉 kit v0.1.0
+  （核该提交里的 `standards/catalog.yaml` 与 MIDI 期望回执）、drug-line 复算样张表格与其回执一致、
+  接入说明里的示例哈希为真。
+- `tools/verify_citations.py`：只用 `git cat-file` 取被引用提交的字节，重算 `sha256` /
+  回执 `core_sha256` 并比对；**不联网**。引用方或被引用方没有本地检出时报 `NOT_VERIFIED`，
+  不降级成通过。`--strict` 把 `NOT_VERIFIED` 变成退出码 3，`--self-test` 篡改一条登记的哈希
+  验证它确实会变红（否则这个工具就是"永远绿"的摆设）。
+- CI 新增 `citations` 作业（`fetch-depth: 0`，要取出旧提交里的字节）。
+
+### 文档
+
+- `docs/RECEIPT-SCHEMAS.md`：两套回执语义的对照（定位、字段级结构、为什么不能互证、选型、
+  共同踩过的 CRLF 坑、复算入口）。
+- `docs/INTEGRATE.md`：§6「和别的回执怎么并存」，原 §6 边界顺延为 §7。
+
 ## 0.1.0 — 2026-12-15
 
 首个版本。

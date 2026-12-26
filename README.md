@@ -20,6 +20,7 @@
 | ④ | 条款 → 检查项 → 团队产物映射 | [`docs/STANDARDS-MAP.md`](docs/STANDARDS-MAP.md) |
 | ⑤ | 测试 + CI（样例可复算、回执确定性） | [`tests/`](tests/) · [`tools/verify_samples.py`](tools/verify_samples.py) · [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
 | ⑥ | 第三方接入说明（钉版本、最小示例、跨平台约定） | [`docs/INTEGRATE.md`](docs/INTEGRATE.md) · [`.gitattributes`](.gitattributes) |
+| ⑦ | 跨仓引用校验（谁钉了谁、那串哈希是否真对得上） | [`citations.json`](citations.json) · [`tools/verify_citations.py`](tools/verify_citations.py) |
 
 另有：预注册 [`prereg/0001-conformance-kit.md`](prereg/0001-conformance-kit.md)、证据分级
 [`docs/EVIDENCE-LEVELS.md`](docs/EVIDENCE-LEVELS.md)、上游登记 [`UPSTREAM.md`](UPSTREAM.md)、
@@ -138,8 +139,10 @@ conformance-kit/
 │   ├── expected/                期望回执（脚本生成）
 │   └── README.md
 ├── docs/                        STANDARDS-MAP / EVIDENCE-LEVELS / CATALOG / RECEIPT / RECEIPT-SCHEMAS / INTEGRATE
+├── citations.json               跨仓引用登记（被 verify_citations.py 逐条核）
 ├── tools/
 │   ├── verify_samples.py        样例复算 + 回执确定性
+│   ├── verify_citations.py      跨仓引用校验（查不到来源报 NOT_VERIFIED）
 │   ├── build_tables.py          生成 reports/ 表体
 │   └── extract_ifc_schema.py    从钉版 EXPRESS 生成实体结构索引
 ├── reports/                     脚本生成，禁止手改

@@ -115,6 +115,10 @@ CI 同时跑 `ubuntu-latest` 与 `windows-latest`，其中 Windows 作业会断�
 如果你在自己仓里也有一套回执，建议照那一页的六个维度写清楚"证什么 / 不证什么"——
 回执之间串味，比回执算错更难发现。
 
+还有一层是**引用**：你在文档里写下"钉的是某个提交、那串哈希是这个"，这句话
+同样需要机器守。把登记行写进 `citations.json`，`python tools/verify_citations.py --check`
+会在本地有检出时逐条核；核不动的报 `NOT_VERIFIED`，不会假装通过。
+
 ## 7. 边界
 
 本工具不构成认证、审计结论或法律意见，`boundary` 字段固定写明这一点。

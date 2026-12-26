@@ -123,3 +123,23 @@ jobs:
       - name: "测试不得污染工作树"
         run: git diff --exit-code
 
+  # 跨仓引用必须有机器守。某个仓在文档里写下"我钉的是这个提交、那串哈希是这个"，
+  # 此前没有任何设备去核它——写错了、或被引用方后来改了字节，都要等人照着做才发现。
+  # CI 里没有别的仓检出，所以只有本仓的自引用核得动；核不动的报 NOT_VERIFIED，不联网、不猜。
+  citations:
+    name: "跨仓引用校验"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # 要取出 pinned 旧提交里的字节，浅克隆不够
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: "校验 citations.json（查不到来源报 NOT_VERIFIED，不降级成通过）"
+        run: python tools/verify_citations.py --check
+
+      - name: "负向自检（篡改一条登记的哈希，必须变红）"
+        run: python tools/verify_citations.py --self-test
