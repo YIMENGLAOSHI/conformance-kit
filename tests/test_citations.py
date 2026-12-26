@@ -83,3 +83,59 @@ def test_missing_source_is_not_verified_not_pass():
     }
     status, _ = tool.check_entry(entry, os.path.join(REPO_ROOT, "_no_such_sibling"))
     assert status == tool.NOT_VERIFIED
+
+
+def _doc_with(*hashes, external=()):
+    entry = {
+        "id": "t",
+        "consumer_repo": "o/n",
+        "consumer_file": "README.md",
+        "consumer_must_contain": hashes[0] if hashes else "x",
+        "cited_repo": "o/n",
+        "cited_commit": "0" * 40,
+        "artifacts": [{"kind": "file", "path": "a", "sha256": h} for h in hashes],
+    }
+    return {
+        "schema": "conformance-kit/citations/1",
+        "citations": [entry],
+        "external": [{"sha256": h, "where": "w", "why": "外部"} for h in external],
+    }
+
+
+def test_scan_flags_hash_nobody_checks(tmp_path, capsys):
+    """文档里写下一串没人登记的哈希 → 扫描必须报出来（这正是'看不见的引用'）。"""
+    tool = _load_tool()
+    stray = "a" * 64
+    (tmp_path / "doc.md").write_text("结果：`%s`\n" % stray, encoding="utf-8")
+    code = tool.scan(_doc_with("b" * 64), [str(tmp_path)], quiet=False)
+    out = capsys.readouterr().out
+    assert code == 1
+    assert stray in out
+    assert "unregistered=1" in out
+
+
+def test_scan_accepts_registered_and_external(tmp_path):
+    tool = _load_tool()
+    registered = "b" * 64
+    external = "c" * 64
+    (tmp_path / "doc.md").write_text("%s %s\n" % (registered, external), encoding="utf-8")
+    assert tool.scan(_doc_with(registered, external=[]), [str(tmp_path)], quiet=True) == 1
+    assert tool.scan(_doc_with(registered, external=[external]), [str(tmp_path)], quiet=True) == 0
+
+
+def test_scan_ignores_commit_shas(tmp_path):
+    """40 位提交 sha 不是"要被核的哈希"，别误报。"""
+    tool = _load_tool()
+    (tmp_path / "doc.md").write_text("钉 `%s`\n" % ("d" * 40), encoding="utf-8")
+    assert tool.scan(_doc_with("b" * 64), [str(tmp_path)], quiet=True) == 0
+
+
+def test_own_docs_are_fully_registered(capsys):
+    """本仓文档里出现的每个 64 位哈希，都必须已登记或在外部白名单里。
+
+    这条是会真红的：往 docs/ 里贴一串来源不明的哈希，CI 就挂。
+    """
+    tool = _load_tool()
+    with open(CITATIONS, encoding="utf-8") as fh:
+        doc = json.load(fh)
+    assert tool.scan(doc, [REPO_ROOT], quiet=False) == 0, capsys.readouterr().out

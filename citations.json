@@ -1,6 +1,6 @@
 {
   "schema": "conformance-kit/citations/1",
-  "note": "跨仓引用登记表。每条都写明：谁引用了谁、引用了哪个提交、那串哈希应当等于什么。由 tools/verify_citations.py 逐条核；查不到本地检出时报 NOT_VERIFIED，不猜、不降级成通过。",
+  "note": "跨仓引用登记表。每条都写明：谁引用了谁、引用了哪个提交、那串哈希应当等于什么。由 tools/verify_citations.py 逐条核；查不到本地检出时报 NOT_VERIFIED，不猜、不降级成通过。external 段是仓内无法复算的外部哈希（上游标准源文件等），必须写明理由，只做白名单，不算通过。",
   "citations": [
     {
       "id": "drug-line-pins-kit-v0.1.0",
@@ -66,6 +66,243 @@
           "core_sha256": "a011040b448c0a1193114e07245e6f7c2299c82ac091f669ef0423e99df4c6cf"
         }
       ]
+    },
+    {
+      "id": "gxp-doc-card-bytes-are-real",
+      "what": "drug-line 的 GXP 数据完整性说明里那张两张卡哈希表，左列必须是卡片文件字节、右列必须是回执 core，且都在所指提交里成立",
+      "consumer_repo": "YIMENGLAOSHI/drug-line",
+      "consumer_file": "docs/GXP-DATA-INTEGRITY.md",
+      "consumer_must_contain": "cff67002ad183d89d8e725df87c19d86c53370cd70790ad2a398dbd0e5c311de",
+      "cited_repo": "YIMENGLAOSHI/drug-line",
+      "cited_commit": "374403f439fcc127e9d6c54c623e568fb93234d1",
+      "artifacts": [
+        {
+          "kind": "file",
+          "path": "compliance/cards/caco2_wang.json",
+          "sha256": "cff67002ad183d89d8e725df87c19d86c53370cd70790ad2a398dbd0e5c311de"
+        },
+        {
+          "kind": "file",
+          "path": "compliance/cards/lipophilicity_astrazeneca.json",
+          "sha256": "c98b7023e8d6e7758cede544a1ca113dc3620a40bb1b49eedf1a9c84d6cf5c13"
+        },
+        {
+          "kind": "file",
+          "path": "compliance/cards/solubility_aqsoldb.json",
+          "sha256": "6485dd470b34f802d9aacd8c3a712a37c46b58eb49343db37e60a018aa63da57"
+        }
+      ]
+    },
+    {
+      "id": "toe-external-receipt-package-lists-real-hashes",
+      "what": "TOE-SYLVA 的对外回执包说明里列的 9 串 core_sha256（8 张门回执 + 包回执），必须与仓内那 9 份结果文件逐一对得上",
+      "consumer_repo": "YIMENGLAOSHI/TOE-SYLVA",
+      "consumer_file": "framework/EXTERNAL_RECEIPT_PACKAGE.md",
+      "consumer_must_contain": "31479a3c4c03ed92b91475b49b17e53488c9e7173435e73f18c46995fca7284e",
+      "cited_repo": "YIMENGLAOSHI/TOE-SYLVA",
+      "cited_commit": "61411f5469828b5c07d831a1a8aaac20a693b77d",
+      "artifacts": [
+        {
+          "kind": "receipt_core",
+          "path": "framework/two_error_composition_results.json",
+          "core_sha256": "28a5d152f783e780bdb23b7c881a088d542004bbf866f1be6309ff8852d6c20d",
+          "why": "两错合成门"
+        },
+        {
+          "kind": "receipt_core",
+          "path": "framework/local_proto_04_results.json",
+          "core_sha256": "8ff3ea268c99e4bbc71957498974a8bfdfb7ab8785536864283327f9cebebc3e",
+          "why": "局域原型门"
+        },
+        {
+          "kind": "receipt_core",
+          "path": "framework/spectral_budget_results.json",
+          "core_sha256": "818aeb2a10efb35362c0124325ab5daed93b2dfe8e380dd35b0a07b6a61eb6d3",
+          "why": "谱预算门"
+        },
+        {
+          "kind": "receipt_core",
+          "path": "framework/generalized_two_error_results.json",
+          "core_sha256": "7c6749f1a3ef9043971e87d30b838bc5a9e25006df907f10cb29d8804bde9b3a",
+          "why": "广义界面门"
+        },
+        {
+          "kind": "receipt_core",
+          "path": "framework/cut_pricing_results.json",
+          "core_sha256": "e474e698a87edc5e30048f7e00950c44e935fc91bcabf4e68d275c63e9cffe4d",
+          "why": "割补定价门"
+        },
+        {
+          "kind": "receipt_core",
+          "path": "framework/adelic_height_results.json",
+          "core_sha256": "b09ddaaf407893f5209191bb90429d30140a1c6041b61485960ca3d5659519fa",
+          "why": "Adelic 高度门"
+        },
+        {
+          "kind": "receipt_core",
+          "path": "framework/valuation_coherence_results.json",
+          "core_sha256": "53808d3d611d545a8f3847c3b809450954a792cf72492e2c3e8996c24a777924",
+          "why": "赋值一致性门"
+        },
+        {
+          "kind": "receipt_core",
+          "path": "framework/balance_budget_results.json",
+          "core_sha256": "85c76336cb49e3531583eccb8fc9e6f41bf92979dbc67f7cd0dbff8c481b6718",
+          "why": "平衡预算门"
+        },
+        {
+          "kind": "receipt_core",
+          "path": "framework/external_receipt_results.json",
+          "core_sha256": "31479a3c4c03ed92b91475b49b17e53488c9e7173435e73f18c46995fca7284e",
+          "why": "包自身的回执，汇总 5/5 探针与 14/14 自检"
+        }
+      ]
+    },
+    {
+      "id": "upstream-sample-copies-are-real",
+      "what": "UPSTREAM.md 说这两个样本来自同账号的另两个仓；本仓留了同一份副本，那两串哈希必须等于副本的字节，否则等于在声称一份没有过的来源",
+      "consumer_repo": "YIMENGLAOSHI/conformance-kit",
+      "consumer_file": "UPSTREAM.md",
+      "consumer_must_contain": "639f25a360f89a999b3c09c73543a90d3737f05bb9a4a5b140c6c6876cde353a",
+      "cited_repo": "YIMENGLAOSHI/conformance-kit",
+      "cited_commit": "c64241e808f46b69632b0ffff2cd571fb69cdda5",
+      "artifacts": [
+        {
+          "kind": "file",
+          "path": "kits/ifc-iso19650/samples/team_ai_revit_mecha_room.ifc",
+          "sha256": "639f25a360f89a999b3c09c73543a90d3737f05bb9a4a5b140c6c6876cde353a",
+          "why": "来自 ai-revit-refactor 的样本副本"
+        },
+        {
+          "kind": "file",
+          "path": "kits/midi-musicxml/samples/team_score_bian.mid",
+          "sha256": "45720a14c9837500f18a000e69183934f42a33ca9660abd01c10046b7b631f85",
+          "why": "来自 score-universal-ir 的样本副本"
+        }
+      ]
+    },
+    {
+      "id": "toe-audit-docs-quote-real-receipt-cores",
+      "what": "TOE-SYLVA 几篇审计文档里引用的 core_sha256，必须等于该仓 framework/ 下对应结果文件重算出来的 core 哈希",
+      "consumer_repo": "YIMENGLAOSHI/TOE-SYLVA",
+      "consumer_file": "framework/WORK_STATUS_AND_HANDOVER.md",
+      "consumer_must_contain": "134f6990a05d3a993b888b2f54abe128ff6d1c4568b9773942a7623b08f4833e",
+      "cited_repo": "YIMENGLAOSHI/TOE-SYLVA",
+      "cited_commit": "61411f5469828b5c07d831a1a8aaac20a693b77d",
+      "artifacts": [
+        {
+          "kind": "receipt_core",
+          "path": "framework/alpha_normalization_results.json",
+          "core_sha256": "134f6990a05d3a993b888b2f54abe128ff6d1c4568b9773942a7623b08f4833e",
+          "why": "ALPHA_NORMALIZATION_AUDIT.md 引用"
+        },
+        {
+          "kind": "receipt_core",
+          "path": "framework/alpha_derivation_gate_results.json",
+          "core_sha256": "94fca409e52c2ccef4a28e3a7d909da8e98ce1413f64c6976e3eea1cc968a726",
+          "why": "ALPHA_PROTO_11.md 引用"
+        },
+        {
+          "kind": "receipt_core",
+          "path": "framework/atg_axiom_check_results.json",
+          "core_sha256": "c6615bef5c44cad2340a02106a3fb74627de6b38f3988036443236a4a91fdc86",
+          "why": "ATG_AXIOM_CHECK.md 引用"
+        },
+        {
+          "kind": "receipt_core",
+          "path": "framework/locality_partition_results.json",
+          "core_sha256": "dcdb2b20258d6c66280208cfce91c202663965ba70ee7c3da305ac98425dd168",
+          "why": "LOCALITY_PARTITION_AUDIT.md 引用"
+        },
+        {
+          "kind": "receipt_core",
+          "path": "framework/interface_deconstruction_results.json",
+          "core_sha256": "4075e186c648afbe0b6782b757cf852746b1cf61d162ffa55af224fd5eb695aa",
+          "why": "WORK_STATUS_AND_HANDOVER.md 引用"
+        }
+      ]
+    },
+    {
+      "id": "toe-quarantine-record-matches-blob",
+      "what": "TOE-SYLVA 的隔离清单记录了一个文件的 sha256 与大小；该文件已随 bulk split 移出本仓，但哈希必须仍等于它被隔离时那一提交里的字节",
+      "consumer_repo": "YIMENGLAOSHI/TOE-SYLVA",
+      "consumer_file": "releases/quarantine/README.md",
+      "consumer_must_contain": "4a8181a28c256dbe5d4e73eaf9ba7e24b52927e569090a52eb08541db17b6c69",
+      "cited_repo": "YIMENGLAOSHI/TOE-SYLVA",
+      "cited_commit": "dfe27bbf71926caa9f34a7c881fabec6d931bb0a",
+      "artifacts": [
+        {
+          "kind": "file",
+          "path": "releases/quarantine/SYLVA_ProvenLayer2.lean",
+          "sha256": "4a8181a28c256dbe5d4e73eaf9ba7e24b52927e569090a52eb08541db17b6c69",
+          "why": "1704 字节，隔离于 dfe27bbf7，后由 d9280555d 的批量拆分移出"
+        }
+      ]
+    }
+  ],
+  "external": [
+    {
+      "sha256": "a3e46d39a85c2b683e7167572165d74b4ff6f8ef7e7c1e7f314a4980a63c9edb",
+      "where": "UPSTREAM.md",
+      "why": "IFC4 ADD2 TC1 上游 EXPRESS 模式文件，取自 buildingSMART，仓内无原件"
+    },
+    {
+      "sha256": "8ec11211ba33bf88ad4e71acc6bf60fd0e7823cfa495b116872e2c287e4aebbb",
+      "where": "UPSTREAM.md",
+      "why": "EU GMP Annex 11 revision 1 上游 PDF，取自欧盟委员会，仓内无原件"
+    },
+    {
+      "sha256": "1b5074c592ed75035022566b6e151c219b5b6349414beaf4229e73117a0997c6",
+      "where": "UPSTREAM.md",
+      "why": "FDA 数据完整性指南 2018 上游 PDF，取自 FDA，仓内无原件"
+    },
+    {
+      "sha256": "4ff8897da018229286deca9ae4f6d34a45bf80bef3616fd985cb22d5c82db211",
+      "where": "UPSTREAM.md",
+      "why": "MusicXML 4.0 XSD 上游文件，取自 W3C，仓内无原件"
+    },
+    {
+      "sha256": "639f25a360f89a999b3c09c73543a90d3737f05bb9a4a5b140c6c6876cde353a",
+      "where": "UPSTREAM.md",
+      "why": "同账号另一仓的样本文件，本仓有同一份副本，已作为 citations 登记（见 upstream-sample-copies-are-real）"
+    },
+    {
+      "sha256": "45720a14c9837500f18a000e69183934f42a33ca9660abd01c10046b7b631f85",
+      "where": "UPSTREAM.md",
+      "why": "同账号另一仓的样本文件，本仓有同一份副本，已作为 citations 登记（见 upstream-sample-copies-are-real）"
+    },
+    {
+      "sha256": "09f05e02128231a8d0a476e855dbf8c2077336a6d34c65fa871585f0c9fab87c",
+      "where": "UPSTREAM.md",
+      "status": "UNRESOLVED",
+      "why": "指向 drug-line 卡片投影的三个变体（原始字节 / 规范化 / 投影结果），仓内只有投影结果一个文件；三者各自对应哪一个无法判定，不做猜测，留作未解决"
+    },
+    {
+      "sha256": "59b851ecd9b2801302fc71fa692e26c442030cab92c801a32afed68d80b07305",
+      "where": "UPSTREAM.md",
+      "status": "UNRESOLVED",
+      "why": "同上，三个变体之一，无法判定"
+    },
+    {
+      "sha256": "e7f7e436d3f23ef515c1a23687be84764d805431fa021e8bb94e49582b1a222e",
+      "where": "UPSTREAM.md",
+      "status": "UNRESOLVED",
+      "why": "同上，三个变体之一，无法判定"
+    },
+    {
+      "sha256": "c6bb8dfe3e9cc3c7cafe51c9f1f5760554d6a1d21fda13f413f440a18d2bb477",
+      "where": "TOE-SYLVA:papers/AI辅助证明_系列/02_AlphaEvolve矩阵乘法48步核验.md",
+      "why": "外部 notebook（google-deepmind/alphaevolve_results 的 mathematical_results.ipynb）第 36 号数据单元的 SHA256，本仓无该 notebook，无法复算"
+    },
+    {
+      "sha256": "dbb97344e3e3284182aae49ada87199f6e5b00e67af130ff54c948b84ecdca99",
+      "where": "drug-line:docs/RIA-CLAIM-AUDIT.md",
+      "why": "RIA 审计的 anchors 哈希，权威源 materials-ria-audit/registry/ 不在该仓内，属外部输入"
+    },
+    {
+      "sha256": "18507085897c80859b1ed2b624677049261ecf40c748e58b55295b9a66e9b68f",
+      "where": "drug-line:docs/RIA-CLAIM-AUDIT.md",
+      "why": "RIA 审计的 criteria 哈希，同上，属外部输入"
     }
   ]
 }

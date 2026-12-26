@@ -119,6 +119,19 @@ CI 同时跑 `ubuntu-latest` 与 `windows-latest`，其中 Windows 作业会断�
 同样需要机器守。把登记行写进 `citations.json`，`python tools/verify_citations.py --check`
 会在本地有检出时逐条核；核不动的报 `NOT_VERIFIED`，不会假装通过。
 
+登记表靠人写，于是还漏一半：**没登记的引用等于没人看**。补这一半用扫描——
+
+```bash
+python tools/verify_citations.py --scan                 # 列出文档里既没登记、也不在白名单的哈希
+python tools/verify_citations.py --scan --strict-scan    # 有未登记的就退出码 3
+```
+
+扫的是 `*.md` 里所有 64 位十六进制串，减去已登记值和 `citations.json` 里
+`external` 段的那些。`external` 只对仓内确实复算不了的东西开口（上游标准源文件、
+别人仓里的 notebook 单元等），每条必须写清为什么核不了；连"这是什么"都还没弄清的，
+标 `status: "UNRESOLVED"` 单列一类，扫描会把它算作可见但不冒充已核。
+这条闸门对本仓自己也开着——往 `docs/` 里贴一串来源不明的哈希，CI 就红。
+
 ## 7. 边界
 
 本工具不构成认证、审计结论或法律意见，`boundary` 字段固定写明这一点。

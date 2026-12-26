@@ -23,8 +23,17 @@ commit，并在文档里写下该 commit 里某个文件的 sha256）。这类�
     python tools/verify_citations.py --check
     python tools/verify_citations.py --check --repos-root ..        # 兄弟仓检出所在目录
     python tools/verify_citations.py --check --strict               # NOT_VERIFIED 也视为失败
+    python tools/verify_citations.py --scan                         # 扫文档，找没登记的哈希
+    python tools/verify_citations.py --scan --strict-scan           # 有未登记的就报错
 
-退出码：0 无 FAIL；1 存在 FAIL；2 用法或 I/O 错误；3 仅 ``--strict`` 且存在 NOT_VERIFIED。
+``--scan`` 补的是另一半短板：登记表靠人维护，**没登记的引用等于看不见**。扫描把
+``*.md`` 里所有 64 位十六进制串挑出来，减去已登记值与 ``external`` 白名单，剩下的
+就是"有人写下一串哈希、却没有任何东西在核它"。白名单只对仓内确实无法复算的外部
+输入开放（上游标准源文件等），且必须写明理由；``status=UNRESOLVED`` 的另算一类，
+因为它连"是什么"都还没弄清。
+
+退出码：0 无 FAIL；1 存在 FAIL；2 用法或 I/O 错误；3 仅 ``--strict`` 且存在 NOT_VERIFIED，
+或仅 ``--strict-scan`` 且存在未登记哈希。
 """
 
 from __future__ import annotations
@@ -32,9 +41,10 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if REPO_ROOT not in sys.path:
@@ -48,6 +58,8 @@ SCHEMA = "conformance-kit/citations/1"
 PASS = "PASS"
 FAIL = "FAIL"
 NOT_VERIFIED = "NOT_VERIFIED"
+
+HEX64 = re.compile(r"(?<![0-9a-fA-F])[0-9a-f]{64}(?![0-9a-fA-F])")
 
 
 def _git(repo_dir: str, *args: str) -> Tuple[int, bytes]:
@@ -207,6 +219,88 @@ def _self_test(doc: Dict[str, Any], repos_root: Optional[str]) -> int:
     return 3
 
 
+def _known_hashes(doc: Dict[str, Any]) -> Tuple[Set[str], Set[str], Set[str]]:
+    """收集三类已知哈希：已登记、外部白名单、外部未解决。"""
+    registered: Set[str] = set()
+    for entry in doc.get("citations", []):
+        needle = entry.get("consumer_must_contain")
+        if needle:
+            registered.add(needle.lower())
+        for artifact in entry.get("artifacts", []):
+            for key in ("sha256", "core_sha256"):
+                value = artifact.get(key)
+                if value:
+                    registered.add(value.lower())
+
+    external: Set[str] = set()
+    unresolved: Set[str] = set()
+    for item in doc.get("external", []):
+        value = (item.get("sha256") or "").lower()
+        if not value:
+            continue
+        if item.get("status") == "UNRESOLVED":
+            unresolved.add(value)
+        else:
+            external.add(value)
+    return registered, external, unresolved
+
+
+def _iter_markdown(roots: Iterable[str]) -> Iterable[str]:
+    for root in roots:
+        if os.path.isfile(root) and root.lower().endswith(".md"):
+            yield root
+            continue
+        for dirpath, dirnames, filenames in os.walk(root):
+            dirnames[:] = [d for d in dirnames if d not in {".git", "node_modules", "__pycache__"}]
+            for name in sorted(filenames):
+                if name.lower().endswith(".md"):
+                    yield os.path.join(dirpath, name)
+
+
+def scan(doc: Dict[str, Any], roots: List[str], quiet: bool) -> int:
+    """扫文档里的 64 位哈希，报出既没登记、也不在白名单里的那些。"""
+    registered, external, unresolved = _known_hashes(doc)
+    files = 0
+    seen: Set[str] = set()
+    unregistered: List[Tuple[str, str]] = []
+    hit_registered = 0
+    hit_external = 0
+    hit_unresolved = 0
+
+    for path in _iter_markdown(roots):
+        files += 1
+        with open(path, "rb") as fh:
+            text = fh.read().decode("utf-8", "replace")
+        for match in HEX64.finditer(text):
+            value = match.group(0).lower()
+            seen.add(value)
+            if value in registered:
+                hit_registered += 1
+            elif value in external:
+                hit_external += 1
+            elif value in unresolved:
+                hit_unresolved += 1
+            else:
+                rel = os.path.relpath(path, REPO_ROOT).replace(os.sep, "/")
+                unregistered.append((rel, value))
+
+    if not quiet:
+        for rel, value in unregistered:
+            print("[scan] %s: 未登记 %s" % (rel, value))
+    print(
+        "[scan] files=%d hashes=%d registered=%d external=%d unresolved=%d unregistered=%d"
+        % (
+            files,
+            len(seen),
+            hit_registered,
+            hit_external,
+            hit_unresolved,
+            len(unregistered),
+        )
+    )
+    return 1 if unregistered else 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="校验跨仓引用（不回落到猜测）")
     parser.add_argument("--check", action="store_true", help="执行校验（默认动作）")
@@ -222,6 +316,22 @@ def main() -> int:
         help="其他仓的检出所在目录（默认本仓的上一级）；找不到就报 NOT_VERIFIED",
     )
     parser.add_argument("--strict", action="store_true", help="NOT_VERIFIED 时退出码为 3")
+    parser.add_argument(
+        "--scan",
+        action="store_true",
+        help="扫文档里的 64 位哈希，报出没登记的那些（补'看不见的引用'这半边）",
+    )
+    parser.add_argument(
+        "--scan-path",
+        action="append",
+        default=None,
+        help="扫描根目录（可重复；默认本仓）",
+    )
+    parser.add_argument(
+        "--strict-scan",
+        action="store_true",
+        help="存在未登记哈希时退出码为 3（配合 --scan）",
+    )
     parser.add_argument("--quiet", action="store_true", help="只打印汇总")
     args = parser.parse_args()
 
@@ -236,6 +346,13 @@ def main() -> int:
 
     if args.self_test:
         return _self_test(doc, args.repos_root)
+
+    if args.scan:
+        roots = args.scan_path or [REPO_ROOT]
+        code = scan(doc, roots, args.quiet)
+        if code and not args.strict_scan:
+            return 0
+        return 3 if code else 0
 
     entries = doc.get("citations", [])
     counts = {PASS: 0, FAIL: 0, NOT_VERIFIED: 0}

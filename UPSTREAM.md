@@ -26,9 +26,9 @@
 
 | 本仓样例 | 来源仓 | 路径 | 提交 | SHA-256 |
 |---|---|---|---|---|
-| `kits/ifc-iso19650/samples/team_ai_revit_mecha_room.ifc` | `yimeng2026/ai-revit-refactored` | `examples/mecha_room.ifc` | `bdc87b8a4905cd6d0fa2bbe8e9eb42109131c208` | `639f25a360f89a999b3c09c73543a90d3737f05bb9a4a5b140c6c6876cde353a` |
-| `kits/midi-musicxml/samples/team_score_bian.mid` | `yimeng2026/score-universal-ir` | `dist/bloom-native/bian.mid` | `b55358dd4f46f32327d45f1b16f48c5d21942651` | `45720a14c9837500f18a000e69183934f42a33ca9660abd01c10046b7b631f85` |
-| `kits/gxp-data-integrity/samples/card_team_drug_line_projection.json`（字段投影，非副本） | `yimeng2026/drug-line` | `data/snapshots/caco2_wang.meta.json` · `data/snapshots/caco2_wang.csv` · `reports/admet_baseline_run.json` | `62f11f33803212819f256546dfb7015f13b032f2` | `09f05e02128231a8d0a476e855dbf8c2077336a6d34c65fa871585f0c9fab87c` · `59b851ecd9b2801302fc71fa692e26c442030cab92c801a32afed68d80b07305` · `e7f7e436d3f23ef515c1a23687be84764d805431fa021e8bb94e49582b1a222e` |
+| `kits/ifc-iso19650/samples/team_ai_revit_mecha_room.ifc` | `YIMENGLAOSHI/ai-revit-refactored` | `examples/mecha_room.ifc` | `bdc87b8a4905cd6d0fa2bbe8e9eb42109131c208` | `639f25a360f89a999b3c09c73543a90d3737f05bb9a4a5b140c6c6876cde353a` |
+| `kits/midi-musicxml/samples/team_score_bian.mid` | `YIMENGLAOSHI/score-universal-ir` | `dist/bloom-native/bian.mid` | `b55358dd4f46f32327d45f1b16f48c5d21942651` | `45720a14c9837500f18a000e69183934f42a33ca9660abd01c10046b7b631f85` |
+| `kits/gxp-data-integrity/samples/card_team_drug_line_projection.json`（字段投影，非副本） | `YIMENGLAOSHI/drug-line` | `data/snapshots/caco2_wang.meta.json` · `data/snapshots/caco2_wang.csv` · `reports/admet_baseline_run.json` | `62f11f33803212819f256546dfb7015f13b032f2` | `09f05e02128231a8d0a476e855dbf8c2077336a6d34c65fa871585f0c9fab87c` · `59b851ecd9b2801302fc71fa692e26c442030cab92c801a32afed68d80b07305` · `e7f7e436d3f23ef515c1a23687be84764d805431fa021e8bb94e49582b1a222e` |
 
 `tests/test_samples_recompute.py::test_team_artifact_copies_match_recorded_sha256` 断言副本与登记哈希一致。
 
@@ -36,10 +36,10 @@
 
 | 约定 | 来源 | 本仓用法 |
 |---|---|---|
-| 五级科学证据量表与「mock / 自算示例不得越级」 | `yimeng2026/evidence-schema` · `mappings/levels.json` · `docs/01-evidence-levels.md`（提交 `0b994ddcc5bae1b40f719008984af12b8acd3e1e`） | 回执 `core.evidence.level` 的取值与上限，见 [`docs/EVIDENCE-LEVELS.md`](docs/EVIDENCE-LEVELS.md) |
-| 确定性回执（core + `core_sha256`，时间戳在 core 之外） | `yimeng2026/ria-lint` · `src/ria_lint/receipt.py`（提交 `92a11d2d5d34f52d1625241ed65b1e69e46835dc`） | `conformance/receipt.py` 的规范化哈希算法（未复制代码） |
-| 「生成物禁止手写表体」「预注册先于结果」「NOT_VERIFIED 不伪装成通过」 | `yimeng2026/drug-line` · `README.md` · `prereg/0001-admet-baseline.md` | 本仓的 `prereg/`、`tools/`、`reports/` 约定 |
-| 「step `name:` 裸冒号会让 workflow 解析失败」 | `yimeng2026/evidence-schema` · `docs/10-ci-and-yaml-gotchas.md` | CI workflow 的 step 名一律加引号 |
+| 五级科学证据量表与「mock / 自算示例不得越级」 | `YIMENGLAOSHI/evidence-schema` · `mappings/levels.json` · `docs/01-evidence-levels.md`（提交 `0b994ddcc5bae1b40f719008984af12b8acd3e1e`） | 回执 `core.evidence.level` 的取值与上限，见 [`docs/EVIDENCE-LEVELS.md`](docs/EVIDENCE-LEVELS.md) |
+| 确定性回执（core + `core_sha256`，时间戳在 core 之外） | `YIMENGLAOSHI/ria-lint` · `src/ria_lint/receipt.py`（提交 `92a11d2d5d34f52d1625241ed65b1e69e46835dc`） | `conformance/receipt.py` 的规范化哈希算法（未复制代码） |
+| 「生成物禁止手写表体」「预注册先于结果」「NOT_VERIFIED 不伪装成通过」 | `YIMENGLAOSHI/drug-line` · `README.md` · `prereg/0001-admet-baseline.md` | 本仓的 `prereg/`、`tools/`、`reports/` 约定 |
+| 「step `name:` 裸冒号会让 workflow 解析失败」 | `YIMENGLAOSHI/evidence-schema` · `docs/10-ci-and-yaml-gotchas.md` | CI workflow 的 step 名一律加引号 |
 
 ## 4. 不在上游之列
 

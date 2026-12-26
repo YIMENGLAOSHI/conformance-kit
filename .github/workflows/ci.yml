@@ -143,3 +143,6 @@ jobs:
 
       - name: "负向自检（篡改一条登记的哈希，必须变红）"
         run: python tools/verify_citations.py --self-test
+
+      - name: "扫描文档里没登记的哈希（贴一串来源不明的哈希，这里就挂）"
+        run: python tools/verify_citations.py --scan --strict-scan
