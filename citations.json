@@ -56,14 +56,15 @@
       "what": "接入说明（docs/INTEGRATE.md）里给的那串示例 core_sha256，必须是 pinned 提交里真实算得出来的值",
       "consumer_repo": "YIMENGLAOSHI/conformance-kit",
       "consumer_file": "docs/INTEGRATE.md",
-      "consumer_must_contain": "a011040b448c0a1193114e07245e6f7c2299c82ac091f669ef0423e99df4c6cf",
+      "consumer_must_contain": "dc71890590f975b3af4a2a270fd01d808f3a396386aeaf93d98cd5b8b46369a3",
       "cited_repo": "YIMENGLAOSHI/conformance-kit",
-      "cited_commit": "c64241e808f46b69632b0ffff2cd571fb69cdda5",
+      "cited_commit": "7da3774971168cf29f535f234bd4a2c9f9440b8f",
       "artifacts": [
         {
           "kind": "receipt_core",
           "path": "kits/midi-musicxml/expected/minimal_ok.musicxml.receipt.json",
-          "core_sha256": "a011040b448c0a1193114e07245e6f7c2299c82ac091f669ef0423e99df4c6cf"
+          "core_sha256": "dc71890590f975b3af4a2a270fd01d808f3a396386aeaf93d98cd5b8b46369a3",
+          "why": "v0.1.1 起 engine.version=0.1.1，示例值随之变化；v0.1.0 上的 a011040b… 仍然成立，只是指另一个版本"
         }
       ]
     },
