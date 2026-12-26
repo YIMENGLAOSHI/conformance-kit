@@ -29,6 +29,25 @@ import subprocess
 import sys
 from typing import Any, Dict, List, Optional, Tuple
 
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if REPO_ROOT not in sys.path:
+    sys.path.insert(0, REPO_ROOT)
+
+# 本工具的输出是中文。Windows 上 sys.stdout 默认是控制台代码页，重定向到管道时
+# 打中文会 UnicodeEncodeError 直接崩（CI 的 windows-latest 上就撞过一次，
+# 于是"登记表一致"被误判成失败）。这里用共享的兜底，和 build_tables 等工具同一处根因。
+try:
+    from conformance.console import harden_streams as _harden_streams  # noqa: E402
+except ImportError:  # 只有把本文件单独拷走时才会发生
+    def _harden_streams() -> None:  # type: ignore[misc]
+        for _stream in (sys.stdout, sys.stderr):
+            try:
+                _stream.reconfigure(encoding="utf-8", errors="replace")
+            except (AttributeError, ValueError, OSError):
+                pass
+
+_harden_streams()
+
 SCHEMA = "conformance-kit/retired/1"
 NOT_VERIFIED = "NOT_VERIFIED"
 

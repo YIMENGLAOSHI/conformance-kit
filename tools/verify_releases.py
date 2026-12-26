@@ -42,6 +42,21 @@ from typing import Dict, List, Optional, Tuple
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RELEASES_PATH = os.path.join(REPO_ROOT, "releases.json")
 
+# 输出是中文；Windows 控制台代码页下打中文会 UnicodeEncodeError（同一处根因修过多次）。
+if REPO_ROOT not in sys.path:
+    sys.path.insert(0, REPO_ROOT)
+try:
+    from conformance.console import harden_streams as _harden_streams  # noqa: E402
+except ImportError:  # 只有把本文件单独拷进别的仓时才会发生
+    def _harden_streams() -> None:  # type: ignore[misc]
+        for _stream in (sys.stdout, sys.stderr):
+            try:
+                _stream.reconfigure(encoding="utf-8", errors="replace")
+            except (AttributeError, ValueError, OSError):
+                pass
+
+_harden_streams()
+
 SCHEMA = "conformance-kit/releases/1"
 PASS = "PASS"
 FAIL = "FAIL"

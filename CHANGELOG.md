@@ -34,6 +34,13 @@
   拿它去扫 kit 文档会把"已发布版本的正常引用"报成残留。相应地 git 路径改按**仓库根**解析
   （`git show <rev>:<path>` 只认根相对路径；`--root` 指子目录时按子目录相对路径去取会误判成"没有历史"）。
   `cross-repo.yml` 核 `drug-line` 那步也加 `--strict`（并注明它依赖完整克隆）。测试 6 条 + 1 条浅克隆。
+- **中文输出在非 UTF-8 控制台下崩掉（第四次撞同一处根因）**：`build_retired.py` 打出
+  `（` 时在 `windows-latest` 上 `charmap_encode` 直接崩，于是"登记表一致"被误判成失败。
+  改用共享的 `conformance.console.harden_streams()`。顺带发现 `tools/verify_lock.py` 与
+  `tools/verify_releases.py` **一直有同一个缺陷**，只是从没在 Windows 上跑过——一并修。
+  新增 `tests/test_console_utf8.py`：把 `PYTHONIOENCODING` 设成 cp1252 跑 8 个工具的 `--help`
+  加一次真跑，**在 Linux 上就能复现同一条编码路径**，不必等 Windows runner 才发现。
+  测试 9 条。
 - **`docs/VERSION-PINNING.md`**：把"同一个样例在 `0.1.0` 与 `0.1.1` 上得到两串 `core_sha256`"
   这件事正面写清。实测两份回执扁平化后 40 个字段里只有 3 个不同（`core.engine.version`、
   `core.kit.version`、`core_sha256`），两串哈希各自在自己的提交里都算得出来，并给出两段可抄的复算命令。

@@ -48,6 +48,24 @@ import subprocess
 import sys
 from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
 
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if REPO_ROOT not in sys.path:
+    sys.path.insert(0, REPO_ROOT)
+
+# 本工具的输出是中文。Windows 上 sys.stdout 默认是控制台代码页，重定向到管道时
+# 打中文会 UnicodeEncodeError 直接崩——和 build_tables、build_retired 同一处根因。
+try:
+    from conformance.console import harden_streams as _harden_streams  # noqa: E402
+except ImportError:  # 只有把本文件单独拷进别的仓时才会发生
+    def _harden_streams() -> None:  # type: ignore[misc]
+        for _stream in (sys.stdout, sys.stderr):
+            try:
+                _stream.reconfigure(encoding="utf-8", errors="replace")
+            except (AttributeError, ValueError, OSError):
+                pass
+
+_harden_streams()
+
 SCHEMA = "conformance-kit/lock/1"
 RETIRED_SCHEMA = "conformance-kit/retired/1"
 PASS = "PASS"

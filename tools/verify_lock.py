@@ -45,6 +45,21 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # ``--kit-root`` 会把它改掉：本仓的 cross-repo 作业要用"消费方钉的那个提交"去重算，
 # 而不是用自己 HEAD 的代码（否则核的就不是人家钉的东西）。
 KIT_ROOT = REPO_ROOT
+
+# 输出是中文；Windows 控制台代码页下打中文会 UnicodeEncodeError（同一处根因修过多次）。
+if REPO_ROOT not in sys.path:
+    sys.path.insert(0, REPO_ROOT)
+try:
+    from conformance.console import harden_streams as _harden_streams  # noqa: E402
+except ImportError:  # 只有把本文件单独拷进别的仓时才会发生
+    def _harden_streams() -> None:  # type: ignore[misc]
+        for _stream in (sys.stdout, sys.stderr):
+            try:
+                _stream.reconfigure(encoding="utf-8", errors="replace")
+            except (AttributeError, ValueError, OSError):
+                pass
+
+_harden_streams()
 _REEXEC_ENV = "VERIFY_LOCK_KIT_ROOT"
 
 SCHEMA = "conformance-kit/lock/1"
