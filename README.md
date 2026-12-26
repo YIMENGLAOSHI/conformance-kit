@@ -10,6 +10,7 @@
 [release 说明](https://github.com/YIMENGLAOSHI/conformance-kit/releases/tag/v0.1.1) ｜ 变更 [`CHANGELOG.md`](CHANGELOG.md)。
 `core.engine.version` 参与哈希，所以 0.1.1 的 13 份期望回执 core 与 0.1.0 全都不同——**要哈希不变就继续钉 `v0.1.0` 的
 `c64241e808f46b69632b0ffff2cd571fb69cdda5`**，两个版本都成立，只是指不同时刻的能力。
+两串哈希差在哪、两段复算命令：[`docs/VERSION-PINNING.md`](docs/VERSION-PINNING.md)（这条主张本身也进了引用登记）。
 
 本仓库覆盖三个域：**IFC / ISO 19650**、**药品数据完整性 / GxP**、**MIDI / MusicXML**。
 它**不是认证机构**，不给出认证结论或法律意见；它只回答「在只引用可公开核到的条款原文这一约束下，

@@ -2,6 +2,16 @@
 
 本文件记录**本仓库**的变更；标准版本与来源的变更记录在 [`standards/CHANGELOG.md`](standards/CHANGELOG.md)。
 
+## 未发布（main）
+
+- **`docs/VERSION-PINNING.md`**：把"同一个样例在 `0.1.0` 与 `0.1.1` 上得到两串 `core_sha256`"
+  这件事正面写清。实测两份回执扁平化后 40 个字段里只有 3 个不同（`core.engine.version`、
+  `core.kit.version`、`core_sha256`），两串哈希各自在自己的提交里都算得出来，并给出两段可抄的复算命令。
+- **引用登记支持"一条引用、多个提交"**：`artifacts[]` 可自带 `commit` 覆盖条目级 `cited_commit`，
+  这样同一路径的两个版本值能同时登记、同时被核；两者都不写则判 `FAIL`，不许默默跳过。
+  新增登记 `kit-two-versions-differ-only-in-version`（2 个产物、2 个提交），登记表 9 → 10 条。
+- 测试补 2 条：产物级 `commit` 生效、以及"哪都没有提交"必须红。
+
 ## 0.1.1 — 2026-12-26
 
 **先说影响面：`core.engine.version` 参与哈希，`0.1.0` → `0.1.1` 会让全部 13 份期望回执的

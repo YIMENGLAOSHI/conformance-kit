@@ -50,6 +50,9 @@ git ls-remote https://github.com/YIMENGLAOSHI/conformance-kit 'refs/tags/v0.1.1^
 如果你需要**哈希长期不变**，钉 `v0.1.0` 的 `c64241e808f46b69632b0ffff2cd571fb69cdda5` 也完全合理——
 版本号一动，`core` 哈希必然全变，这是设计使然，不是 bug。
 
+两串哈希到底差在哪、两串为什么都真、自己怎么各复算一遍：
+[`VERSION-PINNING.md`](VERSION-PINNING.md)。那条主张本身也进了引用登记，改一个值 CI 就红。
+
 ## 2. 在你自己的仓里放什么
 
 | 位置 | 放什么 | 是否提交 |

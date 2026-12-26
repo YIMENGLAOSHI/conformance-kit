@@ -13,7 +13,8 @@ commit，并在文档里写下该 commit 里某个文件的 sha256）。这类�
    ``consumer_must_contain``（防止"文档说钉 A，代码钉 B"）；
 2. **被引用方一侧**：在 ``cited_commit`` 这个提交里取出 ``path`` 的字节，
    重算 sha256（``kind=file``）或重算回执的 ``core_sha256``（``kind=receipt_core``），
-   与登记值比对。
+   与登记值比对。产物可自带 ``commit`` 覆盖条目级 ``cited_commit``——同一个样例在
+   两个版本下有两串哈希，只有这样才能把两串都登记、都核。
 
 只用 ``git cat-file``，**不联网**：被引用方若不是本地检出，就报 ``NOT_VERIFIED``，
 不猜、不降级成通过。
@@ -172,28 +173,39 @@ def check_entry(entry: Dict[str, Any], repos_root: Optional[str]) -> Tuple[str, 
         if status == PASS:
             status = NOT_VERIFIED
     else:
-        code, _ = _git(cited_dir, "cat-file", "-t", cited_commit)
-        if code != 0:
-            if _is_shallow(cited_dir):
-                # 浅克隆里老提交本来就不在：这是本地取样不全，不是引用写错。
-                # 报 NOT_VERIFIED 并给出补齐命令，别让人以为引用坏了。
+        for artifact in entry.get("artifacts", []):
+            # 一条引用里的产物可以来自不同提交：同一个样例在两个版本下有两串哈希，
+            # 想同时登记就得让每个产物自带 commit。没写的退回条目级 cited_commit。
+            commit = artifact.get("commit") or cited_commit
+            if not commit:
                 notes.append(
-                    "被引用提交不在浅克隆里：%s（git fetch origin %s 可补齐）"
-                    % (cited_commit[:12], cited_commit)
+                    "%s 既没有条目级 cited_commit，也没有产物级 commit → 无从核对"
+                    % artifact.get("path", "")
                 )
-                if status == PASS:
-                    status = NOT_VERIFIED
-            else:
-                notes.append("被引用提交不存在：%s" % cited_commit[:12])
                 status = FAIL
-        else:
-            for artifact in entry.get("artifacts", []):
-                sub_status, note = _check_artifact(cited_dir, cited_commit, artifact)
-                notes.append(note)
-                if sub_status == FAIL:
+                continue
+            code, _ = _git(cited_dir, "cat-file", "-t", commit)
+            if code != 0:
+                if _is_shallow(cited_dir):
+                    # 浅克隆里老提交本来就不在：这是本地取样不全，不是引用写错。
+                    # 报 NOT_VERIFIED 并给出补齐命令，别让人以为引用坏了。
+                    notes.append(
+                        "被引用提交不在浅克隆里：%s（git fetch origin %s 可补齐）"
+                        % (commit[:12], commit)
+                    )
+                    if status == PASS:
+                        status = NOT_VERIFIED
+                else:
+                    notes.append("被引用提交不存在：%s" % commit[:12])
                     status = FAIL
-                elif sub_status == NOT_VERIFIED and status == PASS:
-                    status = NOT_VERIFIED
+                continue
+
+            sub_status, note = _check_artifact(cited_dir, commit, artifact)
+            notes.append(note)
+            if sub_status == FAIL:
+                status = FAIL
+            elif sub_status == NOT_VERIFIED and status == PASS:
+                status = NOT_VERIFIED
 
     return status, notes
 

@@ -34,13 +34,20 @@ def test_citations_file_is_well_formed():
         assert entry["id"] and entry["id"] not in ids, "id 必须唯一"
         ids.add(entry["id"])
         assert "/" in entry["cited_repo"], "cited_repo 用 owner/name 形式"
-        assert len(entry["cited_commit"]) == 40, "cited_commit 必须是完整 sha"
         assert entry["artifacts"], "每条引用至少登记一个待核产物"
+        # 提交可以写在条目上，也可以写在每个产物上（同一个样例、两个版本、两串哈希）。
+        # 但"两边都没有提交"是不允许的：那样无从核对。
+        entry_commit = entry.get("cited_commit")
+        if "cited_commit" in entry:
+            assert len(entry_commit) == 40, "cited_commit 必须是完整 sha"
         for artifact in entry["artifacts"]:
             assert artifact["kind"] in ("file", "receipt_core")
             assert artifact["path"]
             key = "sha256" if artifact["kind"] == "file" else "core_sha256"
             assert len(artifact[key]) == 64
+            if "commit" in artifact:
+                assert len(artifact["commit"]) == 40, "产物级 commit 必须是完整 sha"
+            assert entry_commit or artifact.get("commit"), "产物 %s 没有任何提交可核" % artifact["path"]
 
 
 def test_tampered_hash_turns_red(monkeypatch):
@@ -161,3 +168,46 @@ def test_shallow_clone_is_not_verified_not_fail(monkeypatch):
     status, notes = tool.check_entry(entry, REPO_ROOT)
     assert status == tool.FAIL
     assert any("不存在" in n for n in notes)
+
+
+def test_artifact_commit_overrides_entry_commit(monkeypatch):
+    """同一个样例在两个版本下有两串哈希时，产物各自带 commit，两串都要真核到各自提交。"""
+    tool = _load_tool()
+    seen = []
+
+    def fake_git(repo_dir, *args):
+        return 0, b"commit"
+
+    def fake_artifact(repo_dir, commit, artifact):
+        seen.append((commit, artifact["path"]))
+        return tool.PASS, "%s ok" % artifact["path"]
+
+    monkeypatch.setattr(tool, "_git", fake_git)
+    monkeypatch.setattr(tool, "_check_artifact", fake_artifact)
+    old, new = "a" * 40, "b" * 40
+    entry = {
+        "id": "two-versions",
+        "cited_repo": "YIMENGLAOSHI/conformance-kit",
+        "cited_commit": old,
+        "artifacts": [
+            {"kind": "receipt_core", "path": "x.json", "core_sha256": "1" * 64},
+            {"kind": "receipt_core", "path": "x.json", "core_sha256": "2" * 64, "commit": new},
+        ],
+    }
+    status, _ = tool.check_entry(entry, REPO_ROOT)
+    assert status == tool.PASS
+    assert seen == [(old, "x.json"), (new, "x.json")]
+
+
+def test_artifact_without_any_commit_fails(monkeypatch):
+    """条目和产物都不给提交 → 无从核对，必须红，不能默默跳过。"""
+    tool = _load_tool()
+    monkeypatch.setattr(tool, "_git", lambda *a, **k: (0, b"commit"))
+    entry = {
+        "id": "no-commit",
+        "cited_repo": "YIMENGLAOSHI/conformance-kit",
+        "artifacts": [{"kind": "file", "path": "x", "sha256": "0" * 64}],
+    }
+    status, notes = tool.check_entry(entry, REPO_ROOT)
+    assert status == tool.FAIL
+    assert any("无从核对" in n for n in notes)

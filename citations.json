@@ -268,6 +268,30 @@
           "why": "2,623 B；基线运行报告"
         }
       ]
+    },
+    {
+      "id": "kit-two-versions-differ-only-in-version",
+      "what": "docs/VERSION-PINNING.md 主张：同一份 MIDI 样例在 v0.1.0 与 v0.1.1 上的 core 不同，差异只因为版本字段被算进哈希——两串哈希都必须各自在对应提交里算得出来",
+      "consumer_repo": "YIMENGLAOSHI/conformance-kit",
+      "consumer_file": "docs/VERSION-PINNING.md",
+      "consumer_must_contain": "dc71890590f975b3af4a2a270fd01d808f3a396386aeaf93d98cd5b8b46369a3",
+      "cited_repo": "YIMENGLAOSHI/conformance-kit",
+      "artifacts": [
+        {
+          "kind": "receipt_core",
+          "path": "kits/midi-musicxml/expected/minimal_ok.musicxml.receipt.json",
+          "core_sha256": "a011040b448c0a1193114e07245e6f7c2299c82ac091f669ef0423e99df4c6cf",
+          "commit": "c64241e808f46b69632b0ffff2cd571fb69cdda5",
+          "why": "v0.1.0 上的真值；engine.version=0.1.0"
+        },
+        {
+          "kind": "receipt_core",
+          "path": "kits/midi-musicxml/expected/minimal_ok.musicxml.receipt.json",
+          "core_sha256": "dc71890590f975b3af4a2a270fd01d808f3a396386aeaf93d98cd5b8b46369a3",
+          "commit": "81b3bde31fdb15781e852ecc2059f32a52514976",
+          "why": "v0.1.1 上的真值；同一路径、同一份字节之外的唯一区别是版本字段"
+        }
+      ]
     }
   ],
   "external": [
