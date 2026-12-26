@@ -147,6 +147,35 @@ PYTHONPATH=deps/conformance-kit python deps/conformance-kit/tools/init_lock.py \
 升级 kit 时锁必须一起改，并且要在提交信息里说清"哪几行 core 变了、为什么"——
 版本参与哈希，换了版本必然换哈希，这不是需要遮掩的事。
 
+## 3.6 升级钉版：一次真做过的演练
+
+升级不是"改个 sha 再跑一遍"。三件事会同时变：`pin`、每份回执里的 `core.engine.version`、
+每串 `core_sha256`。少改一处，门禁就会红——这是它该有的样子，但你得知道会红在哪。
+
+本仓拿 `drug-line` 做过一次完整演练（0.1.0 → 0.1.1，禁在沙盒副本里，没推任何东西）：
+
+| 步骤 | 实测 |
+| --- | --- |
+| 只把 `pin` 改到新提交、不给 `--force` | `init_lock` 拒绝写入，摆出三行 `旧core → 新core`，工作树干净 |
+| 加 `--force` 重跑 | 锁 + 三份回执一起更新；用新版本代码核：`entries=4 pass=4` |
+| 升级后跑本仓自己的门禁（`receipt --check`） | `回执 OK` |
+| **只改锁、忘了回执** | 三份回执全部 `FAIL`，报 `core_sha256=d48659d5… ≠ 锁里登记 5ac930c2…` |
+
+会一起变的地方（以这次演练为准，共 13 处）：
+
+| 位置 | 谁会发现你漏了 |
+| --- | --- |
+| 3 份 `compliance/receipts/*.receipt.json` | `verify_lock`（回执与锁不一致）、本仓 `receipt --check` |
+| `conformance.lock.json` 的 `pin` 与三串 core | `init_lock` 拒绝写入；`--check-pin` |
+| 引用这些哈希的文档（本次 2 份、6 处） | 本仓 `verify_citations --scan --strict-scan` |
+| kit 侧 `citations.json` 里登记的那几条（本次 4 条） | kit 的 `citations` 作业与周更跨仓作业 |
+
+一条经验：**先把文档里的数字改成"待重算"，再跑工具填值**。反过来的话，你会有一段时间
+文档写着旧值而锁已是新值，那段时间 `--scan` 是红的，容易被人当成"工具又抽风"。
+
+另一条：升级要一次做完。分两次提交（先锁后回执）会留下一个中间状态，
+如果 CI 挂在中间那次提交上，后来的人分不清是"没改完"还是"改错了"。
+
 ## 4. 回执契约（三条就够）
 
 1. `core` 里不含时间戳、路径、命令行；它们在外层信封，不参与哈希。
