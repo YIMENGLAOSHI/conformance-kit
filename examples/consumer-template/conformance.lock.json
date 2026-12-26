@@ -5,7 +5,7 @@
     "commit": "81b3bde31fdb15781e852ecc2059f32a52514976",
     "version": "0.1.1"
   },
-  "note": "消费方钉版模板。pin.commit 换成你要钉的 40 位 sha；entries 里每个输入对应一行，core_sha256 是你第一次跑出来的值，此后每次 CI 都由 tools/verify_lock.py 核。input/receipt 用相对路径——在你自己的仓里换成你自己的文件。",
+  "note": "本仓随模板发的这份是自验用的：input 指向 kit 自己的 samples，只在 kit 仓里跑得通。你拷走后请用 tools/init_lock.py 对**你自己的输入**重新生成（它会自动填 core 与 pin），不要照抄这里的 core——输入路径会进 core.input，换路径就一定换哈希。",
   "entries": [
     {
       "kit": "midi-musicxml",

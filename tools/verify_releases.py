@@ -36,6 +36,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 from typing import Dict, List, Optional, Tuple
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -50,25 +51,38 @@ HEX40 = re.compile(r"^[0-9a-f]{40}$")
 
 
 def _ls_remote(remote: str, pattern: str) -> Optional[Dict[str, str]]:
-    """``git ls-remote <remote> <pattern>`` → {ref: sha}；取不到（无网络/无远端）返回 None。"""
-    try:
-        proc = subprocess.run(
-            ["git", "ls-remote", remote, pattern],
-            cwd=REPO_ROOT,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            timeout=90,
-        )
-    except (OSError, subprocess.SubprocessError):
-        return None
-    if proc.returncode != 0:
-        return None
-    refs: Dict[str, str] = {}
-    for line in proc.stdout.decode("utf-8", "replace").splitlines():
-        parts = line.split()
-        if len(parts) == 2:
-            refs[parts[1]] = parts[0]
-    return refs
+    """``git ls-remote <remote> <pattern>`` → {ref: sha}；取不到（无网络/无远端）返回 None。
+
+    会重试三次：实测里这个调用偶尔会超时一次（同一秒再跑就好）。一次网络抖动
+    不该被记成"标签对不上"，但重试完仍取不到就必须老实说 ``NOT_VERIFIED``。
+    """
+    last_failed = False
+    for attempt in range(3):
+        try:
+            proc = subprocess.run(
+                ["git", "ls-remote", remote, pattern],
+                cwd=REPO_ROOT,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                timeout=90,
+            )
+        except (OSError, subprocess.SubprocessError):
+            last_failed = True
+            time.sleep(2 + attempt * 2)
+            continue
+        if proc.returncode != 0:
+            last_failed = True
+            time.sleep(2 + attempt * 2)
+            continue
+        refs: Dict[str, str] = {}
+        for line in proc.stdout.decode("utf-8", "replace").splitlines():
+            parts = line.split()
+            if len(parts) == 2:
+                refs[parts[1]] = parts[0]
+        return refs
+    if not last_failed:  # 理论上不可达：三次都成功就会 return
+        return {}
+    return None
 
 
 def _local_tag(tag: str) -> Optional[Tuple[str, str, str]]:

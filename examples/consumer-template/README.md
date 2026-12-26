@@ -18,20 +18,31 @@
 - `conformance.lock.json`（把 `pin.commit` 换成你要钉的 40 位 sha）
 - `conformance.yml` → 放到 `.github/workflows/conformance.yml`
 
-**2. 生成你自己的回执，把 core 填进锁**
+**2. 用一条命令生成锁（别手抄 64 位哈希）**
 
 ```bash
 git clone --filter=blob:none --no-checkout https://github.com/YIMENGLAOSHI/conformance-kit deps/conformance-kit
 git -C deps/conformance-kit checkout <你锁里的 sha>
 
-PYTHONPATH=deps/conformance-kit python -m conformance.run \
-  --kit midi-musicxml --input path/to/your.xml --receipt receipts/your.json --quiet
-
-python -c "import json;print(json.load(open('receipts/your.json'))['core_sha256'])"
+PYTHONPATH=deps/conformance-kit python deps/conformance-kit/tools/init_lock.py \
+  --entry midi-musicxml=data/music.xml \
+  --entry gxp-data-integrity=data/card.json
 ```
 
-把打印出的 64 位值写进锁里那一行的 `core_sha256`，`input` 写你跑它时用的同一个相对路径
-（路径会进 `core.input`，换路径等于换锁）。
+它会：跑每个输入 → 把回执写到 `compliance/receipts/` → 把算出的 `core_sha256` 写进
+`conformance.lock.json`，`pin` 自动取当前检出的 sha 与版本。
+
+几条硬规矩（都是为了防止无意中改掉证据）：
+
+- `input` 必须是**相对路径**（绝对路径会泄露机器布局，换台机器也跑不了）；
+- 输入变了而你没加 `--force`，它**拒绝写入**，只把"旧值 → 新值"摆出来让你先解释清楚；
+- 值没变就不重写文件；一次只跑一个 kit 时，锁里其他条目不会被抹掉。
+
+想钉某个发布，就先 `git -C deps/conformance-kit checkout <发布 tag 的 sha>` 再生成；
+或者直接 `--pin-commit <40 位 sha>`。
+
+不用工具也可以手抄回执里的 `core_sha256`——但要记住：**输入路径会进 `core.input`**，
+锁里的 `input` 必须和生成回执时用的是同一个字符串，换路径等于换锁。
 
 **3. 本地先跑一遍，再交给 CI**
 

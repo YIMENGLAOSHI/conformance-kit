@@ -115,6 +115,16 @@ steps:
 然后用 `tools/verify_lock.py` 核两遍：回执自洽（重算 == 自报）、重算 == 锁里登记；
 加 `--rerun` 再直接重跑一遍比哈希——核的是"还能不能算出来"，不只是"文件没被改"。
 
+锁别手抄，用 `tools/init_lock.py` 生成：
+
+```bash
+PYTHONPATH=deps/conformance-kit python deps/conformance-kit/tools/init_lock.py \
+  --entry midi-musicxml=data/your.xml --entry gxp-data-integrity=data/card.json
+```
+
+它会跑一遍、把回执写到 `compliance/receipts/`、把 `core_sha256` 写进锁。
+输入变了而你没给 `--force`，它拒绝写入并把"旧值 → 新值"摆出来——先解释清楚，再强制更新。
+
 现成可拷的模板（含 workflow）：[`examples/consumer-template/`](../examples/consumer-template/)。
 本仓 CI 每次都拿它自验一次（锁 + 重跑），所以它不会烂在仓库里。
 
