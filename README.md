@@ -31,6 +31,7 @@
 | ⑦ | 消费方钉版模板（锁文件 + 一条命令生成 + CI 门禁 + 升级残留检查，可整目录拷走；核验器可按锁里钉的提交去重算） | [`examples/consumer-template/`](examples/consumer-template/) · [`tools/init_lock.py`](tools/init_lock.py) · [`tools/verify_lock.py`](tools/verify_lock.py) · [`tools/verify_stale.py`](tools/verify_stale.py) |
 | ⑧ | 跨仓引用校验（谁钉了谁、那串哈希是否真对得上；外加扫描没登记的引用） | [`citations.json`](citations.json) · [`tools/verify_citations.py`](tools/verify_citations.py) |
 | ⑨ | 发布标签校验（哪个 tag 该指向哪个提交，问远端核；离线也能判形态） | [`releases.json`](releases.json) · [`tools/verify_releases.py`](tools/verify_releases.py) · [`docs/VERSION-PINNING.md`](docs/VERSION-PINNING.md) |
+| ⑩ | 退役 core 登记（哪些值在哪个版本作废，从标签算出而非手写；配套"故意保留旧值"的豁免表） | [`retired.json`](retired.json) · [`retired-allow.json`](retired-allow.json) · [`tools/build_retired.py`](tools/build_retired.py) |
 
 另有：预注册 [`prereg/0001-conformance-kit.md`](prereg/0001-conformance-kit.md)、证据分级
 [`docs/EVIDENCE-LEVELS.md`](docs/EVIDENCE-LEVELS.md)、上游登记 [`UPSTREAM.md`](UPSTREAM.md)、
@@ -59,6 +60,12 @@ python tools/verify_samples.py
 
 # 表体生成器漂移检查
 python tools/build_tables.py --check
+
+# 退役 core 登记与发布标签是否一致（改了样例或标签却忘了重算，这里就红）
+python tools/build_retired.py --check
+
+# 仓里还有没有"已经作废的 core"（版本对照表那种故意留的，登记在 retired-allow.json）
+python tools/verify_stale.py --retired retired.json --pin-version 0.1.1 --allow retired-allow.json
 
 # 测试（需要 pytest；PyYAML 可选，缺失时交叉校验用例 skip 并记 NOT_VERIFIED）
 python -m pytest -q
@@ -151,13 +158,16 @@ conformance-kit/
 ├── docs/                        STANDARDS-MAP / EVIDENCE-LEVELS / CATALOG / RECEIPT / RECEIPT-SCHEMAS / INTEGRATE
 ├── citations.json               跨仓引用登记（被 verify_citations.py 逐条核）
 ├── releases.json                发布标签登记（被 verify_releases.py 逐条核）
+├── retired.json                 已退役 core 登记（从发布标签算出，被 build_retired.py --check 核）
+├── retired-allow.json           豁免登记：故意保留旧值的位置，每条必须写为什么
 ├── examples/consumer-template/  消费方钉版模板：锁 + CI 门禁 + README（可整目录拷走）
 ├── tools/
 │   ├── verify_samples.py        样例复算 + 回执确定性
 │   ├── verify_citations.py      跨仓引用校验（查不到来源报 NOT_VERIFIED）
 │   ├── verify_releases.py       发布标签校验（标签形态 + 指向；取不到远端报 NOT_VERIFIED）
 │   ├── verify_lock.py           锁校验（回执自洽 + 与锁一致；--rerun 重跑比哈希；--check-pin 核跑的是不是钉的提交）
-│   ├── verify_stale.py          升级残留检查（上一版锁里的 core 不许还留在文档里）
+│   ├── verify_stale.py          升级残留检查（锁的历史 / 退役登记表里的 core 不许还留在仓里）
+│   ├── build_retired.py         从发布标签算出 retired.json（把"哪些值退役了"交给机器）
 │   ├── init_lock.py             生成/更新锁（自动取 pin，不手抄哈希）
 │   ├── build_tables.py          生成 reports/ 表体
 │   └── extract_ifc_schema.py    从钉版 EXPRESS 生成实体结构索引

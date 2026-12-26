@@ -66,9 +66,11 @@ jobs:
             ( cd "../$repo" && python "$GITHUB_WORKSPACE/tools/verify_lock.py" \
                 --lock conformance.lock.json --kit-root "$work" --rerun --strict --check-pin )
             git worktree remove --force "$work"
-            # 顺带核"升级有没有留下残影"：上一版锁里的 core 不该还留在对方仓的文档里。
+            # 顺带核"升级有没有留下残影"：锁的历史里被换掉的值，不该还留在对方仓的文档里。
             # 消费方自己很难想到查这个，枢纽替他查。
-            python tools/verify_stale.py --lock "../$repo/conformance.lock.json" --root "../$repo"
+            # 这里必须用完整克隆（上一段是普通 git clone）；若哪天改成 --depth 1，
+            # 工具会报 NOT_VERIFIED 而不是假装通过，--strict 会让它真红。
+            python tools/verify_stale.py --lock "../$repo/conformance.lock.json" --root "../$repo" --strict
           fi
 
       - name: "负向自检（篡改一条登记的哈希，必须变红）"

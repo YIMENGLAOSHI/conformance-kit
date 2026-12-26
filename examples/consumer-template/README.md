@@ -69,11 +69,12 @@ python .../tools/verify_lock.py --lock conformance.lock.json --rerun --strict --
   每次都不同，core 相同就保留原字节）——所以"跑一下看看"不会弄脏工作树。
 - 你钉的那个提交比 `verify_lock.py` 出现得早也没关系：模板默认把工具和 kit 代码分开放，
   工具可以用新的，代码必须是钉的那个。
-- **升级钉版之后多跑一条**：`verify_stale.py` 会拿上一版锁（`git show HEAD:<锁>`）里被换掉的
-  core 去全仓搜，逐条报 `文件:行号`。锁和回执有闸门守，文档里抄着的那几串值没有——
-  这是升级最容易漏的一处。
+- **升级钉版之后多跑一条**：`verify_stale.py` 沿你锁文件自己的提交历史往回找上一版，
+  把那一版里被换掉、却还留在文档/回执里的值逐条报 `文件:行号`。锁和回执有闸门守，
+  文档里抄着的那几串值没有——这是升级最容易漏的一处。**提交之后照样能跑**（它看的是历史，
+  不是 `HEAD`），所以可以挂进 CI；CI 里记得 `fetch-depth: 0`，浅克隆它只会报 `NOT_VERIFIED`。
   ```bash
-  python .../tools/verify_stale.py --lock conformance.lock.json
+  python .../tools/verify_stale.py --lock conformance.lock.json --strict
   ```
 
 ## 几个容易踩的点

@@ -182,28 +182,48 @@ PYTHONPATH=deps/conformance-kit python deps/conformance-kit/tools/init_lock.py \
 `verify_citations --scan` 只要求"这串值被登记过"，不要求"它还是当前的真值"。
 于是升级完、锁和回执都对，文档还写着旧值，所有闸门却都是绿的——直到有人照着文档复算。
 
-`tools/verify_stale.py` 补这一格：拿**上一版锁**（默认从 `git show HEAD:<锁>` 取）与当前锁比对，
-把"已经被换掉的那些 core"在整个工作树里搜一遍，逐条报 `文件:行号`。
+`tools/verify_stale.py` 补这一格：找出"已经被换掉的 core"，在整个工作树里搜一遍，逐条报
+`文件:行号`。它有两种找法，差别不是偏好，是**能不能在提交之后仍然看得见**。
+
+**第一种（默认）：沿这个锁文件自己的提交历史往回走。**
 
 ```bash
-# 在消费方仓里，升级并提交前跑一次
+# 升级前、升级后、很久以后，都可以跑
 python <kit>/tools/verify_stale.py --lock conformance.lock.json
 # 也可以显式给上一版
 python <kit>/tools/verify_stale.py --lock conformance.lock.json --previous-lock /tmp/old.lock.json
 ```
 
-实测（同一场 `drug-line` 0.1.0 → 0.1.1 演练）：`retired=3 hits=6`，点名的正是
-`docs/GXP-DATA-INTEGRITY.md:128-130` 与 `docs/REPRODUCE.md:26-28`；把六处改成新值后
-`retired=3 hits=0`。
+第一版只取 `git show HEAD:<锁>`，于是有个洞：**升级一提交，它就瞎了**——HEAD 的锁成了新锁，
+"被换掉的值"再也无从知道，而那之后才是文档被反复阅读的时间。现在改成沿文件自己的历史
+往回找第一版 core 与当前不同的锁，升级前后都成立。实测（`drug-line` 锁改 0.1.1 并**提交**、
+回执与文档故意不动）：旧写法报"没有 core 被换掉"（假绿），现在报 `retired=3 hits=9`，
+点名三份回执的 `core_sha256` 行加两份文档的六行。
 
-两个约定要记住：
+**第二种（本仓自己用）：拿 kit 的退役登记表。**
 
-- **第一次生成锁时它报 `NOT_VERIFIED`**（HEAD 里没有上一版，没得比）。"没得比"和"比过了没问题"
-  不是一回事；`--strict` 下前者会让构建失败。
+```bash
+python <kit>/tools/verify_stale.py --retired <kit>/retired.json --pin-version 0.1.1 \
+  --allow retired-allow.json
+```
+
+`retired.json` 由 `tools/build_retired.py` 从**发布标签**算出（不是手写）：每个样例的 core
+在哪些版本里是期望值、从哪个版本起不是。它比"回看一版"看得更远——两个版本以前的旧值也抓得到。
+但它只包含 **kit 自己样例**的 core，消费方的 core 由消费方的输入决定，kit 不可能知道；
+所以**消费方用第一种，不要指望这张表替你说你的仓**。
+
+三个约定要记住：
+
+- **第一次生成锁、或浅克隆（`fetch-depth: 1`）时，它报 `NOT_VERIFIED`**，不是 `PASS`。
+  "没得比"和"比过了没问题"不是一回事；`--strict` 下前者会让构建失败。CI 里要 `fetch-depth: 0`。
 - 它只查 64 位十六进制的整串。写成 `d48659d5…` 这种截断形式不会被它抓到——**截断值不参与核验**，
   要么写全、要么写"见 `conformance.lock.json`"。
+- 有些旧值是**故意**要留的（"两个版本差在哪"的对照表）。那种位置登记在 `retired-allow.json`，
+  每条必须写 `why`；工具每次都会打印"豁免了几处"，并提示已经不再命中的条目——
+  豁免表是用来留痕的，不是用来让检查变绿的。
 
-本仓 CI 会用它核随模板发出去的那份锁，周更作业也会用它核 `drug-line`。
+本仓 CI 会用它核随模板发出去的那份锁、核本仓自己的文档，并核 `retired.json` 与标签是否一致；
+周更作业也会用它核 `drug-line`。
 
 
 ## 4. 回执契约（三条就够）

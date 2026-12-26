@@ -140,3 +140,30 @@ def test_previous_lock_can_be_given_explicitly(tool, repo, tmp_path, capsys):
     )
     assert code == 1
     assert "docs/SCIENCE.md:3" in capsys.readouterr().out
+
+
+def test_shallow_clone_is_not_verified(tool, tmp_path, monkeypatch, capsys):
+    """浅克隆只看得到一条提交：那是"没得比"，不能报成"每一版都相同"。"""
+    origin = tmp_path / "origin"
+    origin.mkdir()
+    monkeypatch.chdir(origin)
+    _git(["init", "-q"], origin)
+    _git(["config", "user.email", "t@example.com"], origin)
+    _git(["config", "user.name", "t"], origin)
+    (origin / "conformance.lock.json").write_text(
+        json.dumps(_lock([OLD]), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    _git(["add", "-A"], origin)
+    _git(["commit", "-q", "-m", "0.1.0"], origin)
+    (origin / "conformance.lock.json").write_text(
+        json.dumps(_lock([NEW]), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    _git(["add", "-A"], origin)
+    _git(["commit", "-q", "-m", "0.1.1"], origin)
+
+    clone = tmp_path / "shallow"
+    _git(["clone", "-q", "--depth", "1", origin.as_uri(), str(clone)], tmp_path)
+    monkeypatch.chdir(clone)
+    code = tool.main(["--lock", "conformance.lock.json", "--root", str(clone), "--strict"])
+    out = capsys.readouterr().out
+    assert code == 3, out
+    assert "NOT_VERIFIED" in out
+    assert "浅克隆" in out

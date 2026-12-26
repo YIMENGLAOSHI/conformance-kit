@@ -23,6 +23,9 @@ jobs:
         python-version: ["3.11", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0          # 残留检查要看锁文件自己的历史；退役登记表要看标签
+          fetch-tags: true
 
       - uses: actions/setup-python@v7
         with:
@@ -48,9 +51,25 @@ jobs:
         run: python tools/verify_lock.py --lock examples/consumer-template/conformance.lock.json --rerun
 
       # 升级钉版后最容易漏的不是锁、是文档里抄着的旧值：锁和回执都有设备守着，
-      # 文档没有。这一步拿 HEAD 里的锁与工作树的锁比，把被换掉的值在全仓搜一遍。
-      - name: "模板锁的残留检查（上一版的 core 不许留在仓里）"
-        run: python tools/verify_stale.py --lock examples/consumer-template/conformance.lock.json
+      # 文档没有。这一步沿锁文件自己的提交历史往回找上一版，把被换掉的值在全仓搜一遍。
+      # --root 限定在模板目录：这份锁只对模板里的东西负责，不该去扫与此无关的 kit 文档
+      # （那些文档里写着**已发布版本**的值，是正常的，由下面那步按退役登记表核）。
+      # --strict：浅克隆、没得比，都算失败——"没核"不许伪装成"通过"。
+      - name: "模板锁的残留检查（模板目录里不许留上一版的值）"
+        run: |
+          python tools/verify_stale.py --lock examples/consumer-template/conformance.lock.json \
+            --root examples/consumer-template --strict
+
+      # 退役登记表是从发布标签算出来的，不是手写的：标签或样例变了却忘了重算，这里就红。
+      - name: "退役登记表与标签一致"
+        run: python tools/build_retired.py --check
+
+      # 本仓自己的文档里也不许留已退役的值（版本对照表那种故意保留的，登记在 retired-allow.json）
+      - name: "本仓文档的残留检查（按退役登记表）"
+        run: |
+          ver="$(python -c 'import conformance;print(conformance.__version__)')"
+          python tools/verify_stale.py --retired retired.json --pin-version "$ver" \
+            --allow retired-allow.json --strict
 
       - name: "CLI 冒烟：三个 kit 与回执校验"
         run: |
@@ -94,6 +113,9 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          fetch-tags: true
 
       - uses: actions/setup-python@v7
         with:
@@ -119,6 +141,10 @@ jobs:
 
       - name: "表体生成器漂移检查"
         run: python tools/build_tables.py --check
+
+      # 退役登记表是逐字节比对的：在 Windows 上一致，才算它没有在检出/写盘时被换成 CRLF。
+      - name: "退役登记表与标签一致（逐字节）"
+        run: python tools/build_retired.py --check
 
       - name: "回执写盘不产生 CRLF"
         shell: bash

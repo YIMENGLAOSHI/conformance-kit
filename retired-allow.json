@@ -1,0 +1,16 @@
+{
+  "schema": "conformance-kit/retired-allow/1",
+  "note": "豁免登记：有些旧 core 是**故意**要留在文档里的（版本对照、登记过的历史断言）。每条必须写 why——这表的作用不是让检查变绿，是让'为什么这里可以写旧值'留下痕迹。工具每次会打印豁免了几处，并提示已不再命中的条目。",
+  "allow": [
+    {
+      "path": "citations.json",
+      "core_sha256": "a011040b448c0a1193114e07245e6f7c2299c82ac091f669ef0423e99df4c6cf",
+      "why": "`kit-two-versions-differ-only-in-version` 这条断言要同时给出 0.1.0 与 0.1.1 的值才能证明'只差 version 字段'；删掉旧值这条断言就不成立了"
+    },
+    {
+      "path": "docs/VERSION-PINNING.md",
+      "core_sha256": "a011040b448c0a1193114e07245e6f7c2299c82ac091f669ef0423e99df4c6cf",
+      "why": "该文件的主题就是'两个版本差在哪'，对照表与 0.1.0 的示例命令都必须写 0.1.0 的值；正文已标明这是旧版"
+    }
+  ]
+}
