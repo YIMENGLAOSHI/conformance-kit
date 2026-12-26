@@ -147,6 +147,21 @@
 | `music.smf_end_of_track` | `SMF-END-OF-TRACK` | 观测轨尾元事件；条款未核 → NOT_VERIFIED |
 | `music.smf_division` | `SMF-DIVISION` | 观测 division 字段；条款未核 → NOT_VERIFIED |
 
+### 4.4 `deed-quota`
+
+输入是「宣告卡片」（announcement-card JSON）。规范来源为生态自布文档
+`evidence-schema` docs/41（SID v1.2 提案，main 在册）；本 kit 只判语料层，
+不判断任何主体的实际认知（R4 自洽）。
+
+| check_id | clause_id | 判据（预注册） |
+| --- | --- | --- |
+| `dq.ground_field` | `DQ-GROUND-FIELD` | `subject` 非空而 `ground` 为空 → FAIL；`ground` 字段缺失 → NOT_VERIFIED(input_missing)；无专名宣告 → PASS（义务不触发） |
+| `dq.ground_lossless` | `DQ-GROUND-LOSSLESS` | ground 句须含主语指称与动作词（发现/证明/提出/…），且不含合并残留形容词（iconic/legendary/传奇/顶流/…）；无 ground 可检时 PASS（状态由上一条款判） |
+| `dq.r4_claim` | `DQ-R4-PROHIBITION` | `claims[]` 与 `text` 中禁止「统计名词 +（说明|证明|意味着|表明|可见）+ 认知名词」推理模式；命中即 FAIL |
+
+人工核查条款：`DQ-THRESHOLD-GOV`（空洞比阈值的设定与修订属域治理决定，
+任何阈值变更须重跑历史样本并披露判定翻转数）。
+
 ## 5. 样例与期望输出
 
 - 每个 kit 至少三类样例：**合规**（预期无 FAIL）、**违规**（预期指定 FAIL）、**未核/不适用**（预期指定 NOT_VERIFIED）。
@@ -181,7 +196,7 @@
 
 ```bash
 python -m pytest -q                                   # 单元测试（含目录/检查项一致性、令牌扫描）
-python tools/verify_samples.py                        # 复算三个 kit 的样例 + 回执确定性
+python tools/verify_samples.py                        # 复算四个 kit 的样例 + 回执确定性
 python tools/build_tables.py --check                  # 表体生成器漂移检查
 python -m conformance.run --kit ifc-iso19650 --input kits/ifc-iso19650/samples/minimal_ok.ifc --receipt /tmp/r.json
 ```

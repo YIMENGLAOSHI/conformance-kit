@@ -1,0 +1,176 @@
+{
+  "boundary": "本回执由 conformance-kit 自动生成，只记录本工具对所列条款可机器检查子集的判定；不构成认证、不构成审计结论、不构成法律意见。",
+  "command": "python -m conformance.run --kit deed-quota --input kits/deed-quota/samples/card_missing_ground.json --receipt kits/deed-quota/expected/card_missing_ground.json.receipt.json",
+  "core": {
+    "boundary": "本回执由 conformance-kit 自动生成，只记录本工具对所列条款可机器检查子集的判定；不构成认证、不构成审计结论、不构成法律意见。",
+    "catalog": {
+      "catalog_version": "1.0.0",
+      "schema": "conformance-kit/catalog/1",
+      "sha256": "e1777d52b3d7dbc7d488dce5b982b4349b91018d37f5c99f38d5fbed0747e712"
+    },
+    "checks": [
+      {
+        "check_id": "DQ-THRESHOLD-GOV",
+        "clause_id": "DQ-THRESHOLD-GOV",
+        "evidence": {
+          "checklist": "由域治理会议设定并记录修订理由；任何阈值变更须同时重跑历史样本并披露判定翻转数。",
+          "locator": "docs/41 §8 自我审计",
+          "source_url": "https://github.com/YIMENGLAOSHI/evidence-schema/blob/main/docs/41-sid-doctrine-v1.2-proposal.md",
+          "verification": "verified"
+        },
+        "kind": "manual",
+        "message": "[DQ-THRESHOLD-GOV] 人工核查项（docs/41 §8 自我审计）：由域治理会议设定并记录修订理由；任何阈值变更须同时重跑历史样本并披露判定翻转数。",
+        "reason": "manual_review",
+        "status": "NOT_VERIFIED"
+      },
+      {
+        "check_id": "dq.ground_field",
+        "clause_id": "DQ-GROUND-FIELD",
+        "kind": "machine",
+        "message": "[dq.ground_field] DQ-GROUND-FIELD：宣告了专名却没有 ground 句（示例：subject='Prof. X' 而 ground 为空）。修复：为每个被宣告的名字补一句无损的『他做过什么』。",
+        "status": "FAIL"
+      },
+      {
+        "check_id": "dq.ground_lossless",
+        "clause_id": "DQ-GROUND-LOSSLESS",
+        "kind": "machine",
+        "message": "[dq.ground_lossless] DQ-GROUND-LOSSLESS（docs/41 §3（命题七）/ 5K Groundwork）：未发现与条款不符的内容。",
+        "status": "PASS"
+      },
+      {
+        "check_id": "dq.r4_claim",
+        "clause_id": "DQ-R4-PROHIBITION",
+        "evidence": {
+          "hit_count": 0,
+          "scanned": 3
+        },
+        "kind": "machine",
+        "message": "[dq.r4_claim] DQ-R4-PROHIBITION（docs/41 §2（命题六））：未发现与条款不符的内容。",
+        "status": "PASS"
+      }
+    ],
+    "clauses": [
+      {
+        "domain_id": "attribution",
+        "id": "DQ-GROUND-FIELD",
+        "kind": "machine",
+        "locator": "docs/41 §7 落地路线第 3 条",
+        "quote": "conformance-kit CI：deed-quota 门（标题含专名而正文无 ground 句 → 红）",
+        "retrieved": "2026-12-21",
+        "source_url": "https://github.com/YIMENGLAOSHI/evidence-schema/blob/main/docs/41-sid-doctrine-v1.2-proposal.md",
+        "standard_id": "sid-attribution-v1.2",
+        "title": "宣告专名的文档必须携带 ground 句",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "attribution",
+        "id": "DQ-GROUND-LOSSLESS",
+        "kind": "machine",
+        "locator": "docs/41 §3（命题七）/ 5K Groundwork",
+        "quote": "修复 ⟺ 存在能陈述 ground 的接收者",
+        "retrieved": "2026-12-21",
+        "source_url": "https://github.com/YIMENGLAOSHI/evidence-schema/blob/main/docs/41-sid-doctrine-v1.2-proposal.md",
+        "standard_id": "sid-attribution-v1.2",
+        "title": "ground 句必须无损：含主语指称、动作词，不含合并残留形容词",
+        "verification": "verified"
+      },
+      {
+        "domain_id": "attribution",
+        "id": "DQ-R4-PROHIBITION",
+        "kind": "machine",
+        "locator": "docs/41 §2（命题六）",
+        "quote": "R4 层**不存在**，不是“暂时测不准”",
+        "retrieved": "2026-12-21",
+        "source_url": "https://github.com/YIMENGLAOSHI/evidence-schema/blob/main/docs/41-sid-doctrine-v1.2-proposal.md",
+        "standard_id": "sid-attribution-v1.2",
+        "title": "禁止从流传统计推断理解状态",
+        "verification": "verified"
+      },
+      {
+        "checklist": "由域治理会议设定并记录修订理由；任何阈值变更须同时重跑历史样本并披露判定翻转数。",
+        "domain_id": "attribution",
+        "id": "DQ-THRESHOLD-GOV",
+        "kind": "manual",
+        "locator": "docs/41 §8 自我审计",
+        "quote": "F9 的 ε/阈值未定——阈值是治理决定，不是内核决定",
+        "retrieved": "2026-12-21",
+        "source_url": "https://github.com/YIMENGLAOSHI/evidence-schema/blob/main/docs/41-sid-doctrine-v1.2-proposal.md",
+        "standard_id": "sid-attribution-v1.2",
+        "title": "空洞比阈值（ε）的设定与修订",
+        "verification": "verified"
+      }
+    ],
+    "disclosures": [
+      "本工具只检查宣告卡片与归属规范可机器检查子集的一致性，不判断任何主体的实际认知（R4）。",
+      "规范来源为生态自布文档 evidence-schema docs/41（proposal 状态）；条款非外部标准。",
+      "卡片缺字段一律记 NOT_VERIFIED(input_missing)，不记 FAIL。",
+      "NOT_VERIFIED 既不等于通过也不等于不通过；reason 字段说明未判定的原因。",
+      "core 不含时间戳与路径，core_sha256 可由同一输入重算复现；时间戳、路径与命令行只在外层信封。",
+      "本工具对条款「可机器检查子集」的解释是本仓解释，不是标准原文的等价形式化。"
+    ],
+    "engine": {
+      "name": "conformance-kit",
+      "version": "0.1.1"
+    },
+    "evidence": {
+      "attestation": {
+        "kind": "machine_receipt",
+        "mock": false
+      },
+      "ceiling": "machine_checked",
+      "level": "executed",
+      "note": "level 只描述本工具本次运行的可声称强度；synthetic 输入与仅含 NOT_VERIFIED 的运行上限为 executed。本回执不是 evidence-schema 记录，升级为记录时须另补 machineCheck 字段。",
+      "scale_ref": "evidence-schema · mappings/levels.json（五级科学证据量表）",
+      "synthetic_input": true
+    },
+    "input": {
+      "bytes": 216,
+      "meta": {
+        "artifact_kind": "announcement-card",
+        "note": "合成判例：宣告专名但 ground 为空 + 残留形容词",
+        "synthetic": true
+      },
+      "name": "card_missing_ground.json",
+      "sha256": "c80cbb42d2d4ad28204a41fcd86e23b62582ad45a7d9a0715257fdf04ea57929",
+      "synthetic": true
+    },
+    "kit": {
+      "artifact_kind": "announcement-card",
+      "id": "deed-quota",
+      "version": "0.1.0"
+    },
+    "standards": [
+      {
+        "domain_id": "attribution",
+        "id": "sid-attribution-v1.2",
+        "name": "SID v1.2 提案——归属增补（docs/41）",
+        "notes": [
+          "自布标准的原文即 evidence-schema main 的 docs/41（PR #61 已合并）；quote 为该文件逐字内容。",
+          "本域条款的机器判定与 SID 命题六（理解不监督于流传）自洽：kit 只判语料层，不判心灵层。"
+        ],
+        "publisher": "evidence-schema（生态自布规范）",
+        "retrieved": "2026-12-21",
+        "scope": "归属域可判定子集：宣告文档的 ground 字段义务、ground 句无损形态、统计到理解的 R4 推理禁令。全部为自布规范，非外部标准；不判断任何主体的实际认知。",
+        "source_urls": [
+          "https://github.com/YIMENGLAOSHI/evidence-schema/blob/main/docs/41-sid-doctrine-v1.2-proposal.md"
+        ],
+        "status": "proposal",
+        "verification": "verified",
+        "version": "proposal-2026-12-21"
+      }
+    ],
+    "summary": {
+      "fail": 1,
+      "machine_checks": 3,
+      "manual_checks": 1,
+      "not_verified": 1,
+      "pass": 2,
+      "total": 4
+    }
+  },
+  "core_sha256": "0a8733104512ba2650a74da6ad3091e986fafc92e8cc91b11c2fea5d3fd6b3d9",
+  "cwd": ".",
+  "generated_at": "1970-01-01T00:00:00Z",
+  "input_path": "kits/deed-quota/samples/card_missing_ground.json",
+  "schema": "conformance-kit/receipt/1"
+}

@@ -6,7 +6,7 @@
     "catalog": {
       "catalog_version": "1.0.0",
       "schema": "conformance-kit/catalog/1",
-      "sha256": "8fa4a87dbe50573e3d2c0fa07aa78f6cacc8eda11afc479867cce5e3b62227e7"
+      "sha256": "e1777d52b3d7dbc7d488dce5b982b4349b91018d37f5c99f38d5fbed0747e712"
     },
     "checks": [
       {
@@ -1181,7 +1181,7 @@
       "total": 46
     }
   },
-  "core_sha256": "9aa11c5b526e34336ca451ef291438bac83316e425c67857b3e76d8a270f4d8c",
+  "core_sha256": "8e0dcfa058ff3522fbd2261566783173c729624693a6a4891573651b5bc89d44",
   "cwd": ".",
   "generated_at": "1970-01-01T00:00:00Z",
   "input_path": "kits/gxp-data-integrity/samples/card_team_drug_line_projection.json",

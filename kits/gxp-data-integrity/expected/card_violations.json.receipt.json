@@ -6,7 +6,7 @@
     "catalog": {
       "catalog_version": "1.0.0",
       "schema": "conformance-kit/catalog/1",
-      "sha256": "8fa4a87dbe50573e3d2c0fa07aa78f6cacc8eda11afc479867cce5e3b62227e7"
+      "sha256": "e1777d52b3d7dbc7d488dce5b982b4349b91018d37f5c99f38d5fbed0747e712"
     },
     "checks": [
       {
@@ -1328,7 +1328,7 @@
       "total": 46
     }
   },
-  "core_sha256": "54efa52b476a5d0b7e079675a23733bba347f328ae4ce47d87c4782818ce7a0d",
+  "core_sha256": "f81fd239cbe306ad5baff439f4cc71f14f4e3fd001365186c93372f42787f83d",
   "cwd": ".",
   "generated_at": "1970-01-01T00:00:00Z",
   "input_path": "kits/gxp-data-integrity/samples/card_violations.json",

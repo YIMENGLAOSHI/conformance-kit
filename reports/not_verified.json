@@ -1,7 +1,7 @@
 {
   "counts": {
-    "manual_clauses": 27,
-    "sample_not_verified_findings": 232,
+    "manual_clauses": 28,
+    "sample_not_verified_findings": 236,
     "unverified_clauses": 17
   },
   "manual_clauses": [
@@ -32,6 +32,13 @@
       "domain_id": "pharma",
       "locator": "Annex 11 §17",
       "standard_id": "eu-gmp-annex11"
+    },
+    {
+      "checklist": "由域治理会议设定并记录修订理由；任何阈值变更须同时重跑历史样本并披露判定翻转数。",
+      "clause_id": "DQ-THRESHOLD-GOV",
+      "domain_id": "attribution",
+      "locator": "docs/41 §8 自我审计",
+      "standard_id": "sid-attribution-v1.2"
     },
     {
       "checklist": "人工确认备份是原始记录的真实副本、在保留期内安全保存，且包含元数据。",
@@ -197,6 +204,34 @@
   ],
   "note": "由 tools/build_tables.py 生成；未验证项不等于通过，也不等于不通过。",
   "sample_not_verified_findings": [
+    {
+      "check_id": "DQ-THRESHOLD-GOV",
+      "clause_id": "DQ-THRESHOLD-GOV",
+      "kit": "deed-quota",
+      "reason": "manual_review",
+      "sample": "card_missing_ground.json"
+    },
+    {
+      "check_id": "DQ-THRESHOLD-GOV",
+      "clause_id": "DQ-THRESHOLD-GOV",
+      "kit": "deed-quota",
+      "reason": "manual_review",
+      "sample": "card_no_subject.json"
+    },
+    {
+      "check_id": "DQ-THRESHOLD-GOV",
+      "clause_id": "DQ-THRESHOLD-GOV",
+      "kit": "deed-quota",
+      "reason": "manual_review",
+      "sample": "card_ok.json"
+    },
+    {
+      "check_id": "DQ-THRESHOLD-GOV",
+      "clause_id": "DQ-THRESHOLD-GOV",
+      "kit": "deed-quota",
+      "reason": "manual_review",
+      "sample": "card_r4_claim.json"
+    },
     {
       "check_id": "A11-M-1-RISK-MANAGEMENT",
       "clause_id": "A11-M-1-RISK-MANAGEMENT",

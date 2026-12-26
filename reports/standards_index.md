@@ -6,6 +6,7 @@
 
 | 域 | 标准 id | 名称 | 版本 | 发布机构 | 状态 | 核验 | 机器条款 | 其中已核 | 人工条款 |
 |---|---|---|---|---|---|---|---|---|---|
+| attribution | sid-attribution-v1.2 | SID v1.2 提案——归属增补（docs/41） | proposal-2026-12-21 | evidence-schema（生态自布规范） | proposal | verified | 3 | 3 | 1 |
 | bim | ifc4-add2-tc1 | Industry Foundation Classes (IFC) 4 — Addendum 2, Technical Corrigendum 1 | IFC4 ADD2 TC1 | buildingSMART International | published | verified | 12 | 11 | 3 |
 | bim | iso-10303-21 | Industrial automation systems and integration — Product data representation and exchange — Part 21: Implementation methods: Clear text encoding of the exchange structure | ISO 10303-21（1994 第 1 版已撤回；现行版本待核） | ISO | edition_unverified | unverified | 1 | 0 | 1 |
 | bim | iso-16739-1-2018 | Industry Foundation Classes (IFC) for data sharing in the construction and facility management industries — Part 1: Data schema | ISO 16739-1:2018（Edition 1, 2018-11） | ISO | withdrawn | verified | 0 | 0 | 0 |
