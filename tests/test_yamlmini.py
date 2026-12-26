@@ -74,7 +74,7 @@ def test_rejects_unsupported(text, needle):
 def test_catalog_parses_with_yamlmini():
     data = yamlmini.load(CATALOG_PATH)
     assert data["schema"] == "conformance-kit/catalog/1"
-    assert len(data["domains"]) == 3
+    assert len(data["domains"]) == 4
 
 
 def test_catalog_matches_pyyaml():

@@ -124,6 +124,21 @@
 | SMF-M-SPEC-TEXT | 待核（未取得 RP-001 正文） | unverified | （无机器检查项） | 取得 RP-001 正文后，人工核对本工具对头块、轨块、变长增量时间与元事件的解析假设，再决定是否把 SMF 检查项升级为 verified。 | MIDI 文件 | `dist/bloom-native/bian.mid` | yimeng2026/score-universal-ir@b55358dd4f46f32327d45f1b16f48c5d21942651 | 是（样例副本，仅观测） | 机器不判定，附人工核查要点 |
 | SMF-TRACK-CHUNK | 待核（未取得 RP-001 正文，条款号未核） | unverified | `music.smf_tracks` | 观测 MTrk 轨块 | MIDI 文件 | `dist/bloom-native/bian.mid` | yimeng2026/score-universal-ir@b55358dd4f46f32327d45f1b16f48c5d21942651 | 是（样例副本，仅观测） | 条款未核到公开原文：只输出观测值，永不判定 |
 
+
+## 3.5 归属域（kit `deed-quota`）
+
+规范来源：`evidence-schema` docs/41（SID v1.2 提案；自布规范，非外部标准）。
+本域检查宣告卡片的归属算术层：ground 字段义务、ground 句无损形态、R4 推理禁令。
+
+| clause_id | locator | verification | check_id | 判据 |
+| --- | --- | --- | --- | --- |
+| `DQ-GROUND-FIELD` | docs/41 §7 | verified | `dq.ground_field` | 宣告专名必须携带 ground 句 |
+| `DQ-GROUND-LOSSLESS` | docs/41 §3 | verified | `dq.ground_lossless` | ground 句无损：主语指称+动作词，无合并残留形容词 |
+| `DQ-R4-PROHIBITION` | docs/41 §2 | verified | `dq.r4_claim` | 禁止统计→理解推理（R4 层不存在） |
+
+人工核查：`DQ-THRESHOLD-GOV`（阈值治理，NOT_VERIFIED 恒定，见 prereg §4.4）。
+
+
 ## 4. Lean 证明（TOE-SYLVA / PFE / FLORA）
 
 **三个域的条款都不适用于 Lean 证明产物，本仓不对其做任何条款符合性判定。** 这不是遗漏，是边界：

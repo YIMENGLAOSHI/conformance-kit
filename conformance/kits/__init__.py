@@ -9,10 +9,10 @@ from __future__ import annotations
 from types import ModuleType
 from typing import Dict, List
 
-from . import gxp_data_integrity, ifc_iso19650, midi_musicxml
+from . import deed_quota, gxp_data_integrity, ifc_iso19650, midi_musicxml
 
 KITS: Dict[str, ModuleType] = {
-    mod.KIT_ID: mod for mod in (ifc_iso19650, gxp_data_integrity, midi_musicxml)
+    mod.KIT_ID: mod for mod in (ifc_iso19650, gxp_data_integrity, midi_musicxml, deed_quota)
 }
 
 __all__ = ["KITS", "get_kit", "kit_ids"]
