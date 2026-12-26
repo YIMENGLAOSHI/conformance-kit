@@ -2,10 +2,14 @@
 
 本文件记录**本仓库**的变更；标准版本与来源的变更记录在 [`standards/CHANGELOG.md`](standards/CHANGELOG.md)。
 
-## 未发布（main）
+## 0.1.1 — 2026-12-26
 
-不含破坏性变更；`__version__` 仍为 `0.1.0`，因此 `kits/*/expected/*.receipt.json` 无变化
-（回执的 `core.engine.version` 参与哈希，版本号不是随手能改的字段）。
+**先说影响面：`core.engine.version` 参与哈希，`0.1.0` → `0.1.1` 会让全部 13 份期望回执的
+`core_sha256` 变掉。** 要哈希长期不变，请继续钉 `v0.1.0` 的
+`c64241e808f46b69632b0ffff2cd571fb69cdda5`。这不是破坏性变更（回执 schema 没动、退出码没动、
+判定逻辑没动），而是"版本号本身是被哈希的内容"这一设计的必然结果。
+
+`0.1.1` 把 `0.1.0` 之后三轮做的东西固化成可钉住的版本：
 
 ### 新增：跨仓引用校验
 
@@ -43,6 +47,14 @@
 - `docs/INTEGRATE.md`：§6「和别的回执怎么并存」，原 §6 边界顺延为 §7；§6 补扫描用法与
   `external` 白名单的边界。
 - `UPSTREAM.md`：来源 URL 里的旧账号名 `yimeng2026` 改回 `YIMENGLAOSHI`（账号已改名）。
+
+### 版本号
+
+- `conformance/__init__.py` 与三个 kit 模块的 `KIT_VERSION`：`0.1.0` → `0.1.1`。
+- 13 份 `kits/*/expected/*.receipt.json` 用 `tools/verify_samples.py --write` 重生成；
+  `reports/` 五个表用 `tools/build_tables.py` 重生成。
+- `docs/INTEGRATE.md`、`README.md` 的示例值跟着换（MIDI 最轻示例：
+  `a011040b…` → `dc718905…`），并写明"这个值只在 `v0.1.1` 上成立"。
 
 ## 0.1.0 — 2026-12-15
 

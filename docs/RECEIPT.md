@@ -33,7 +33,7 @@
 
 | 字段 | 说明 |
 |---|---|
-| `engine` | `{"name": "conformance-kit", "version": "0.1.0"}` |
+| `engine` | `{"name": "conformance-kit", "version": "0.1.1"}` |
 | `kit` | `{"id", "version", "artifact_kind"}` |
 | `catalog` | 目录 `schema` / `catalog_version` / `sha256`（目录变更会改变 core 哈希） |
 | `standards` | 本次涉及的标准的 id、名称、版本、发布机构、状态、核验级别、来源链接 |

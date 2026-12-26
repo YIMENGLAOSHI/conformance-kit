@@ -43,6 +43,17 @@ HEADER_NOTE = (
 )
 
 
+def _write_text(path: str, text: str) -> None:
+    """写生成物一律固定 LF。
+
+    不加 ``newline="\\n"`` 的话，Windows 上 open(..., "w") 会把每个 \\n 变成 \\r\\n，
+    工作树里的字节就和仓库 blob 不一样了（同一个月里在 drug-line 和 TOE-SYLVA 各修过一次，
+    这是第三处）。抽成函数是为了让测试能直接钉它。
+    """
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text)
+
+
 def _load_expected(kit_id: str) -> List[Tuple[str, Dict[str, Any]]]:
     expected_dir = os.path.join(KITS_DIR, kit_id, "expected")
     out: List[Tuple[str, Dict[str, Any]]] = []
@@ -282,8 +293,7 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     os.makedirs(REPORTS_DIR, exist_ok=True)
     for name, text in sorted(outputs.items()):
-        with open(os.path.join(REPORTS_DIR, name), "w", encoding="utf-8") as fh:
-            fh.write(text)
+        _write_text(os.path.join(REPORTS_DIR, name), text)
         print("wrote reports/%s" % name)
     return 0
 

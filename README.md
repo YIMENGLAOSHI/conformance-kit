@@ -63,19 +63,19 @@ python -m pytest -q
 先用最轻的域试一遍：
 
 ```bash
-git clone --branch v0.1.0 --depth 1 https://github.com/YIMENGLAOSHI/conformance-kit
+git clone --branch v0.1.1 --depth 1 https://github.com/YIMENGLAOSHI/conformance-kit
 cd conformance-kit
 
 python -m conformance.run --kit midi-musicxml \
   --input kits/midi-musicxml/samples/minimal_ok.musicxml --receipt /tmp/m.json
 python -m conformance.run --verify-receipt /tmp/m.json
-# 期望 core_sha256 = a011040b448c0a1193114e07245e6f7c2299c82ac091f669ef0423e99df4c6cf
+# 期望 core_sha256 = dc71890590f975b3af4a2a270fd01d808f3a396386aeaf93d98cd5b8b46369a3
 ```
 
 版本钉 sha 而不是 tag（tag 会移动，sha 不会）：
 
 ```bash
-git ls-remote https://github.com/YIMENGLAOSHI/conformance-kit 'refs/tags/v0.1.0^{}'
+git ls-remote https://github.com/YIMENGLAOSHI/conformance-kit 'refs/tags/v0.1.1^{}'
 ```
 
 已按此方式接入的仓：[`drug-line`](https://github.com/YIMENGLAOSHI/drug-line)（钉 sha + 回执逐字节复算门禁，

@@ -26,7 +26,7 @@ from ..result import FAIL, NOT_VERIFIED, PASS, check
 from ..step import StepDerived, StepError, StepFile, StepInstance, StepRef, parse_step
 
 KIT_ID = "ifc-iso19650"
-KIT_VERSION = "0.1.0"
+KIT_VERSION = "0.1.1"
 ARTIFACT_KIND = "ifc"
 SUPPORTED_SCHEMA = "IFC4"
 

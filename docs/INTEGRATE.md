@@ -6,7 +6,7 @@
 ## 0. 三十秒跑通（零依赖）
 
 ```bash
-git clone --branch v0.1.0 --depth 1 https://github.com/YIMENGLAOSHI/conformance-kit
+git clone --branch v0.1.1 --depth 1 https://github.com/YIMENGLAOSHI/conformance-kit
 cd conformance-kit
 
 python -m conformance.run --kit midi-musicxml \
@@ -14,7 +14,9 @@ python -m conformance.run --kit midi-musicxml \
 python -m conformance.run --verify-receipt /tmp/m.json
 ```
 
-期望：`core_sha256 = a011040b448c0a1193114e07245e6f7c2299c82ac091f669ef0423e99df4c6cf`，退出码 `0`。
+期望：`core_sha256 = dc71890590f975b3af4a2a270fd01d808f3a396386aeaf93d98cd5b8b46369a3`，退出码 `0`。
+
+注意这个值只在 `v0.1.1` 上成立：`core.engine.version` 参与哈希，换成 `v0.1.0`（`c64241e`）你会得到 `a011040b448c0a11…`——两个都对，只是版本不同。
 
 选 MIDI / MusicXML 作示例，是因为它是三个域里输入最小、最容易造样例的一个：
 一份几十行的 XML 就能覆盖 12 个机器检查项，不需要 IFC 的 STEP 体量。
@@ -27,7 +29,7 @@ python -m conformance.run --verify-receipt /tmp/m.json
 - uses: actions/checkout@v4
   with:
     repository: YIMENGLAOSHI/conformance-kit
-    ref: <v0.1.0 的 sha>        # v0.1.0
+    ref: <v0.1.1 的 sha>        # v0.1.1
     path: deps/conformance-kit
 ```
 
@@ -41,10 +43,12 @@ git fetch --depth 1 origin <sha> && git checkout <sha>
 sha 自己取，别抄别人的（tag 若被移动，抄来的数会静默过期）：
 
 ```bash
-git ls-remote https://github.com/YIMENGLAOSHI/conformance-kit 'refs/tags/v0.1.0^{}'
+git ls-remote https://github.com/YIMENGLAOSHI/conformance-kit 'refs/tags/v0.1.1^{}'
 ```
 
-约定：**机器读 sha，人读注释里的 tag**。`v0.1.0` 对应的 sha 也写在 release 页正文里。
+约定：**机器读 sha，人读注释里的 tag**。`v0.1.1` 对应的 sha 写在 release 页正文里。
+如果你需要**哈希长期不变**，钉 `v0.1.0` 的 `c64241e808f46b69632b0ffff2cd571fb69cdda5` 也完全合理——
+版本号一动，`core` 哈希必然全变，这是设计使然，不是 bug。
 
 ## 2. 在你自己的仓里放什么
 

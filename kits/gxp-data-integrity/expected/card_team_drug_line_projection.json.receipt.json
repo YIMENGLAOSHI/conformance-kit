@@ -1054,7 +1054,7 @@
     ],
     "engine": {
       "name": "conformance-kit",
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     "evidence": {
       "attestation": {
@@ -1096,7 +1096,7 @@
     "kit": {
       "artifact_kind": "data-integrity-card",
       "id": "gxp-data-integrity",
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     "standards": [
       {
@@ -1181,7 +1181,7 @@
       "total": 46
     }
   },
-  "core_sha256": "4b6e6d7ff7e07e62acb4d54d7ae3270aef7ee82bf33ce79cce847c4822c4bb33",
+  "core_sha256": "9aa11c5b526e34336ca451ef291438bac83316e425c67857b3e76d8a270f4d8c",
   "cwd": ".",
   "generated_at": "1970-01-01T00:00:00Z",
   "input_path": "kits/gxp-data-integrity/samples/card_team_drug_line_projection.json",

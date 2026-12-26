@@ -945,7 +945,7 @@
     ],
     "engine": {
       "name": "conformance-kit",
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     "evidence": {
       "attestation": {
@@ -979,7 +979,7 @@
     "kit": {
       "artifact_kind": "smf",
       "id": "midi-musicxml",
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     "standards": [
       {
@@ -1031,7 +1031,7 @@
       "total": 19
     }
   },
-  "core_sha256": "3ec487836fd670f662cb2a9a7fc642ad7112d8415c981f0eb6603b001e2142a2",
+  "core_sha256": "f84d91c6cc3a106a5033b0c1739f25ea0114c3735615967adc3d17371ca1587c",
   "cwd": ".",
   "generated_at": "1970-01-01T00:00:00Z",
   "input_path": "kits/midi-musicxml/samples/team_score_bian.mid",

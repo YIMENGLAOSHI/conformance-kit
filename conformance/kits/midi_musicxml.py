@@ -19,7 +19,7 @@ from .. import result as R
 from ..result import FAIL, NOT_VERIFIED, PASS, check
 
 KIT_ID = "midi-musicxml"
-KIT_VERSION = "0.1.0"
+KIT_VERSION = "0.1.1"
 ARTIFACT_KIND = "musicxml|smf"
 
 _REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

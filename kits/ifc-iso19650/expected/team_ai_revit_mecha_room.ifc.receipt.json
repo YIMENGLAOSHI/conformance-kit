@@ -559,7 +559,7 @@
     ],
     "engine": {
       "name": "conformance-kit",
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     "evidence": {
       "attestation": {
@@ -593,7 +593,7 @@
     "kit": {
       "artifact_kind": "ifc",
       "id": "ifc-iso19650",
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     "standards": [
       {
@@ -678,7 +678,7 @@
       "total": 21
     }
   },
-  "core_sha256": "6e0b019a26fe108a85b03277603ba1335847e6663917d0fbe23cebc861e550b3",
+  "core_sha256": "2962701eb65d94c5103508ccca8a08544115b8202ce475f6e14ee1c6ebb7d1dc",
   "cwd": ".",
   "generated_at": "1970-01-01T00:00:00Z",
   "input_path": "kits/ifc-iso19650/samples/team_ai_revit_mecha_room.ifc",
