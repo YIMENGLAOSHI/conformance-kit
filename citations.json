@@ -262,16 +262,6 @@
       "why": "MusicXML 4.0 XSD 上游文件，取自 W3C，仓内无原件"
     },
     {
-      "sha256": "639f25a360f89a999b3c09c73543a90d3737f05bb9a4a5b140c6c6876cde353a",
-      "where": "UPSTREAM.md",
-      "why": "同账号另一仓的样本文件，本仓有同一份副本，已作为 citations 登记（见 upstream-sample-copies-are-real）"
-    },
-    {
-      "sha256": "45720a14c9837500f18a000e69183934f42a33ca9660abd01c10046b7b631f85",
-      "where": "UPSTREAM.md",
-      "why": "同账号另一仓的样本文件，本仓有同一份副本，已作为 citations 登记（见 upstream-sample-copies-are-real）"
-    },
-    {
       "sha256": "09f05e02128231a8d0a476e855dbf8c2077336a6d34c65fa871585f0c9fab87c",
       "where": "UPSTREAM.md",
       "status": "UNRESOLVED",
