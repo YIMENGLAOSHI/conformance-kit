@@ -28,7 +28,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: "本仓（要完整历史：引用里钉了旧提交）"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
