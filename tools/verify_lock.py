@@ -16,6 +16,11 @@
 加 ``--rerun`` 再往下走一层：直接用锁里的 ``kit`` 与 ``input`` **重跑一遍**，把新算出的 core
 与锁里的值比。这样核的是"能不能复算出来"，而不只是"文件没被改"。
 
+加 ``--check-pin`` 核第三件事：**跑的是不是钉的那个提交**。``--rerun`` 只能证明"这套代码能算出
+锁里的值"；如果 CI 里 clone 的提交和锁里写的不一样、而两者行为恰好一致，``--rerun`` 仍会绿。
+消费方 CI 应当同时给 ``--rerun`` 与 ``--check-pin``；在 kit 仓内自验模板时不要加 ``--check-pin``
+（HEAD 已经往前走，模板钉的是历史提交）。
+
 退出码：0 全部一致；1 存在不一致；2 用法或 I/O 错误；3 仅 ``--strict`` 且存在 ``NOT_VERIFIED``。
 
 用法::
@@ -23,6 +28,7 @@
     python tools/verify_lock.py --lock conformance.lock.json
     python tools/verify_lock.py --lock conformance.lock.json --rerun
     python tools/verify_lock.py --lock conformance.lock.json --rerun --strict
+    python tools/verify_lock.py --lock conformance.lock.json --rerun --strict --check-pin
 """
 
 from __future__ import annotations
@@ -30,15 +36,16 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import subprocess
 import sys
 import tempfile
 from typing import Any, Dict, List, Optional, Tuple
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if REPO_ROOT not in sys.path:
-    sys.path.insert(0, REPO_ROOT)
-
-from conformance import receipt as receipt_mod  # noqa: E402
+# ``--kit-root`` 会把它改掉：本仓的 cross-repo 作业要用"消费方钉的那个提交"去重算，
+# 而不是用自己 HEAD 的代码（否则核的就不是人家钉的东西）。
+KIT_ROOT = REPO_ROOT
+_REEXEC_ENV = "VERIFY_LOCK_KIT_ROOT"
 
 SCHEMA = "conformance-kit/lock/1"
 PASS = "PASS"
@@ -51,6 +58,13 @@ FIXED_GENERATED_AT = "1970-01-01T00:00:00Z"
 def _load(path: str) -> Dict[str, Any]:
     with open(path, "r", encoding="utf-8") as fh:
         return json.load(fh)
+
+
+def _receipt_mod():
+    """懒导入：``--kit-root`` 生效之后再解析，才能保证用的是被钉版本的规范化实现。"""
+    from conformance import receipt as mod
+
+    return mod
 
 
 def _check_receipt_file(path: str, want_core: str) -> Tuple[str, List[str]]:
@@ -67,7 +81,7 @@ def _check_receipt_file(path: str, want_core: str) -> Tuple[str, List[str]]:
     core = doc.get("core")
     if not isinstance(core, dict):
         return FAIL, ["%s 缺 core 字段" % path]
-    recomputed = receipt_mod.sha_obj(core)
+    recomputed = _receipt_mod().sha_obj(core)
     declared = doc.get("core_sha256")
     if declared and declared != recomputed:
         return FAIL, [
@@ -111,7 +125,7 @@ def _rerun(entry: Dict[str, Any], tmpdir: str) -> Tuple[str, List[str], Optional
     except Exception as exc:  # noqa: BLE001 —— 消费方的输入千奇百怪，这里要给出原因而不是崩
         return FAIL, ["重跑失败：%s: %s" % (type(exc).__name__, exc)], None
 
-    got = receipt.get("core_sha256") or receipt_mod.sha_obj(receipt.get("core", {}))
+    got = receipt.get("core_sha256") or _receipt_mod().sha_obj(receipt.get("core", {}))
     want = entry.get("core_sha256", "")
     if got != want:
         return FAIL, [
@@ -152,14 +166,87 @@ def check_entry(entry: Dict[str, Any], rerun: bool, tmpdir: str) -> Tuple[str, L
     return status, notes
 
 
+def _running_head(root: Optional[str] = None) -> Optional[str]:
+    """当前这套 kit 代码的提交 sha；不是 git 检出（比如 pip 装的）就返回 None。"""
+    try:
+        proc = subprocess.run(
+            ["git", "-C", root or KIT_ROOT, "rev-parse", "HEAD"],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if proc.returncode != 0:
+        return None
+    return proc.stdout.decode("utf-8", "replace").strip() or None
+
+
+def check_pin(pin: Dict[str, Any]) -> Tuple[str, List[str]]:
+    """钉的是哪个提交，跑的就必须是哪个提交。
+
+    ``--rerun`` 只证明"这套代码能算出锁里的值"；如果 CI 里 clone 的提交和锁里写的不一样，
+    但两者行为恰好一致，``--rerun`` 仍会绿——那这条门禁就漏了"跑错版本"这一种。
+    """
+    want = (pin or {}).get("commit", "")
+    if not want:
+        return FAIL, ["锁里没有 pin.commit"]
+    running = _running_head()
+    if running is None:
+        return NOT_VERIFIED, ["取不到当前 kit 的提交（非 git 检出），无法证明跑的是钉的那个版本"]
+    if running != want:
+        return FAIL, [
+            "当前 kit 检出 %s，锁里钉 %s" % (running[:12], want[:12]),
+            "core 一致只能说明行为一致，不能说明跑的就是钉住的提交",
+        ]
+    return PASS, ["kit 检出 %s（与锁一致）" % running[:12]]
+
+
+def _reexec_with_kit_root(kit_root: str, argv: List[str]) -> int:
+    """换一份 kit 代码重跑本工具：在子进程里做，免得把 ``conformance`` 模块换成别人的。
+
+    同一进程里删 ``sys.modules['conformance']`` 再导入，会把这个进程里其他人手里的模块对象
+    变成"另一个仓库的代码"，调试起来极难。子进程干干净净。
+
+    参数原样带过去（**不删** ``--kit-root``）：子进程要靠它把 ``sys.path`` 指到那份代码，
+    递归只由环境变量 ``VERIFY_LOCK_KIT_ROOT`` 掐断。上一版把 ``--kit-root`` 删掉了，
+    结果子进程里 ``KIT_ROOT`` 又变回本仓、静默用错代码——正是这个开关最不该犯的错。
+    """
+    tool = os.path.join(kit_root, "tools", "verify_lock.py")
+    script = tool if os.path.isfile(tool) else os.path.abspath(__file__)
+    env = dict(os.environ)
+    env[_REEXEC_ENV] = kit_root
+    env["PYTHONPATH"] = os.pathsep.join(
+        [p for p in (kit_root, env.get("PYTHONPATH", "")) if p]
+    )
+    return subprocess.call([sys.executable, script] + list(argv), env=env)
+
+
 def main(argv: Optional[List[str]] = None) -> int:
+    raw_argv = list(sys.argv[1:] if argv is None else argv)
     parser = argparse.ArgumentParser(description="核 conformance.lock.json（消费方的钉版门禁）")
     parser.add_argument("--lock", default=os.path.join(REPO_ROOT, "conformance.lock.json"),
                         help="锁文件（JSON）")
     parser.add_argument("--rerun", action="store_true", help="用锁里的 kit/input 重跑一遍再比")
     parser.add_argument("--strict", action="store_true", help="NOT_VERIFIED 时退出码为 3")
+    parser.add_argument("--check-pin", action="store_true",
+                        help="要求当前 kit 检出的提交等于锁里的 pin.commit（消费方 CI 用）")
+    parser.add_argument("--kit-root", default="",
+                        help="用哪份 kit 代码重跑/判 pin（默认本文件所在仓；cross-repo 作业用它指向钉住的检出）")
     parser.add_argument("--quiet", action="store_true", help="只打印汇总")
     args = parser.parse_args(argv)
+
+    global KIT_ROOT
+    if args.kit_root:
+        kit_root = os.path.abspath(args.kit_root)
+        if not os.path.isdir(os.path.join(kit_root, "conformance")):
+            print("[lock] --kit-root 下没有 conformance/ 包：%s" % kit_root, file=sys.stderr)
+            return 2
+        if kit_root != REPO_ROOT and os.environ.get(_REEXEC_ENV) != kit_root:
+            return _reexec_with_kit_root(kit_root, raw_argv)
+        KIT_ROOT = kit_root
+        if kit_root not in sys.path:
+            sys.path.insert(0, kit_root)
+    elif REPO_ROOT not in sys.path:
+        sys.path.insert(0, REPO_ROOT)
 
     if not os.path.isfile(args.lock):
         print("[lock] 找不到锁文件：%s" % args.lock, file=sys.stderr)
@@ -202,9 +289,27 @@ def main(argv: Optional[List[str]] = None) -> int:
                 for note in notes:
                     print("      - %s" % note)
 
+    if args.check_pin:
+        status, notes = check_pin(pin)
+        counts[status] += 1
+        if not args.quiet:
+            print("[%s] pin %s" % (status, str(pin.get("commit", ""))[:12]))
+            for note in notes:
+                print("      - %s" % note)
+
+    total = len(entries)
+    if args.check_pin:
+        total += 1
     print(
-        "[lock] entries=%d pass=%d fail=%d not_verified=%d%s"
-        % (len(entries), counts[PASS], counts[FAIL], counts[NOT_VERIFIED], hint)
+        "[lock] entries=%d pass=%d fail=%d not_verified=%d%s%s"
+        % (
+            total,
+            counts[PASS],
+            counts[FAIL],
+            counts[NOT_VERIFIED],
+            "（含 pin）" if args.check_pin else "",
+            hint,
+        )
     )
     if counts[FAIL]:
         return 1

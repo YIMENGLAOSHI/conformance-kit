@@ -8,6 +8,10 @@ name: "跨仓引用核验（周更）"
 #
 # 红了的含义：不是"引用写错了"，而是"这次核不动"——要么兄弟仓拉不下来，要么被引用的
 # 提交在对方仓里已经不存在（force-push、历史重写）。两种都要人看。
+#
+# 它还核另一件事：消费方（drug-line）仓里的 conformance.lock.json。那份锁是"我钉了哪个提交、
+# 跑出了哪串哈希"的自述；这个作业按锁里钉的提交检出 kit、重跑、比对，并核"跑的确实是钉的提交"。
+# 所以"钉版"不是自己声明，而是每周被别人验一遍。
 
 on:
   schedule:
@@ -43,6 +47,26 @@ jobs:
 
       - name: "逐条核（--strict：核不动也算失败，别让'没核'伪装成'通过'）"
         run: python tools/verify_citations.py --check --strict
+
+      # 枢纽该干的事：消费方自己说"我钉了哪个提交、跑出了什么"，这里替他验一遍。
+      # 关键点是 --kit-root：用它钉的那个提交去重算，而不是用本仓 HEAD 的代码
+      # （否则核的是"我们现在的代码"，不是"人家钉住的东西"）。
+      # --check-pin 再核一层：跑的确实就是锁里那个提交。
+      - name: "核消费方的钉版锁（drug-line）"
+        run: |
+          set -euo pipefail
+          repo=drug-line
+          lock="../$repo/conformance.lock.json"
+          if [ ! -f "$lock" ]; then
+            echo "::warning::$repo 里没有 conformance.lock.json，跳过（不算通过）"
+          else
+            pin="$(python -c "import json;print(json.load(open('$lock'))['pin']['commit'])")"
+            work="$(mktemp -d)"
+            git worktree add --quiet --detach "$work" "$pin"
+            ( cd "../$repo" && python "$GITHUB_WORKSPACE/tools/verify_lock.py" \
+                --lock conformance.lock.json --kit-root "$work" --rerun --strict --check-pin )
+            git worktree remove --force "$work"
+          fi
 
       - name: "负向自检（篡改一条登记的哈希，必须变红）"
         run: python tools/verify_citations.py --self-test

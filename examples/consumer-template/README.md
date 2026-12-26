@@ -36,7 +36,9 @@ PYTHONPATH=deps/conformance-kit python deps/conformance-kit/tools/init_lock.py \
 
 - `input` 必须是**相对路径**（绝对路径会泄露机器布局，换台机器也跑不了）；
 - 输入变了而你没加 `--force`，它**拒绝写入**，只把"旧值 → 新值"摆出来让你先解释清楚；
-- 值没变就不重写文件；一次只跑一个 kit 时，锁里其他条目不会被抹掉。
+- 值没变就不重写文件；一次只跑一个 kit 时，锁里其他条目不会被抹掉；
+- 回执命名不是 `{kit}-{stem}.json`（比如你已经用了 `<stem>.receipt.json`）就加
+  `--receipt-pattern "{stem}.receipt.json"`，别为了迁就工具去改历史文件名。
 
 想钉某个发布，就先 `git -C deps/conformance-kit checkout <发布 tag 的 sha>` 再生成；
 或者直接 `--pin-commit <40 位 sha>`。
@@ -52,6 +54,21 @@ PYTHONPATH=deps/conformance-kit python deps/conformance-kit/tools/verify_lock.py
 ```
 
 三条 `PASS` 之后提交。CI 里跑的是同一条命令。
+
+如果 CI 里是**按锁里的 `pin` 检出 kit**（推荐这样，别在 CI 里再写一遍 sha），再加一个
+`--check-pin`：它核"跑着的这套代码，提交号就是锁里那个"。`--rerun` 只证明"这套代码能算出
+锁里的值"——万一 CI 检错了提交、而两个提交行为恰好一样，`--rerun` 仍会绿，`--check-pin` 不会。
+
+```bash
+python .../tools/verify_lock.py --lock conformance.lock.json --rerun --strict --check-pin
+```
+
+有两个细节值得知道：
+
+- 如果你的回执**已经提交在库里**，`init_lock` 只在 core 真变了时才重写它（`generated_at`
+  每次都不同，core 相同就保留原字节）——所以"跑一下看看"不会弄脏工作树。
+- 你钉的那个提交比 `verify_lock.py` 出现得早也没关系：模板默认把工具和 kit 代码分开放，
+  工具可以用新的，代码必须是钉的那个。
 
 ## 几个容易踩的点
 

@@ -16,6 +16,9 @@
 - **``--force`` 才写**：且会打印每一行"旧值 → 新值"，方便直接粘进提交信息。
 - **``input`` 必须是相对路径**：绝对路径会泄露机器布局，也让锁换台机器就跑不了。
 - **幂等**：算出来的值与锁完全一致时不重写文件（避免无意义的 mtime/空格变动）。
+- **已提交的回执不被重写**：消费方的回执通常在库里，而回执的 ``generated_at`` 每次都不同。
+  core 相同就保留原字节；core 变了才写新的——所以"跑一下看看"不会弄脏工作树。
+- **被拒绝时工作树一个字节都不动**：所有计算先落在临时目录，只有决定要写了才落盘。
 
 ``pin`` 默认取当前 kit 检出：``git rev-parse HEAD`` 与 ``conformance.__version__``；
 也可以 ``--pin-commit`` / ``--pin-version`` 手动指定。
@@ -73,9 +76,16 @@ def _parse_entry(spec: str) -> Tuple[str, str]:
     return kit, path.replace(os.sep, "/")
 
 
-def _default_receipt(kit: str, input_path: str, receipt_dir: str) -> str:
+def _default_receipt(kit: str, input_path: str, receipt_dir: str, pattern: str) -> str:
+    """回执路径：``--receipt-pattern`` 里的 ``{kit}`` / ``{stem}`` 由这里填。
+
+    模板默认 ``{kit}-{stem}.json``；但真实消费方的命名各不相同（实例：drug-line 用
+    ``<stem>.receipt.json``，且回执早就提交在库里了）。硬编码一种命名会逼人家要么改历史、
+    要么放弃锁，所以命名交给调用方。
+    """
     stem = os.path.splitext(os.path.basename(input_path))[0]
-    return os.path.join(receipt_dir, "%s-%s.json" % (kit, stem)).replace(os.sep, "/")
+    name = pattern.replace("{kit}", kit).replace("{stem}", stem)
+    return os.path.join(receipt_dir, name).replace(os.sep, "/")
 
 
 def _detect_pin() -> Tuple[str, str]:
@@ -93,19 +103,43 @@ def _detect_pin() -> Tuple[str, str]:
     return sha, pkg.__version__
 
 
-def _run_one(kit: str, input_path: str, receipt_path: str, tmpdir: str) -> Tuple[str, int]:
-    """跑一次，回执写到 receipt_path，返回 (core_sha256, 退出码)。"""
-    parent = os.path.dirname(receipt_path)
-    if parent:
-        os.makedirs(parent, exist_ok=True)
+def _run_one(kit: str, input_path: str, receipt_path: str, tmpdir: str) -> Tuple[str, int, str]:
+    """跑一次到**临时文件**，返回 (core_sha256, 退出码, 临时回执路径)。
+
+    刻意不直接写 ``receipt_path``：消费方的回执通常已经提交在库里，
+    而回执里的 ``generated_at`` 每次都不一样。先算、后决定要不要落盘，
+    才能保证"被拒绝时工作树一个字节都没动"。
+    """
+    tmp_receipt = os.path.join(tmpdir, "receipt-%d.json" % (abs(hash((kit, input_path))) % 10**8))
     command = "python -m conformance.run --kit %s --input %s --receipt %s" % (
         kit, input_path, receipt_path
     )
     receipt, code = run_mod.run_kit(
-        kit, input_path, receipt_path, command=command, quiet=True
+        kit, input_path, tmp_receipt, command=command, quiet=True
     )
     core = receipt.get("core_sha256") or receipt_mod.sha_obj(receipt.get("core", {}))
-    return core, code
+    return core, code, tmp_receipt
+
+
+def _existing_core(path: str) -> str:
+    """已提交回执里写的 core_sha256；读不到就给空串。"""
+    try:
+        with open(path, "r", encoding="utf-8") as fh:
+            return str(json.load(fh).get("core_sha256") or "")
+    except (OSError, ValueError, UnicodeDecodeError):
+        return ""
+
+
+def _install_receipt(tmp_receipt: str, dest: str, core: str) -> bool:
+    """把临时回执落到 dest；dest 已存在且 core 相同时一个字节都不动。"""
+    if os.path.isfile(dest) and _existing_core(dest) == core:
+        return False
+    parent = os.path.dirname(dest)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+    with open(tmp_receipt, "rb") as src, open(dest, "wb") as dst:
+        dst.write(src.read())
+    return True
 
 
 def _dumps(doc: Dict[str, Any]) -> str:
@@ -119,6 +153,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--lock", default=DEFAULT_LOCK, help="锁文件路径（默认 conformance.lock.json）")
     parser.add_argument("--receipt-dir", default=DEFAULT_RECEIPT_DIR,
                         help="回执写到哪个目录（默认 compliance/receipts）")
+    parser.add_argument("--receipt-pattern", default="{kit}-{stem}.json",
+                        help="回执文件名模板，支持 {kit} 与 {stem}（默认 {kit}-{stem}.json）")
     parser.add_argument("--pin-commit", default="", help="钉的 kit 提交 sha（默认取当前检出 HEAD）")
     parser.add_argument("--pin-version", default="", help="钉的 kit 版本（默认取运行中的版本）")
     parser.add_argument("--repo", default="YIMENGLAOSHI/conformance-kit", help="kit 仓库 owner/name")
@@ -156,14 +192,15 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 2
 
     computed: List[Dict[str, Any]] = []
+    pending: List[Tuple[str, str, str]] = []  # (临时回执, 目标路径, core)
     changed: List[Tuple[str, str, str]] = []
     with tempfile.TemporaryDirectory() as tmpdir:
         for kit, input_path in pairs:
             old = old_entries.get((kit, input_path))
             receipt_path = (old or {}).get("receipt") or _default_receipt(
-                kit, input_path, args.receipt_dir
+                kit, input_path, args.receipt_dir, args.receipt_pattern
             )
-            core, code = _run_one(kit, input_path, receipt_path, tmpdir)
+            core, code, tmp_receipt = _run_one(kit, input_path, receipt_path, tmpdir)
             entry = {
                 "kit": kit,
                 "input": input_path,
@@ -173,45 +210,52 @@ def main(argv: Optional[List[str]] = None) -> int:
             if old and old.get("note"):
                 entry["note"] = old["note"]
             computed.append(entry)
+            pending.append((tmp_receipt, receipt_path, core))
             if old and old.get("core_sha256") != core:
                 changed.append((kit, old.get("core_sha256", ""), core))
             if not args.quiet:
                 print("[run] %-20s %-32s core=%s exit=%d" % (kit, input_path, core[:16], code))
 
-    # 保留锁里本次没提到的条目（消费方可能有多个 kit 的输入，一次只跑其中几个）
-    kept = [e for (k, i), e in old_entries.items() if (k, i) not in {(c["kit"], c["input"]) for c in computed}]
-    entries = kept + computed
+        # 保留锁里本次没提到的条目（消费方可能有多个 kit 的输入，一次只跑其中几个）
+        kept = [e for (k, i), e in old_entries.items() if (k, i) not in {(c["kit"], c["input"]) for c in computed}]
+        entries = kept + computed
 
-    if changed and not args.force:
-        print("[init-lock] FAIL 以下条目的 core 与锁里不同（未加 --force，锁文件未改动）：")
-        for kit, before, after in changed:
-            print("      - %-20s %s → %s" % (kit, before[:16] or "(新增)", after[:16]))
-        print("       理由说清后再跑 --force；不要为了让它绿而改锁。")
-        return 1
+        if changed and not args.force:
+            print("[init-lock] FAIL 以下条目的 core 与锁里不同（未加 --force，锁与回执都未改动）：")
+            for kit, before, after in changed:
+                print("      - %-20s %s → %s" % (kit, before[:16] or "(新增)", after[:16]))
+            print("       理由说清后再跑 --force；不要为了让它绿而改锁。")
+            return 1
 
-    doc = {
-        "schema": SCHEMA,
-        "pin": {"repo": args.repo, "commit": pin_commit, "version": pin_version},
-        "entries": entries,
-    }
-    text = _dumps(doc)
+        doc = {
+            "schema": SCHEMA,
+            "pin": {"repo": args.repo, "commit": pin_commit, "version": pin_version},
+            "entries": entries,
+        }
+        text = _dumps(doc)
 
-    if existing is not None:
-        with open(args.lock, "r", encoding="utf-8") as fh:
-            before_text = fh.read()
-        if before_text == text:
-            print("[init-lock] OK 锁已是最新（%d 条），未重写文件" % len(entries))
-            return 0
+        written = 0
+        if existing is not None:
+            with open(args.lock, "r", encoding="utf-8") as fh:
+                before_text = fh.read()
+            if before_text == text:
+                print("[init-lock] OK 锁已是最新（%d 条），未重写文件" % len(entries))
+                return 0
 
-    with open(args.lock, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(text)
+        # 到这一步才落盘：先回执（已提交且 core 相同的，一个字节都不动），再锁。
+        for tmp_receipt, dest, core in pending:
+            if _install_receipt(tmp_receipt, dest, core):
+                written += 1
+
+        with open(args.lock, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(text)
 
     if changed:
-        print("[init-lock] OK 已更新 %d 条（--force）：" % len(changed))
+        print("[init-lock] OK 已更新 %d 条（--force，新写回执 %d 份）：" % (len(changed), written))
         for kit, before, after in changed:
             print("      - %-20s %s → %s" % (kit, before[:16] or "(新增)", after[:16]))
     else:
-        print("[init-lock] OK 写入 %s（%d 条）" % (args.lock, len(entries)))
+        print("[init-lock] OK 写入 %s（%d 条，新写回执 %d 份）" % (args.lock, len(entries), written))
     print("[init-lock] pin %s @ %s（%s）" % (args.repo, pin_commit[:12], pin_version))
     return 0
 

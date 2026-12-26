@@ -26,6 +26,17 @@
   `pin` 默认取当前检出 HEAD 与 `conformance.__version__`。测试 8 条；模板 README 第二步改为这条命令。
 - `verify_releases.py`：`git ls-remote` 加重试三次（实测有单次超时）。一次网络抖动不该被记成
   "标签对不上"，但重试完仍取不到就仍然是 `NOT_VERIFIED`——重试只减少假红，不放宽判据。
+- **第一个真实消费方接入**：`drug-line` 仓根新增 `conformance.lock.json`（钉 `c64241e` / v0.1.0，
+  三条 GxP 卡片的输入/回执/core 由 `init_lock.py` 生成，不是手抄）。它的 CI **没有改**——
+  消费方 CI 只 checkout 自己，拿不到核验器；核这份锁的是本仓 `cross-repo.yml` 的新步骤：
+  按锁里钉的提交建 worktree、用那份代码重跑、并核"跑的确实是钉的提交"。实测 `entries=4 pass=4`；
+  把一张卡片加一个空格即 `fail=1 exit=1`。
+- `verify_lock.py` 新增两项：**`--check-pin`**（核"跑着的代码提交号 == 锁里的 pin"，`--rerun`
+  单独挡不住"CI 检错提交但行为相同"）与 **`--kit-root`**（用哪份 kit 代码重算；换代码在子进程里
+  做，避免同一进程里把 `conformance` 模块换成另一个仓库的）。测试 +4 条。
+- `init_lock.py` 新增 **`--receipt-pattern`**（消费方回执命名各异，如 `{stem}.receipt.json`），
+  并修掉一个会弄脏工作树的行为：回执改为先落临时文件、`core` 未变就不覆盖已提交的回执——
+  被 `--force` 拒绝时连回执都不动。测试 +2 条。
 
 ## 0.1.1 — 2026-12-26
 

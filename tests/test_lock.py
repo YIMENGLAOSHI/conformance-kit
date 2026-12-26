@@ -111,3 +111,65 @@ def test_lock_schema_is_declared(lock_doc):
     pin = lock_doc["pin"]
     assert len(pin["commit"]) == 40, "pin 必须是完整 sha（tag 会移动）"
     assert pin["version"], "要写明 pin 的版本，版本参与哈希"
+
+
+def test_check_pin_rejects_running_another_commit(tool, monkeypatch):
+    """--rerun 只证明"这套代码能算出锁里的值"；跑错提交必须被单独抓出来。"""
+    monkeypatch.setattr(tool, "_running_head", lambda: "b" * 40)
+    status, notes = tool.check_pin({"commit": "a" * 40})
+    assert status == tool.FAIL
+    assert any("不能说明跑的就是钉住的提交" in n for n in notes)
+
+
+def test_check_pin_passes_on_the_pinned_commit(tool, monkeypatch):
+    monkeypatch.setattr(tool, "_running_head", lambda: "a" * 40)
+    status, notes = tool.check_pin({"commit": "a" * 40})
+    assert status == tool.PASS, notes
+
+
+def test_check_pin_without_git_is_not_verified(tool, monkeypatch):
+    monkeypatch.setattr(tool, "_running_head", lambda: None)
+    status, _notes = tool.check_pin({"commit": "a" * 40})
+    assert status == tool.NOT_VERIFIED, "取不到提交就说取不到，不要假装核过"
+
+
+def test_reexec_keeps_kit_root_argument(tool, monkeypatch, tmp_path):
+    """换代码重跑时，``--kit-root`` 必须原样传下去。
+
+    曾经这里把 ``--kit-root`` 删掉再交给子进程，子进程于是用回本仓代码、
+    静默算错了版本——"用钉住的提交去重算"这件事当场失效，输出还照样是绿的。
+    """
+    captured = {}
+
+    def fake_call(cmd, env=None):
+        captured["cmd"] = cmd
+        captured["env"] = env
+        return 0
+
+    monkeypatch.setattr(tool.subprocess, "call", fake_call)
+    kit_root = str(tmp_path)
+    argv = ["--lock", "conformance.lock.json", "--kit-root", kit_root, "--rerun", "--check-pin"]
+    assert tool._reexec_with_kit_root(kit_root, argv) == 0
+    assert "--kit-root" in captured["cmd"] and kit_root in captured["cmd"], captured["cmd"]
+    assert captured["env"][tool._REEXEC_ENV] == kit_root
+    assert kit_root in captured["env"]["PYTHONPATH"]
+
+
+def test_check_pin_entry_is_counted_in_summary(tool, monkeypatch, tmp_path, capsys):
+    """--check-pin 要计入总数与退出码，不能只打印一行了事。"""
+    lock = tmp_path / "conformance.lock.json"
+    lock.write_text(
+        json.dumps(
+            {
+                "schema": "conformance-kit/lock/1",
+                "pin": {"repo": "x/y", "commit": "a" * 40, "version": "0.1.1"},
+                "entries": [],
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(tool, "_running_head", lambda: "b" * 40)
+    code = tool.main(["--lock", str(lock), "--check-pin", "--quiet"])
+    out = capsys.readouterr().out
+    assert code == 1, "pin 对不上必须让退出码非零"
+    assert "entries=1" in out and "fail=1" in out

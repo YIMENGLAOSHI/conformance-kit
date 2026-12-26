@@ -124,9 +124,25 @@ PYTHONPATH=deps/conformance-kit python deps/conformance-kit/tools/init_lock.py \
 
 它会跑一遍、把回执写到 `compliance/receipts/`、把 `core_sha256` 写进锁。
 输入变了而你没给 `--force`，它拒绝写入并把"旧值 → 新值"摆出来——先解释清楚，再强制更新。
+回执命名不合默认的 `{kit}-{stem}.json` 时用 `--receipt-pattern`（例如 `"{stem}.receipt.json"`），
+不必为了迁就工具去改历史文件名；已经提交在库里的回执，core 没变就一个字节都不动。
+
+两条容易被忽略的核验项：
+
+- **`--check-pin`**：核"跑着的这套代码，提交号就是锁里那个"。`--rerun` 只证明"这套代码能算出
+  锁里的值"；CI 里若检错了提交而两者行为一样，`--rerun` 仍会绿。消费方 CI 应当两个都开。
+  在 kit 仓内自验模板时**不要**开（HEAD 已经往前走，模板钉的是历史提交）。
+- **`--kit-root <检出>`**：用哪份 kit 代码重跑。默认是本文件所在仓。需要"用人家钉的那个提交去
+  重算"时用它——本仓的周更作业就是这样替消费方核锁的（见下）。
 
 现成可拷的模板（含 workflow）：[`examples/consumer-template/`](../examples/consumer-template/)。
 本仓 CI 每次都拿它自验一次（锁 + 重跑），所以它不会烂在仓库里。
+
+真实消费方是 `drug-line`：它的仓根有一份 `conformance.lock.json`（钉 `c64241e` / v0.1.0）。
+**它自己不核这份锁**——消费方仓的 CI 只 checkout 自己，拿不到核验器；核它的是本仓
+`.github/workflows/cross-repo.yml`：每周一把 `drug-line` 拉下来，按锁里钉的提交建一个 worktree，
+用那份代码重跑三个输入，并核"跑的确实是钉的提交"。这就是"枢纽"的具体含义：
+不是发一份规范，而是**每周替消费方验一遍他说的话**。
 
 升级 kit 时锁必须一起改，并且要在提交信息里说清"哪几行 core 变了、为什么"——
 版本参与哈希，换了版本必然换哈希，这不是需要遮掩的事。
