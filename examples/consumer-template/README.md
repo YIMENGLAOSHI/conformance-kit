@@ -63,12 +63,18 @@ PYTHONPATH=deps/conformance-kit python deps/conformance-kit/tools/verify_lock.py
 python .../tools/verify_lock.py --lock conformance.lock.json --rerun --strict --check-pin
 ```
 
-有两个细节值得知道：
+有三个细节值得知道：
 
 - 如果你的回执**已经提交在库里**，`init_lock` 只在 core 真变了时才重写它（`generated_at`
   每次都不同，core 相同就保留原字节）——所以"跑一下看看"不会弄脏工作树。
 - 你钉的那个提交比 `verify_lock.py` 出现得早也没关系：模板默认把工具和 kit 代码分开放，
   工具可以用新的，代码必须是钉的那个。
+- **升级钉版之后多跑一条**：`verify_stale.py` 会拿上一版锁（`git show HEAD:<锁>`）里被换掉的
+  core 去全仓搜，逐条报 `文件:行号`。锁和回执有闸门守，文档里抄着的那几串值没有——
+  这是升级最容易漏的一处。
+  ```bash
+  python .../tools/verify_stale.py --lock conformance.lock.json
+  ```
 
 ## 几个容易踩的点
 

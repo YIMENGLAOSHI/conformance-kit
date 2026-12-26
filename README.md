@@ -28,7 +28,7 @@
 | ④ | 条款 → 检查项 → 团队产物映射 | [`docs/STANDARDS-MAP.md`](docs/STANDARDS-MAP.md) |
 | ⑤ | 测试 + CI（样例可复算、回执确定性） | [`tests/`](tests/) · [`tools/verify_samples.py`](tools/verify_samples.py) · [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
 | ⑥ | 第三方接入说明（钉版本、最小示例、跨平台约定） | [`docs/INTEGRATE.md`](docs/INTEGRATE.md) · [`.gitattributes`](.gitattributes) |
-| ⑦ | 消费方钉版模板（锁文件 + 一条命令生成 + CI 门禁，可整目录拷走；核验器可按锁里钉的提交去重算） | [`examples/consumer-template/`](examples/consumer-template/) · [`tools/init_lock.py`](tools/init_lock.py) · [`tools/verify_lock.py`](tools/verify_lock.py) |
+| ⑦ | 消费方钉版模板（锁文件 + 一条命令生成 + CI 门禁 + 升级残留检查，可整目录拷走；核验器可按锁里钉的提交去重算） | [`examples/consumer-template/`](examples/consumer-template/) · [`tools/init_lock.py`](tools/init_lock.py) · [`tools/verify_lock.py`](tools/verify_lock.py) · [`tools/verify_stale.py`](tools/verify_stale.py) |
 | ⑧ | 跨仓引用校验（谁钉了谁、那串哈希是否真对得上；外加扫描没登记的引用） | [`citations.json`](citations.json) · [`tools/verify_citations.py`](tools/verify_citations.py) |
 | ⑨ | 发布标签校验（哪个 tag 该指向哪个提交，问远端核；离线也能判形态） | [`releases.json`](releases.json) · [`tools/verify_releases.py`](tools/verify_releases.py) · [`docs/VERSION-PINNING.md`](docs/VERSION-PINNING.md) |
 
@@ -156,7 +156,8 @@ conformance-kit/
 │   ├── verify_samples.py        样例复算 + 回执确定性
 │   ├── verify_citations.py      跨仓引用校验（查不到来源报 NOT_VERIFIED）
 │   ├── verify_releases.py       发布标签校验（标签形态 + 指向；取不到远端报 NOT_VERIFIED）
-│   ├── verify_lock.py           锁校验（回执自洽 + 与锁一致；--rerun 重跑比哈希）
+│   ├── verify_lock.py           锁校验（回执自洽 + 与锁一致；--rerun 重跑比哈希；--check-pin 核跑的是不是钉的提交）
+│   ├── verify_stale.py          升级残留检查（上一版锁里的 core 不许还留在文档里）
 │   ├── init_lock.py             生成/更新锁（自动取 pin，不手抄哈希）
 │   ├── build_tables.py          生成 reports/ 表体
 │   └── extract_ifc_schema.py    从钉版 EXPRESS 生成实体结构索引

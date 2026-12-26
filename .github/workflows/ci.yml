@@ -47,6 +47,11 @@ jobs:
       - name: "消费方模板自验（锁文件 + 重跑一致）"
         run: python tools/verify_lock.py --lock examples/consumer-template/conformance.lock.json --rerun
 
+      # 升级钉版后最容易漏的不是锁、是文档里抄着的旧值：锁和回执都有设备守着，
+      # 文档没有。这一步拿 HEAD 里的锁与工作树的锁比，把被换掉的值在全仓搜一遍。
+      - name: "模板锁的残留检查（上一版的 core 不许留在仓里）"
+        run: python tools/verify_stale.py --lock examples/consumer-template/conformance.lock.json
+
       - name: "CLI 冒烟：三个 kit 与回执校验"
         run: |
           python -m conformance.run --list-kits

@@ -176,6 +176,36 @@ PYTHONPATH=deps/conformance-kit python deps/conformance-kit/tools/init_lock.py \
 另一条：升级要一次做完。分两次提交（先锁后回执）会留下一个中间状态，
 如果 CI 挂在中间那次提交上，后来的人分不清是"没改完"还是"改错了"。
 
+### 3.7 升级之后：把"漏没漏"交给命令，别靠记性
+
+上面那张 13 处清单里，锁和回执有设备守，**文档里抄着的那几串值没有**：
+`verify_citations --scan` 只要求"这串值被登记过"，不要求"它还是当前的真值"。
+于是升级完、锁和回执都对，文档还写着旧值，所有闸门却都是绿的——直到有人照着文档复算。
+
+`tools/verify_stale.py` 补这一格：拿**上一版锁**（默认从 `git show HEAD:<锁>` 取）与当前锁比对，
+把"已经被换掉的那些 core"在整个工作树里搜一遍，逐条报 `文件:行号`。
+
+```bash
+# 在消费方仓里，升级并提交前跑一次
+python <kit>/tools/verify_stale.py --lock conformance.lock.json
+# 也可以显式给上一版
+python <kit>/tools/verify_stale.py --lock conformance.lock.json --previous-lock /tmp/old.lock.json
+```
+
+实测（同一场 `drug-line` 0.1.0 → 0.1.1 演练）：`retired=3 hits=6`，点名的正是
+`docs/GXP-DATA-INTEGRITY.md:128-130` 与 `docs/REPRODUCE.md:26-28`；把六处改成新值后
+`retired=3 hits=0`。
+
+两个约定要记住：
+
+- **第一次生成锁时它报 `NOT_VERIFIED`**（HEAD 里没有上一版，没得比）。"没得比"和"比过了没问题"
+  不是一回事；`--strict` 下前者会让构建失败。
+- 它只查 64 位十六进制的整串。写成 `d48659d5…` 这种截断形式不会被它抓到——**截断值不参与核验**，
+  要么写全、要么写"见 `conformance.lock.json`"。
+
+本仓 CI 会用它核随模板发出去的那份锁，周更作业也会用它核 `drug-line`。
+
+
 ## 4. 回执契约（三条就够）
 
 1. `core` 里不含时间戳、路径、命令行；它们在外层信封，不参与哈希。
