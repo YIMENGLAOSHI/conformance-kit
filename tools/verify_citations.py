@@ -281,7 +281,13 @@ def scan(doc: Dict[str, Any], roots: List[str], quiet: bool) -> int:
             elif value in unresolved:
                 hit_unresolved += 1
             else:
-                rel = os.path.relpath(path, REPO_ROOT).replace(os.sep, "/")
+                try:
+                    rel = os.path.relpath(path, REPO_ROOT)
+                except ValueError:
+                    # Windows 上跨盘符（C: 与 D:）时 relpath 会抛 ValueError；
+                    # 扫描根可以在别处，这不是错误，退回绝对路径即可。
+                    rel = path
+                rel = rel.replace(os.sep, "/")
                 unregistered.append((rel, value))
 
     if not quiet:
