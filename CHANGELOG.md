@@ -61,6 +61,13 @@
   核锁那步必须有 `--kit-root` / `--rerun` / `--strict` / `--check-pin`，且**不许**从钉住的检出里取工具；
   `verify_stale` 那步必须有 `--lock` 且 YAML 里有 `fetch-depth: 0`；仓库地址只写一处（`env.KIT_REPO`）。
   负对照实测：把上一版模板喂进这 7 条，4 条变红，正好罩住那两处根因。
+- **`tests/test_docs_commands.py`：文档里的命令也得跑得起来（6 条）**。README / INTEGRATE /
+  RECEIPT / 各 kits 说明里共 39 条 `python ... tools/xxx.py --flag`，过去没有任何机器检查：
+  参数改名、工具挪位置、`--pin-version 0.1.1` 这种**写死在正文里的版本号**过期，都只会静默失效。
+  现在把文档当数据解析：工具必须存在、每个参数必须在该工具 `--help` 里、写死的版本号必须等于
+  `conformance.__version__`、`--retired` / `--allow` 指向的本仓文件必须真在。检查器是纯函数
+  `check_text()`，另配 5 条合成样本的负对照（未知参数 / 不存在的工具 / 版本号漂移 / 产物缺失 /
+  占位符不得误判）。实测扫到 39 条命令、2 处版本号，当前全部站得住。
 - **`docs/VERSION-PINNING.md`**：把"同一个样例在 `0.1.0` 与 `0.1.1` 上得到两串 `core_sha256`"
   这件事正面写清。实测两份回执扁平化后 40 个字段里只有 3 个不同（`core.engine.version`、
   `core.kit.version`、`core_sha256`），两串哈希各自在自己的提交里都算得出来，并给出两段可抄的复算命令。
