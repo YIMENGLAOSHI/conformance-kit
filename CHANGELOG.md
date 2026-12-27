@@ -55,6 +55,12 @@
   `No such file`。现在两份检出：代码按 `pin.commit`（当 `--kit-root`，重算必须用它），
   工具取当前 main（检查器要比被检查的东西新）；核法加 `--check-pin`，并补一步
   `verify_stale`（升级后文档里还抄着旧 core）。`docs/INTEGRATE.md` 新增 §3.8 写清为什么。
+- **`tests/test_consumer_template_yml.py`：模板不许烂（7 条）**。模板是给别人照抄的，它烂掉时
+  本仓自己一定全绿——上一轮那个缺陷就是这么进来的（所有测试直接调工具，没有一条走 YAML 里那几行）。
+  现在按文本层解析模板里的命令行，逐条核：每个 `--flag` 都在导出工具自己的 `--help` 里存在；
+  核锁那步必须有 `--kit-root` / `--rerun` / `--strict` / `--check-pin`，且**不许**从钉住的检出里取工具；
+  `verify_stale` 那步必须有 `--lock` 且 YAML 里有 `fetch-depth: 0`；仓库地址只写一处（`env.KIT_REPO`）。
+  负对照实测：把上一版模板喂进这 7 条，4 条变红，正好罩住那两处根因。
 - **`docs/VERSION-PINNING.md`**：把"同一个样例在 `0.1.0` 与 `0.1.1` 上得到两串 `core_sha256`"
   这件事正面写清。实测两份回执扁平化后 40 个字段里只有 3 个不同（`core.engine.version`、
   `core.kit.version`、`core_sha256`），两串哈希各自在自己的提交里都算得出来，并给出两段可抄的复算命令。
