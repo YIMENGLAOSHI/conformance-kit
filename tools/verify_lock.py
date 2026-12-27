@@ -47,17 +47,20 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KIT_ROOT = REPO_ROOT
 
 # 输出是中文；Windows 控制台代码页下打中文会 UnicodeEncodeError（同一处根因修过多次）。
-if REPO_ROOT not in sys.path:
-    sys.path.insert(0, REPO_ROOT)
-try:
-    from conformance.console import harden_streams as _harden_streams  # noqa: E402
-except ImportError:  # 只有把本文件单独拷进别的仓时才会发生
-    def _harden_streams() -> None:  # type: ignore[misc]
-        for _stream in (sys.stdout, sys.stderr):
-            try:
-                _stream.reconfigure(encoding="utf-8", errors="replace")
-            except (AttributeError, ValueError, OSError):
-                pass
+#
+# 这里**故意不 import conformance**，只地把流改成 utf-8。原因不是怕重复代码，是怕导入时序：
+# `--kit-root` 要等到 main() 里解析参数才知道指向哪份代码，而模块级 `from conformance...`
+# 会在那一刻之前就把**本文件所在仓**的 conformance 塞进 sys.modules；之后无论怎么往
+# sys.path 前面插 kit_root，拿到的都还是原来那份。于是"用钉住的版本重算"会静默变成
+# "用我手边的版本重算"，core 全不同——方向随缘：可能是缺德的假红，也可能是更糟的假绿。
+# `tests/test_kit_root_isolation.py` 盯的就是这条：导入本模块不得加载任何 conformance 包。
+def _harden_streams() -> None:
+    for _stream in (sys.stdout, sys.stderr):
+        try:
+            _stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError, OSError):
+            pass
+
 
 _harden_streams()
 _REEXEC_ENV = "VERIFY_LOCK_KIT_ROOT"

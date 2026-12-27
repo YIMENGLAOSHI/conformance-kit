@@ -36,11 +36,25 @@
   `cross-repo.yml` 核 `drug-line` 那步也加 `--strict`（并注明它依赖完整克隆）。测试 6 条 + 1 条浅克隆。
 - **中文输出在非 UTF-8 控制台下崩掉（第四次撞同一处根因）**：`build_retired.py` 打出
   `（` 时在 `windows-latest` 上 `charmap_encode` 直接崩，于是"登记表一致"被误判成失败。
-  改用共享的 `conformance.console.harden_streams()`。顺带发现 `tools/verify_lock.py` 与
-  `tools/verify_releases.py` **一直有同一个缺陷**，只是从没在 Windows 上跑过——一并修。
+  改用共享的 `conformance.console.harden_streams()`。顺带发现 `tools/verify_releases.py`
+  **一直有同一个缺陷**，只是从没在 Windows 上跑过——一并修（`verify_lock.py` 也有，但它不能
+  这么修，见下条）。
   新增 `tests/test_console_utf8.py`：把 `PYTHONIOENCODING` 设成 cp1252 跑 8 个工具的 `--help`
   加一次真跑，**在 Linux 上就能复现同一条编码路径**，不必等 Windows runner 才发现。
   测试 9 条。
+- **`verify_lock.py --kit-root` 换不掉代码（静默用错版本重算）**：它原来在模块级
+  `from conformance.console import ...`，而 `--kit-root` 要等 `main()` 解析完参数才知道指向哪份代码；
+  那一刻之前 `sys.modules` 里已经有本文件所在仓的 `conformance`，之后再往 `sys.path` 插也没用。
+  于是"用钉住的版本重算"变成"用手边的版本重算"，两个方向都实测过：跨版本时三份回执全判红
+  （**假红，冤枉消费方**），同版本时连版本提示都不出现（**假绿，门禁白装**）。
+  改为模块导入时不加载任何 `conformance`（编码兜底换成文件内自带的小函数）。
+  `tests/test_kit_root_isolation.py` 3 条：导入后 `sys.modules` 不许有 `conformance`、
+  `--kit-root` 指到改过版本号的副本时必须报出那份副本的版本、钉的旧版里没有本工具时要能用调用方的工具跑通。
+- **消费方模板 `examples/consumer-template/conformance.yml` 重写**：原来从**钉住的检出**里取
+  `tools/verify_lock.py`——而 `v0.1.0`（`c64241e`）里根本没有这个文件，钉旧版的仓照抄会直接
+  `No such file`。现在两份检出：代码按 `pin.commit`（当 `--kit-root`，重算必须用它），
+  工具取当前 main（检查器要比被检查的东西新）；核法加 `--check-pin`，并补一步
+  `verify_stale`（升级后文档里还抄着旧 core）。`docs/INTEGRATE.md` 新增 §3.8 写清为什么。
 - **`docs/VERSION-PINNING.md`**：把"同一个样例在 `0.1.0` 与 `0.1.1` 上得到两串 `core_sha256`"
   这件事正面写清。实测两份回执扁平化后 40 个字段里只有 3 个不同（`core.engine.version`、
   `core.kit.version`、`core_sha256`），两串哈希各自在自己的提交里都算得出来，并给出两段可抄的复算命令。

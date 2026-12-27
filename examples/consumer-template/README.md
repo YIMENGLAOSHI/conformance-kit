@@ -53,14 +53,19 @@ PYTHONPATH=deps/conformance-kit python deps/conformance-kit/tools/verify_lock.py
   --lock conformance.lock.json --rerun --strict
 ```
 
-三条 `PASS` 之后提交。CI 里跑的是同一条命令。
+三条 `PASS` 之后提交。CI 里跑的是同一条命令，只多两样东西。
+
+**CI 里要取两份 kit。** `conformance.yml` 第 1 份按锁里的 sha 检出（当 `--kit-root`，重算用它），
+第 2 份只要当前 main 的 `tools/`（当检查器）。分开取不是讲究：`v0.1.0` 里还没有 `verify_lock.py`，
+工具跟着钉住的检出走就会 `No such file`。你现在**必须在 CI 里再加 `--kit-root`**，指向前一份检出。
 
 如果 CI 里是**按锁里的 `pin` 检出 kit**（推荐这样，别在 CI 里再写一遍 sha），再加一个
 `--check-pin`：它核"跑着的这套代码，提交号就是锁里那个"。`--rerun` 只证明"这套代码能算出
 锁里的值"——万一 CI 检错了提交、而两个提交行为恰好一样，`--rerun` 仍会绿，`--check-pin` 不会。
 
 ```bash
-python .../tools/verify_lock.py --lock conformance.lock.json --rerun --strict --check-pin
+python .../tools/verify_lock.py --lock conformance.lock.json --kit-root <钉住的检出> \
+  --rerun --strict --check-pin
 ```
 
 有三个细节值得知道：

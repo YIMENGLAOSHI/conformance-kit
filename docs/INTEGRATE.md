@@ -226,6 +226,41 @@ python <kit>/tools/verify_stale.py --retired <kit>/retired.json --pin-version 0.
 周更作业也会用它核 `drug-line`。
 
 
+### 3.8 把自己的门禁装在自己仓里（别只靠枢纽的周更）
+
+上面每一条都要求有人**按时**去跑。核 `drug-line` 的那步在 kit 仓的 `cross-repo.yml` 里，每周一一次——
+也就是说：**drug-line 的锁还成不成立，取决于另一个仓有没有按时运行**。那个作业停了、被归档了、
+权限变了，drug-line 的锁就静默腐烂，而且没人会知道。
+
+所以消费方得能在自己仓里自证。`examples/consumer-template/conformance.yml` 就是这段 YAML，三步：
+
+1. 按锁里的 `pin.commit` 检出 kit 的**代码**（重算必须用这份）；
+2. 另取一份 kit 的**当前 main**，只要 `tools/`（检查器要比被检查的东西新）；
+3. 跑 `verify_lock --kit-root <钉住的检出> --rerun --strict --check-pin`。
+
+**第 1、2 步分开是必须的，不是讲究。** 实测：`drug-line` 钉的 `c64241e`（v0.1.0）里**根本没有**
+`verify_lock.py`——锁这套机制本身就晚于它。工具若也跟着钉住的检出取，这一步直接 `No such file`。
+模板的第一版就是这么写的，改掉了。
+
+不想取两份也可以：把 `tools/verify_lock.py`（要盯文档就再加 `verify_stale.py`）拷进你仓的 `tools/`。
+它们只是调度，不参与哈希；代价是这份拷贝会变旧，得你自己记得换。
+
+#### 一个必须知道的坑：`--kit-root` 会不会真的换掉代码
+
+第一版 `verify_lock.py` 在模块级写了 `from conformance.console import ...`。而 `--kit-root` 要等
+`main()` 解析完参数才知道指向哪份代码——那一刻之前，`sys.modules` 里已经有**本文件所在仓**的
+`conformance` 了；之后再往 `sys.path` 前面插也没用，导入只发生一次。
+
+于是"用钉住的版本重算"静默变成"用我手边的版本重算"。两个方向都实测过：
+
+- 工具取自新版（0.1.1）、`--kit-root` 指 0.1.0：三份回执全判红，看着像消费方乱改了输入——**假红，冤枉人**；
+- 工具与钉版同版本时：连"版本不一致"那句提示都不会出现（它比的是自己）——**假绿，门禁白装**。
+
+现在模块导入时不加载任何 `conformance`（编码兜底改成文件内自带的小函数），`--kit-root` 生效前
+不碰这个包。`tests/test_kit_root_isolation.py` 盯这一条：导入本模块后 `sys.modules` 里不许出现
+`conformance`；`--kit-root` 指到一份改了版本号的副本时，输出里必须出现那份副本的版本号。
+
+
 ## 4. 回执契约（三条就够）
 
 1. `core` 里不含时间戳、路径、命令行；它们在外层信封，不参与哈希。
