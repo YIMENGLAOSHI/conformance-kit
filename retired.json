@@ -1,5 +1,5 @@
 {
-  "current_version": "0.1.1",
+  "current_version": "0.1.2",
   "entries": [
     {
       "core_sha256": "4d8ebf37587055914fe65d10ade68a80dbb7ceeda4408f4d3de812037703263d",
@@ -7,6 +7,20 @@
       "last_version": "0.1.0",
       "retired_in": "0.1.1",
       "sample": "card_missing_evidence.json"
+    },
+    {
+      "core_sha256": "f012c3dafc27d70610fae7c880274304372211dbd3d5754b713007c09966622c",
+      "kit": "gxp-data-integrity",
+      "last_version": "0.1.1",
+      "retired_in": "0.1.2",
+      "sample": "card_missing_evidence.json"
+    },
+    {
+      "core_sha256": "704227c9bf28475645b7974d1503b6b3e9aa11540f6a672590b6fe9f2e7c1955",
+      "kit": "gxp-data-integrity",
+      "last_version": "0.1.1",
+      "retired_in": "0.1.2",
+      "sample": "card_ok.json"
     },
     {
       "core_sha256": "a5d234e4af8089abbb7d25cd2c69b492f318b4a9e9ed167ee2c8e68890dafba8",
@@ -23,6 +37,20 @@
       "sample": "card_team_drug_line_projection.json"
     },
     {
+      "core_sha256": "9aa11c5b526e34336ca451ef291438bac83316e425c67857b3e76d8a270f4d8c",
+      "kit": "gxp-data-integrity",
+      "last_version": "0.1.1",
+      "retired_in": "0.1.2",
+      "sample": "card_team_drug_line_projection.json"
+    },
+    {
+      "core_sha256": "54efa52b476a5d0b7e079675a23733bba347f328ae4ce47d87c4782818ce7a0d",
+      "kit": "gxp-data-integrity",
+      "last_version": "0.1.1",
+      "retired_in": "0.1.2",
+      "sample": "card_violations.json"
+    },
+    {
       "core_sha256": "e9a800a2a84a82db7ee2bc6496988a4d87aa4c2ad0c2f6d7109720e01a5c3375",
       "kit": "gxp-data-integrity",
       "last_version": "0.1.0",
@@ -30,11 +58,25 @@
       "sample": "card_violations.json"
     },
     {
+      "core_sha256": "df74949c7d42a76fd1b86fd45dfe45048134000f0b4f0d7bd0f446c54dc031f7",
+      "kit": "ifc-iso19650",
+      "last_version": "0.1.1",
+      "retired_in": "0.1.2",
+      "sample": "minimal_ok.ifc"
+    },
+    {
       "core_sha256": "f4e05273b084437862d0ff6b3f918257d4bdb8d1f41885677c941a98e2bf9543",
       "kit": "ifc-iso19650",
       "last_version": "0.1.0",
       "retired_in": "0.1.1",
       "sample": "minimal_ok.ifc"
+    },
+    {
+      "core_sha256": "2962701eb65d94c5103508ccca8a08544115b8202ce475f6e14ee1c6ebb7d1dc",
+      "kit": "ifc-iso19650",
+      "last_version": "0.1.1",
+      "retired_in": "0.1.2",
+      "sample": "team_ai_revit_mecha_room.ifc"
     },
     {
       "core_sha256": "6e0b019a26fe108a85b03277603ba1335847e6663917d0fbe23cebc861e550b3",
@@ -51,10 +93,24 @@
       "sample": "unsupported_ifc4x3.ifc"
     },
     {
+      "core_sha256": "93ec9fd27b877487311a123e19bae118760c39f3b759c6c191d4e78c3a3d9861",
+      "kit": "ifc-iso19650",
+      "last_version": "0.1.1",
+      "retired_in": "0.1.2",
+      "sample": "unsupported_ifc4x3.ifc"
+    },
+    {
       "core_sha256": "c212b299ca36e178b8e5f50b158e4b319c07305cc3478cd99b5e6c0920708d60",
       "kit": "ifc-iso19650",
       "last_version": "0.1.0",
       "retired_in": "0.1.1",
+      "sample": "violations.ifc"
+    },
+    {
+      "core_sha256": "d7e81af9e8bcc1fce7c3396ea80b257ed63b6d6c3de612ac2ee5cda93cbf397c",
+      "kit": "ifc-iso19650",
+      "last_version": "0.1.1",
+      "retired_in": "0.1.2",
       "sample": "violations.ifc"
     },
     {
@@ -65,10 +121,24 @@
       "sample": "bad_root.xml"
     },
     {
+      "core_sha256": "8e4541cada72e45233cb1d161e38614f767f64f23f9a13222dcae87c417bb732",
+      "kit": "midi-musicxml",
+      "last_version": "0.1.1",
+      "retired_in": "0.1.2",
+      "sample": "bad_root.xml"
+    },
+    {
       "core_sha256": "a011040b448c0a1193114e07245e6f7c2299c82ac091f669ef0423e99df4c6cf",
       "kit": "midi-musicxml",
       "last_version": "0.1.0",
       "retired_in": "0.1.1",
+      "sample": "minimal_ok.musicxml"
+    },
+    {
+      "core_sha256": "dc71890590f975b3af4a2a270fd01d808f3a396386aeaf93d98cd5b8b46369a3",
+      "kit": "midi-musicxml",
+      "last_version": "0.1.1",
+      "retired_in": "0.1.2",
       "sample": "minimal_ok.musicxml"
     },
     {
@@ -77,6 +147,20 @@
       "last_version": "0.1.0",
       "retired_in": "0.1.1",
       "sample": "team_score_bian.mid"
+    },
+    {
+      "core_sha256": "f84d91c6cc3a106a5033b0c1739f25ea0114c3735615967adc3d17371ca1587c",
+      "kit": "midi-musicxml",
+      "last_version": "0.1.1",
+      "retired_in": "0.1.2",
+      "sample": "team_score_bian.mid"
+    },
+    {
+      "core_sha256": "8be147ecb35c28d17c3d32377a9f738e6b3a4f1800ba91b7e395034df2c66af6",
+      "kit": "midi-musicxml",
+      "last_version": "0.1.1",
+      "retired_in": "0.1.2",
+      "sample": "timewise.musicxml"
     },
     {
       "core_sha256": "aa96d9a4ab48f0f76a41d394bd23363278218e3a4478810719052f0b5fffd0ad",
@@ -91,6 +175,13 @@
       "last_version": "0.1.0",
       "retired_in": "0.1.1",
       "sample": "violations.musicxml"
+    },
+    {
+      "core_sha256": "e86153e549b2dbc19acdc32bc19149d722ef2398cccc60ce465d43a82146fda9",
+      "kit": "midi-musicxml",
+      "last_version": "0.1.1",
+      "retired_in": "0.1.2",
+      "sample": "violations.musicxml"
     }
   ],
   "live_count": 17,
@@ -98,6 +189,7 @@
   "schema": "conformance-kit/retired/1",
   "tags": [
     "v0.1.0",
-    "v0.1.1"
+    "v0.1.1",
+    "v0.1.2"
   ]
 }

@@ -6,10 +6,10 @@
 
 **跨领域「标准即代码」符合性工具包：把公开标准条款变成可机器检查、可复算、可追溯的检查项与证据回执。**
 
-当前发布 **`v0.1.1`**（附注标签，`refs/tags/v0.1.1^{}` → `81b3bde31fdb15781e852ecc2059f32a52514976`）：
-[release 说明](https://github.com/YIMENGLAOSHI/conformance-kit/releases/tag/v0.1.1) ｜ 变更 [`CHANGELOG.md`](CHANGELOG.md)。
-`core.engine.version` 参与哈希，所以 0.1.1 的 13 份期望回执 core 与 0.1.0 全都不同——**要哈希不变就继续钉 `v0.1.0` 的
-`c64241e808f46b69632b0ffff2cd571fb69cdda5`**，两个版本都成立，只是指不同时刻的能力。
+当前发布 **`v0.1.2`**（附注标签，`refs/tags/v0.1.2^{}` → `855afbcd46993e4988282333dfa082a2193d6afb`）：
+[release 说明](https://github.com/YIMENGLAOSHI/conformance-kit/releases/tag/v0.1.2) ｜ 变更 [`CHANGELOG.md`](CHANGELOG.md)。
+`core.engine.version` 参与哈希，所以 0.1.2 的 17 份期望回执 core 与 0.1.1、0.1.0 全都不同——**要哈希不变就继续钉 `v0.1.0` 的
+`c64241e808f46b69632b0ffff2cd571fb69cdda5`**，三个版本都成立，只是指不同时刻的能力。
 两串哈希差在哪、两段复算命令：[`docs/VERSION-PINNING.md`](docs/VERSION-PINNING.md)（这条主张本身也进了引用登记）。
 标签现在也被守着：`releases.json` 登记"哪个 tag 该在哪"，CI 的"标签指向校验"作业问远端核一遍——
 标签被移动而没同步登记，就红。
@@ -81,19 +81,19 @@ python -m pytest -q
 先用最轻的域试一遍：
 
 ```bash
-git clone --branch v0.1.1 --depth 1 https://github.com/YIMENGLAOSHI/conformance-kit
+git clone --branch v0.1.2 --depth 1 https://github.com/YIMENGLAOSHI/conformance-kit
 cd conformance-kit
 
 python -m conformance.run --kit midi-musicxml \
   --input kits/midi-musicxml/samples/minimal_ok.musicxml --receipt /tmp/m.json
 python -m conformance.run --verify-receipt /tmp/m.json
-# 期望 core_sha256 = dc71890590f975b3af4a2a270fd01d808f3a396386aeaf93d98cd5b8b46369a3
+# 期望 core_sha256 = 224e27656078efab4e67b2b42bba8620524731dc1c41d37d897f53bff1d15482
 ```
 
 版本钉 sha 而不是 tag（tag 会移动，sha 不会）：
 
 ```bash
-git ls-remote https://github.com/YIMENGLAOSHI/conformance-kit 'refs/tags/v0.1.1^{}'
+git ls-remote https://github.com/YIMENGLAOSHI/conformance-kit 'refs/tags/v0.1.2^{}'
 ```
 
 已按此方式接入的仓：[`drug-line`](https://github.com/YIMENGLAOSHI/drug-line)（钉 sha + 回执逐字节复算门禁，

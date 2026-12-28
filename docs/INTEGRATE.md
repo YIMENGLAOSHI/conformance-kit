@@ -6,7 +6,7 @@
 ## 0. 三十秒跑通（零依赖）
 
 ```bash
-git clone --branch v0.1.1 --depth 1 https://github.com/YIMENGLAOSHI/conformance-kit
+git clone --branch v0.1.2 --depth 1 https://github.com/YIMENGLAOSHI/conformance-kit
 cd conformance-kit
 
 python -m conformance.run --kit midi-musicxml \
@@ -14,9 +14,10 @@ python -m conformance.run --kit midi-musicxml \
 python -m conformance.run --verify-receipt /tmp/m.json
 ```
 
-期望：`core_sha256 = dc71890590f975b3af4a2a270fd01d808f3a396386aeaf93d98cd5b8b46369a3`，退出码 `0`。
+期望：`core_sha256 = 224e27656078efab4e67b2b42bba8620524731dc1c41d37d897f53bff1d15482`，退出码 `0`。
 
-注意这个值只在 `v0.1.1` 上成立：`core.engine.version` 参与哈希，换成 `v0.1.0`（`c64241e`）你会得到 `a011040b448c0a11…`——两个都对，只是版本不同。
+注意这个值只在 `v0.1.2` 上成立：`core.engine.version` 参与哈希，换成 `v0.1.1`（`81b3bde`）你会得到
+`dc71890590f975b3…`，换成 `v0.1.0`（`c64241e`）会得到 `a011040b448c0a11…`——三个都对，只是版本不同。
 
 选 MIDI / MusicXML 作示例，是因为它是三个域里输入最小、最容易造样例的一个：
 一份几十行的 XML 就能覆盖 12 个机器检查项，不需要 IFC 的 STEP 体量。
@@ -29,7 +30,7 @@ python -m conformance.run --verify-receipt /tmp/m.json
 - uses: actions/checkout@v4
   with:
     repository: YIMENGLAOSHI/conformance-kit
-    ref: <v0.1.1 的 sha>        # v0.1.1
+    ref: <v0.1.2 的 sha>        # v0.1.2
     path: deps/conformance-kit
 ```
 
@@ -43,10 +44,10 @@ git fetch --depth 1 origin <sha> && git checkout <sha>
 sha 自己取，别抄别人的（tag 若被移动，抄来的数会静默过期）：
 
 ```bash
-git ls-remote https://github.com/YIMENGLAOSHI/conformance-kit 'refs/tags/v0.1.1^{}'
+git ls-remote https://github.com/YIMENGLAOSHI/conformance-kit 'refs/tags/v0.1.2^{}'
 ```
 
-约定：**机器读 sha，人读注释里的 tag**。`v0.1.1` 对应的 sha 写在 release 页正文里。
+约定：**机器读 sha，人读注释里的 tag**。`v0.1.2` 对应的 sha 写在 release 页正文里。
 如果你需要**哈希长期不变**，钉 `v0.1.0` 的 `c64241e808f46b69632b0ffff2cd571fb69cdda5` 也完全合理——
 版本号一动，`core` 哈希必然全变，这是设计使然，不是 bug。
 
@@ -115,9 +116,9 @@ steps:
 然后用 `tools/verify_lock.py` 核两遍：回执自洽（重算 == 自报）、重算 == 锁里登记；
 加 `--rerun` 再直接重跑一遍比哈希——核的是"还能不能算出来"，不只是"文件没被改"。
 
-锁别手抄，用 `tools/init_lock.py` 生成。**这个脚本本身也晚于两个发布版本**（`v0.1.0` 的 `tools/`
-只有 3 个脚本、`v0.1.1` 有 4 个，生成/核锁这几件都在其后才加），所以"检出你钉的那个 sha、
-用它自己的 `init_lock`"对任何发布版本都是 `No such file`。照 `verify_lock` 那样取两份：
+锁别手抄，用 `tools/init_lock.py` 生成。**这个脚本晚于两个早期发布版本**（`v0.1.0` 的 `tools/`
+只有 3 个脚本、`v0.1.1` 有 4 个，生成/核锁这几件都在其后才加；`v0.1.2` 起才有），
+所以钉 `v0.1.0`/`v0.1.1` 时"检出那个 sha、用它自己的 `init_lock`"是 `No such file`。照 `verify_lock` 那样取两份：
 
 ```bash
 # 代码：钉住的那份（算 core 用它）

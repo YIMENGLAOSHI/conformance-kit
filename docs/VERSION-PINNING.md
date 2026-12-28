@@ -1,34 +1,38 @@
-# 版本与钉法：同一个样例，两串哈希，都真
+# 版本与钉法：同一个样例，三串哈希，都真
 
 先说结论：
 
-- **同一份样例、同一台机器、同一份工具代码**，在 `v0.1.0` 与 `v0.1.1` 上算出来的 `core_sha256` 不同。
-- 不同**只因为它把版本号算进了哈希**（`core.engine.version`），不是数据变了、不是结果变了。
-- 所以两串哈希**都是真的**，各自属于一个版本。哪一串对，取决于你钉了哪个提交。
+- **同一份样例、同一台机器、同一份工具代码**，在 `v0.1.0` / `v0.1.1` / `v0.1.2` 上算出来的 `core_sha256` 各不相同。
+- 前两个版本之间只差**版本号被算进了哈希**（`core.engine.version` 与 `core.kit.version`），不是数据变了、不是结果变了。
+- `v0.1.2` 与 `v0.1.1` 另外还差**规范目录的哈希**（`core.catalog.sha256`）：`deed-quota`（归属域）把
+  `attribution` 域加进了 `standards/catalog.yaml`，而目录本身是被哈希的输入之一。这也不是"结果变了"，
+  是"被判的东西多了一个域"。
+- 所以三串哈希**都是真的**，各自属于一个版本。哪一串对，取决于你钉了哪个提交。
 
 如果你只想知道"我该钉哪个"，跳到 [怎么选](#怎么选)。
 
-## 实测：差三个字段，其余逐字段相同
+## 实测：差几个字段，其余逐字段相同
 
 以最轻的 MIDI 示例 `kits/midi-musicxml/samples/minimal_ok.musicxml` 为例，
-把两个提交里的期望回执取出来逐字段对比（`git cat-file` 取字节，不跑工具）：
+把三个提交里的期望回执取出来逐字段对比（`git cat-file` 取字节，不跑工具）：
 
 | 项 | 值 |
 | --- | --- |
-| 两份文件字节数 | `24632` / `24632` |
-| 扁平化后字段数 | `40` / `40` |
-| 不同的字段 | **3 个** |
-| 其余 37 个字段 | 逐字段相同 |
+| 三份文件字节数 | `24632` / `24632` / `24632` |
+| 扁平化后字段数 | `403` / `403` / `403` |
+| `v0.1.0` vs `v0.1.1` 不同的字段 | **3 个**（其余 400 个逐字段相同） |
+| `v0.1.1` vs `v0.1.2` 不同的字段 | **4 个**（其余 399 个逐字段相同） |
 
-那 3 个字段是：
+那 3 个（相邻两版都差的共同部分）是：
 
-| 字段 | `v0.1.0` | `v0.1.1` |
-| --- | --- | --- |
-| `core.engine.version` | `0.1.0` | `0.1.1` |
-| `core.kit.version` | `0.1.0` | `0.1.1` |
-| `core_sha256` | `a011040b448c0a1193114e07245e6f7c2299c82ac091f669ef0423e99df4c6cf` | `dc71890590f975b3af4a2a270fd01d808f3a396386aeaf93d98cd5b8b46369a3` |
+| 字段 | `v0.1.0` | `v0.1.1` | `v0.1.2` |
+| --- | --- | --- | --- |
+| `core.engine.version` | `0.1.0` | `0.1.1` | `0.1.2` |
+| `core.kit.version` | `0.1.0` | `0.1.1` | `0.1.2` |
+| `core.catalog.sha256` | `8fa4a87d…` | `8fa4a87d…`（未变） | `e1777d52…`（加了 attribution 域） |
+| `core_sha256` | `a011040b448c0a1193114e07245e6f7c2299c82ac091f669ef0423e99df4c6cf` | `dc71890590f975b3af4a2a270fd01d808f3a396386aeaf93d98cd5b8b46369a3` | `224e27656078efab4e67b2b42bba8620524731dc1c41d37d897f53bff1d15482` |
 
-前两个是输入（被哈希的对象里写着版本），第三个是前两个的后果。
+前几个是输入（被哈希的对象里写着版本、写着目录哈希），最后一格是前几个的后果。
 判定项、依据、`PASS`/`FAIL`/`NOT_VERIFIED` 的分布、`boundary` 的边界声明——一个字都没动。
 
 ## 自己复算一遍
@@ -53,14 +57,25 @@ python -m conformance.run --kit midi-musicxml \
 # 期望 core_sha256 = dc71890590f975b3af4a2a270fd01d808f3a396386aeaf93d98cd5b8b46369a3
 ```
 
-两串都算得出来，就说明"两串都是真的"这句话不是替自己解释，是可验证的。
+`v0.1.2`（`855afbcd46993e4988282333dfa082a2193d6afb`）：
+
+```bash
+git clone --branch v0.1.2 --depth 1 https://github.com/YIMENGLAOSHI/conformance-kit /tmp/kit-012
+cd /tmp/kit-012
+python -m conformance.run --kit midi-musicxml \
+  --input kits/midi-musicxml/samples/minimal_ok.musicxml --receipt /tmp/m012.json
+# 期望 core_sha256 = 224e27656078efab4e67b2b42bba8620524731dc1c41d37d897f53bff1d15482
+```
+
+三串都算得出来，就说明"三串都是真的"这句话不是替自己解释，是可验证的。
 
 ## 怎么选
 
 | 你要的 | 钉什么 | 代价 |
 | --- | --- | --- |
-| 哈希长期不变、回执能和几个月前的对上 | `v0.1.0` 的 `c64241e808f46b69632b0ffff2cd571fb69cdda5` | 拿不到引用登记、扫描闸门、跨仓核验这些 0.1.1 才有的能力 |
-| 当前能力（引用可核、未登记即报错、跨仓核验进 CI） | `v0.1.1` 的 `81b3bde31fdb15781e852ecc2059f32a52514976` | 你的回执 core 会与 0.1.0 的对不上，因为版本字段变了 |
+| 哈希长期不变、回执能和几个月前的对上 | `v0.1.0` 的 `c64241e808f46b69632b0ffff2cd571fb69cdda5` | 拿不到引用登记、扫描闸门、跨仓核验、锁与 pin 校验这些后续能力 |
+| 引用可核、跨仓核验进 CI，但锁的生成与 pin 校验还是旧的 | `v0.1.1` 的 `81b3bde31fdb15781e852ecc2059f32a52514976` | 没有 `init_lock`（这个版本的 `tools/` 里没有它，生成锁得借新版工具 + `--kit-root`），`--check-pin` 仍只判一半 |
+| 当前能力（`--check-pin` 判三条、`init_lock` 脏树拒写、`init_lock --kit-root`、pin 不许乱写） | `v0.1.2` 的 `855afbcd46993e4988282333dfa082a2193d6afb` | 你的回执 core 会与 0.1.0/0.1.1 的对不上，因为版本字段与规范目录都变了 |
 
 **钉 40 位 sha，不要只写标签名。** 标签会移动：`v0.1.0` 就因为 Windows 作业红过而重指过一次
 （`442598d` → `c64241e`），过程写在那次的 release 正文里。
@@ -80,23 +95,27 @@ CI 里的"标签指向校验"作业每次问一次远端——远端没有该标
 
 ## 这条主张本身也被机器核
 
-`citations.json` 里有一条 `kit-two-versions-differ-only-in-version`，
-两个产物是**同一个路径、两个提交**、两串哈希：
+`citations.json` 里有一条 `kit-versions-differ-only-in-version`，
+三个产物是**同一个路径、三个提交**、三串哈希：
 
 ```json
 {"kind": "receipt_core", "path": "kits/midi-musicxml/expected/minimal_ok.musicxml.receipt.json",
  "core_sha256": "a011040b…", "commit": "c64241e…"},
 {"kind": "receipt_core", "path": "kits/midi-musicxml/expected/minimal_ok.musicxml.receipt.json",
- "core_sha256": "dc718905…", "commit": "81b3bde…"}
+ "core_sha256": "dc718905…", "commit": "81b3bde…"},
+{"kind": "receipt_core", "path": "kits/midi-musicxml/expected/minimal_ok.musicxml.receipt.json",
+ "core_sha256": "224e2765…", "commit": "855afbc…"}
 ```
 
-`tools/verify_citations.py` 会分别到这两个提交里取字节重算。任一侧对不上，CI 的 `citations` 作业就红；
-哪天有人为了"让两处一致"把其中一个值改掉，也会红。
+`tools/verify_citations.py` 会分别到这三个提交里取字节重算。任一侧对不上，CI 的 `citations` 作业就红；
+哪天有人为了"让几处一致"把其中一个值改掉，也会红。
 
-在这个文件里，0.1.0 的那串值是**故意留着**的：它的主题就是"两个版本差在哪"。
-本仓的残留检查会抓"已作废的 core 还留在仓里"，这四处因此登记在
+在这个文件里，0.1.0 与 0.1.1 的串（现在都已退役）是**故意留着**的：它的主题就是"几个版本差在哪"。
+本仓的残留检查会抓"已作废的 core 还留在仓里"，这些位置因此登记在
 [`retired-allow.json`](../retired-allow.json) 并写清理由——豁免要留痕，不是让检查变绿。
-"哪些值在哪个版本作废"由 [`retired.json`](../retired.json) 登记，从发布标签算出。
+"哪些值在哪个版本作废"由 [`retired.json`](../retired.json) 登记，从发布标签算出（当前 3 个标签、26 条退役）。
+每加一个版本，这个文件里的"旧串+新串"就多一列：**别为了整齐把旧值删掉**——删了它，"版本差在哪"
+这句话就没人能复算了。
 
 为了让"一条引用里的产物可以来自不同提交"成立，校验收了产物级 `commit` 字段（覆盖条目级
 `cited_commit`）；两者都不写则直接判 `FAIL`——无从核对的事不许默默跳过。

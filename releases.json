@@ -25,6 +25,19 @@
         "docs/VERSION-PINNING.md"
       ],
       "why": "把 0.1.0 之后三轮（引用登记、扫描闸门、跨仓核验）固化成可钉住的版本；13 份期望回执 core 全变"
+    },
+    {
+      "tag": "v0.1.2",
+      "commit": "855afbcd46993e4988282333dfa082a2193d6afb",
+      "annotated": true,
+      "tag_object": "6782a5172170831ded3a335e7860c07f6175d916",
+      "named_in": [
+        "README.md",
+        "docs/INTEGRATE.md",
+        "docs/VERSION-PINNING.md",
+        "examples/consumer-template/README.md"
+      ],
+      "why": "把 0.1.1 之后三轮收紧（--check-pin 判三条 / init_lock 脏树拒写 / init_lock --kit-root 与 pin 校验）固化成可钉住的版本；17 份期望回执 core 全变；同时把另一条工作线的 deed-quota kit 一起发布出去"
     }
   ]
 }

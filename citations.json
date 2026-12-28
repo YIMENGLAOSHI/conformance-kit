@@ -53,18 +53,18 @@
     },
     {
       "id": "integrate-example-hash-is-real",
-      "what": "接入说明（docs/INTEGRATE.md）里给的那串示例 core_sha256，必须是 pinned 提交里真实算得出来的值",
+      "what": "接入说明（docs/INTEGRATE.md）里给的那串示例 core_sha256，必须是 pinned 提交里真实算得出来的值（示例值每发一版就变一次，所以这条断言也得跟着钉版走）",
       "consumer_repo": "YIMENGLAOSHI/conformance-kit",
       "consumer_file": "docs/INTEGRATE.md",
-      "consumer_must_contain": "dc71890590f975b3af4a2a270fd01d808f3a396386aeaf93d98cd5b8b46369a3",
+      "consumer_must_contain": "224e27656078efab4e67b2b42bba8620524731dc1c41d37d897f53bff1d15482",
       "cited_repo": "YIMENGLAOSHI/conformance-kit",
-      "cited_commit": "7da3774971168cf29f535f234bd4a2c9f9440b8f",
+      "cited_commit": "855afbcd46993e4988282333dfa082a2193d6afb",
       "artifacts": [
         {
           "kind": "receipt_core",
           "path": "kits/midi-musicxml/expected/minimal_ok.musicxml.receipt.json",
-          "core_sha256": "dc71890590f975b3af4a2a270fd01d808f3a396386aeaf93d98cd5b8b46369a3",
-          "why": "v0.1.1 起 engine.version=0.1.1，示例值随之变化；v0.1.0 上的 a011040b… 仍然成立，只是指另一个版本"
+          "core_sha256": "224e27656078efab4e67b2b42bba8620524731dc1c41d37d897f53bff1d15482",
+          "why": "v0.1.2 起 engine.version=0.1.2，且 standards/catalog.yaml 多了 attribution 域（归属域并入），示例值随之再变；0.1.1 的 dc71890590f975b3… 与 0.1.0 的 a011040b448c0a11… 仍各自成立，只是指别的版本"
         }
       ]
     },
@@ -270,11 +270,11 @@
       ]
     },
     {
-      "id": "kit-two-versions-differ-only-in-version",
-      "what": "docs/VERSION-PINNING.md 主张：同一份 MIDI 样例在 v0.1.0 与 v0.1.1 上的 core 不同，差异只因为版本字段被算进哈希——两串哈希都必须各自在对应提交里算得出来",
+      "id": "kit-versions-differ-only-in-version",
+      "what": "docs/VERSION-PINNING.md 主张：同一份 MIDI 样例在 v0.1.0 / v0.1.1 / v0.1.2 上的 core 各不相同，相邻两版的差异只来自被算进哈希的输入（版本字段；0.1.2 还多了规范目录里的 attribution 域）——每个值都必须各自在对应提交里算得出来",
       "consumer_repo": "YIMENGLAOSHI/conformance-kit",
       "consumer_file": "docs/VERSION-PINNING.md",
-      "consumer_must_contain": "dc71890590f975b3af4a2a270fd01d808f3a396386aeaf93d98cd5b8b46369a3",
+      "consumer_must_contain": "224e27656078efab4e67b2b42bba8620524731dc1c41d37d897f53bff1d15482",
       "cited_repo": "YIMENGLAOSHI/conformance-kit",
       "artifacts": [
         {
@@ -290,6 +290,13 @@
           "core_sha256": "dc71890590f975b3af4a2a270fd01d808f3a396386aeaf93d98cd5b8b46369a3",
           "commit": "81b3bde31fdb15781e852ecc2059f32a52514976",
           "why": "v0.1.1 上的真值；同一路径、同一份字节之外的唯一区别是版本字段"
+        },
+        {
+          "kind": "receipt_core",
+          "path": "kits/midi-musicxml/expected/minimal_ok.musicxml.receipt.json",
+          "core_sha256": "224e27656078efab4e67b2b42bba8620524731dc1c41d37d897f53bff1d15482",
+          "commit": "855afbcd46993e4988282333dfa082a2193d6afb",
+          "why": "v0.1.2 上的真值；与 0.1.1 相比多差一个 core.catalog.sha256（attribution 域进了 standards/catalog.yaml）"
         }
       ]
     }

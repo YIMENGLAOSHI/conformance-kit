@@ -2,22 +2,22 @@
   "schema": "conformance-kit/lock/1",
   "pin": {
     "repo": "YIMENGLAOSHI/conformance-kit",
-    "commit": "1e6dcaeb6bc4421c67f368f467144ea222b7ade3",
-    "version": "0.1.1"
+    "commit": "855afbcd46993e4988282333dfa082a2193d6afb",
+    "version": "0.1.2"
   },
   "entries": [
     {
       "kit": "midi-musicxml",
       "input": "kits/midi-musicxml/samples/minimal_ok.musicxml",
       "receipt": "kits/midi-musicxml/expected/minimal_ok.musicxml.receipt.json",
-      "core_sha256": "f1365335ad611f76c18861f8008d2d9576b0ebc678f6465c26bb71064a4fd165",
+      "core_sha256": "224e27656078efab4e67b2b42bba8620524731dc1c41d37d897f53bff1d15482",
       "note": "最轻的域，先拿它试通链路"
     },
     {
       "kit": "gxp-data-integrity",
       "input": "kits/gxp-data-integrity/samples/card_ok.json",
       "receipt": "kits/gxp-data-integrity/expected/card_ok.json.receipt.json",
-      "core_sha256": "62926d8ba4651584489a8122aec70ad785b6508defbbbe8d45d4718a8a9d9480",
+      "core_sha256": "cbefb4e38d6444156e56cb0f0e546c678124d54b692d98f7d5d5ec34ee5ef8f0",
       "note": "换成一个必然 PASS 的输入，用来证明链路通；真实项目请换成你自己的卡面"
     }
   ]

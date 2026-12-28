@@ -26,7 +26,7 @@ kit 的 4 份）。要哈希长期不变就继续钉 `v0.1.0` 的 `c64241e` 或 
   `python deps/conformance-kit/tools/init_lock.py` → `[Errno 2] No such file or directory`。
   查下去是两个发布版本里都没有这个脚本：`v0.1.0` 的 `tools/` 只有 3 个（`build_tables` /
   `extract_ifc_schema` / `verify_samples`），`v0.1.1` 有 4 个（多一个 `verify_citations`）——
-  生成锁、核锁、查旧值这几件工具全在 `v0.1.1` 之后才加。这与第二十三轮 `v0.1.0` 里没有
+  生成锁、核锁、查旧值这几件工具全在 `v0.1.1` 之后才加（`v0.1.2` 起才有）。这与第二十三轮 `v0.1.0` 里没有
   `verify_lock.py` 是同一件事的另一半：那时只修了"核"的一侧（工具取 main），"生成"的一侧留着洞。
   现在 `--kit-root <检出>` 决定**用哪份代码算 core**，工具可以取 main，pin 自动等于那份检出的
   HEAD 与版本；`conformance` 的导入改成懒导入（模块级导入会把本仓的包塞进 `sys.modules`，

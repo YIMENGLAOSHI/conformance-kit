@@ -5,12 +5,22 @@
     {
       "path": "citations.json",
       "core_sha256": "a011040b448c0a1193114e07245e6f7c2299c82ac091f669ef0423e99df4c6cf",
-      "why": "`kit-two-versions-differ-only-in-version` 这条断言要同时给出 0.1.0 与 0.1.1 的值才能证明'只差 version 字段'；删掉旧值这条断言就不成立了"
+      "why": "`kit-versions-differ-only-in-version` 这条断言要同时给出 0.1.0、0.1.1、0.1.2 三个值才能证明'几版之间差在哪'；删掉旧值这条断言就不成立了"
     },
     {
       "path": "docs/VERSION-PINNING.md",
       "core_sha256": "a011040b448c0a1193114e07245e6f7c2299c82ac091f669ef0423e99df4c6cf",
-      "why": "该文件的主题就是'两个版本差在哪'，对照表与 0.1.0 的示例命令都必须写 0.1.0 的值；正文已标明这是旧版"
+      "why": "该文件的主题就是'几个版本差在哪'，对照表与 0.1.0 的示例命令都必须写 0.1.0 的值；正文已标明这是旧版"
+    },
+    {
+      "path": "citations.json",
+      "core_sha256": "dc71890590f975b3af4a2a270fd01d808f3a396386aeaf93d98cd5b8b46369a3",
+      "why": "`kit-versions-differ-only-in-version` 的第二个产物：0.1.1 那个提交上的真值，删了它三版对照就只剩两版"
+    },
+    {
+      "path": "docs/VERSION-PINNING.md",
+      "core_sha256": "dc71890590f975b3af4a2a270fd01d808f3a396386aeaf93d98cd5b8b46369a3",
+      "why": "对照表的 0.1.1 列与'0.1.1 复算命令'两处：这份文件就是要把每版的值摆出来对照，0.1.1 的值是证据不是漏改；正文已说明它自 0.1.2 起退役"
     }
   ]
 }
