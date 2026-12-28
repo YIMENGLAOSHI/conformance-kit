@@ -1,10 +1,3 @@
-## [Unreleased] — deed-quota kit（归属域，自布规范）
-
-### Added
-
-- `conformance/kits/deed_quota.py` + `kits/deed-quota/`：宣告卡片三条款（DQ-GROUND-FIELD / DQ-GROUND-LOSSLESS / DQ-R4-PROHIBITION）与四张合成判例；规范来源 evidence-schema docs/41（自布，proposal 在册）。
-- `standards/catalog.yaml` 新增域 `attribution`（含人工条款 DQ-THRESHOLD-GOV）；prereg §4.4 预注册判定表；STANDARDS-MAP §3.5。
-
 # CHANGELOG
 
 本文件记录**本仓库**的变更；标准版本与来源的变更记录在 [`standards/CHANGELOG.md`](standards/CHANGELOG.md)。
@@ -19,7 +12,13 @@ kit 的 4 份）。要哈希长期不变就继续钉 `v0.1.0` 的 `c64241e` 或 
 
 本版还**包含了 `deed-quota` kit（归属域）**：它由另一条工作线并入 main，`KIT_VERSION`
 仍写 `0.1.0`（那是它自己的版本，我没有替那条线动它）。打 `v0.1.2` 等于把它一起发布出去了，
-这一点在 release 正文里也写明。
+这一点在 release 正文里也写明。它带来的是：
+
+- **`deed-quota` kit（归属域，自布规范）**：`conformance/kits/deed_quota.py` + `kits/deed-quota/`，
+  宣告卡片三条款（DQ-GROUND-FIELD / DQ-GROUND-LOSSLESS / DQ-R4-PROHIBITION）与四张合成判例；
+  规范来源 evidence-schema docs/41（自布，proposal 在册）。
+- `standards/catalog.yaml` 新增域 `attribution`（含人工条款 DQ-THRESHOLD-GOV）；prereg §4.4
+  预注册判定表；STANDARDS-MAP §3.5。
 
 - **`init_lock` 加了 `--kit-root`：因为"用你钉的那份检出自己的 `init_lock`"对任何发布版本都跑不起来。**
   端到端把消费方模板真跑一遍（不是读文档，是真命令），第一步就死在
