@@ -299,6 +299,31 @@
           "why": "v0.1.2 上的真值；与 0.1.1 相比多差一个 core.catalog.sha256（attribution 域进了 standards/catalog.yaml）"
         }
       ]
+    },
+    {
+      "id": "catalog-byte-hash-per-version",
+      "what": "docs/VERSION-PINNING.md 主张：规范目录 `standards/catalog.yaml` 本身是被哈希的输入之一，0.1.0 与 0.1.1 上逐字节相同、0.1.2 上因为加了 `attribution` 域而变——两串都必须各自在对应提交里取字节算得出来",
+      "consumer_repo": "YIMENGLAOSHI/conformance-kit",
+      "consumer_file": "docs/VERSION-PINNING.md",
+      "consumer_must_contain": "e1777d52b3d7dbc7d488dce5b982b4349b91018d37f5c99f38d5fbed0747e712",
+      "cited_repo": "YIMENGLAOSHI/conformance-kit",
+      "cited_commit": "855afbcd46993e4988282333dfa082a2193d6afb",
+      "artifacts": [
+        {
+          "kind": "file",
+          "path": "standards/catalog.yaml",
+          "sha256": "8fa4a87dbe50573e3d2c0fa07aa78f6cacc8eda11afc479867cce5e3b62227e7",
+          "commit": "c64241e808f46b69632b0ffff2cd571fb69cdda5",
+          "why": "0.1.0 与 0.1.1 的目录字节相同（59215 B），所以那两版的 core.catalog.sha256 也相同"
+        },
+        {
+          "kind": "file",
+          "path": "standards/catalog.yaml",
+          "sha256": "e1777d52b3d7dbc7d488dce5b982b4349b91018d37f5c99f38d5fbed0747e712",
+          "commit": "855afbcd46993e4988282333dfa082a2193d6afb",
+          "why": "0.1.2 把 attribution 域并进目录（62290 B）；回执里的 core.catalog.sha256 就是这串"
+        }
+      ]
     }
   ],
   "external": [
