@@ -216,8 +216,12 @@ conformance-kit/
 - 新增条款必须同时给出 `source_url`、`retrieved`；标 `verified` 必须给 `quote`（测试强制）。
 - 跨仓引用分两道：`ci.yml` 的 `citations` 作业管**本仓文档里那些哈希有没有登记**（`--scan --strict-scan`），
   它只 checkout 自己，所以别的仓那些条目在那里只能是 `NOT_VERIFIED`；
-  `cross-repo.yml` 每周一把 `drug-line`、`TOE-SYLVA` 拉下来，用 `--check --strict` 真核一遍。
-  那个工作流红了不代表引用写错，而是"这次核不动"——兄弟仓拉不下来，或钉的提交在对方仓里没了。
+  `cross-repo.yml` 设了每周一 03:17 UTC 的 cron，把 `drug-line`、`TOE-SYLVA` 拉下来，用 `--check --strict`
+  真核一遍。那个工作流红了不代表引用写错，而是"这次核不动"——兄弟仓拉不下来，或钉的提交在对方仓里没了。
+  **但这条 cron 至今没有产出过一次 `schedule` 运行**（截至 2026-12-28，该工作流 4 次运行全是手动触发，
+  包括本该在当天 03:17 UTC 触发的那一次）。这不是小事：`ci.yml` 只 checkout 自己，别的仓那几条在那里
+  恒为 `NOT_VERIFIED`，`drug-line` 锁的 `--rerun` 也只在 `cross-repo.yml` 里有——cron 不跑，
+  这几件事就只在有人手动触发时才成立。判断标准与手动命令写在那个工作流的头注释里。
 
 ## 许可证
 

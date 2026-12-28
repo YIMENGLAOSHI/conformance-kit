@@ -163,9 +163,14 @@ core 来自 A、pin 写 B 的锁是假话，下游 `--check-pin` 会红，但红
 
 真实消费方是 `drug-line`：它的仓根有一份 `conformance.lock.json`（钉 `c64241e` / v0.1.0）。
 **它自己不核这份锁**——消费方仓的 CI 只 checkout 自己，拿不到核验器；核它的是本仓
-`.github/workflows/cross-repo.yml`：每周一把 `drug-line` 拉下来，按锁里钉的提交建一个 worktree，
+`.github/workflows/cross-repo.yml`：设了每周一 03:17 UTC 的 cron，把 `drug-line` 拉下来，按锁里钉的提交建一个 worktree，
 用那份代码重跑三个输入，并核"跑的确实是钉的提交"。这就是"枢纽"的具体含义：
-不是发一份规范，而是**每周替消费方验一遍他说的话**。
+不是发一份规范，而是**替消费方验一遍他说的话**——理想节奏是每周一次。
+
+先说清一件事：这条 cron **至今没有产出过一次 `schedule` 运行**（截至 2026-12-28，4 次运行全是手动触发）。
+`ci.yml` 里那道跨仓作业只 checkout 自己，别的仓那几条恒为 `NOT_VERIFIED`，`drug-line` 锁的 `--rerun`
+也只在这里跑——也就是说，cron 不跑，这些核验就只在有人手动触发时才成立。需要时手动触发，
+判断标准与手动命令写在那个工作流的头注释里。
 
 升级 kit 时锁必须一起改，并且要在提交信息里说清"哪几行 core 变了、为什么"——
 版本参与哈希，换了版本必然换哈希，这不是需要遮掩的事。
@@ -254,9 +259,14 @@ python <kit>/tools/verify_stale.py --retired <kit>/retired.json --pin-version 0.
 
 ### 3.8 把自己的门禁装在自己仓里（别只靠枢纽的周更）
 
-上面每一条都要求有人**按时**去跑。核 `drug-line` 的那步在 kit 仓的 `cross-repo.yml` 里，每周一一次——
+上面每一条都要求有人**按时**去跑。核 `drug-line` 的那步在 kit 仓的 `cross-repo.yml` 里，设了每周一一次的 cron——
 也就是说：**drug-line 的锁还成不成立，取决于另一个仓有没有按时运行**。那个作业停了、被归档了、
 权限变了，drug-line 的锁就静默腐烂，而且没人会知道。
+
+这不是假设，是已经发生的事：那个 cron 自建立起一次都没触发过（4 次运行全是手动）。
+眼下没造成假绿——本仓 `ci.yml` 只 checkout 自己，别的仓那几条在那里报 `NOT_VERIFIED` 而不是假装通过；
+但"报不出结论"和"没人去看"是一回事：这段时间里 `drug-line` 的锁成不成立，实际上没有人核过。
+所以下面这段不是"最佳实践建议"，是补洞。
 
 所以消费方得能在自己仓里自证。`examples/consumer-template/conformance.yml` 就是这段 YAML，三步：
 
