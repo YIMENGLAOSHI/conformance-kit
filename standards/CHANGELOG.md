@@ -9,6 +9,29 @@
 - 条款降级（例如发现原文与引用不符）必须立即改目录并重跑生成器；
 - 不确定的一律写「待核」，不猜版本号与条款号。
 
+## 2026-12-28 — attribution 域并入：字节变了，`catalog_version` 没升
+
+| 项 | v0.1.0 / v0.1.1 | v0.1.2 起（当前） |
+|---|---|---|
+| `standards/catalog.yaml` 字节 | 59215 | 62290 |
+| sha256（前 12 位） | `8fa4a87dbe50` | `e1777d52b3d7` |
+| 域 | bim / pharma / music | 加 attribution |
+| 标准条数 | 12 | 13 |
+| `catalog_version` | `1.0.0` | `1.0.0`（未升） |
+| `updated` | 2026-12-15 | 2026-12-15（未改） |
+
+这一处**已知不一致**写下来，而不是装作没有：
+
+- 回执之间不会混：每份回执的目录身份是 `core.catalog.sha256`（逐字节），所以 0.1.1 与 0.1.2 的回执天然不同；
+- 但下游若拿 `catalog_version` 判「目录没变」，就会判错——同一个 `1.0.0` 对应过两份不同字节。
+
+没有当场改版本号的理由：`catalog_version` 写在每份回执的 `core` 里，动它会让 17 份期望回执的 core 全变，再连带模板锁的 core、`retired.json` 与 `reports/` 一串（等于再发一版 0.1.3）。这件事单独排期，不在这一轮夹带。
+
+下一次动目录的人必须遵守：
+
+1. 改 `standards/catalog.yaml` 必须同时升 `catalog_version`，并连带 `conformance.__version__` 与发版；
+2. 本文件最新一节必须写着当前字节的 sha256 与当前 `catalog_version`——`tests/test_catalog_version.py` 核这一条：改目录而不写本节即红。
+
 ## 2026-12-15 — 初始登记（catalog 1.0.0）
 
 | 标准 | 登记版本 | 状态 | 核验 | 备注 |
