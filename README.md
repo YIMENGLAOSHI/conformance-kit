@@ -113,17 +113,18 @@ git ls-remote https://github.com/YIMENGLAOSHI/conformance-kit 'refs/tags/v0.1.2^
 **硬规则**：只有 `verification = verified` 的条款允许产出 PASS/FAIL；未核条款的检查项只能输出观测值
 （`evidence.observed`），观测值不是判定。人工核查条款永远是 `NOT_VERIFIED(manual_review)`。
 
-## 当前覆盖（由 `reports/` 生成，勿手改）
+## 当前覆盖（数字取自 `reports/`，由 `tests/test_doc_counts.py` 逐行核对）
 
 | 域 | kit | 标准 | 机器条款（已核 / 未核） | 人工条款 | 机器检查项 | 样例 |
 |---|---|---|---|---|---|---|
 | BIM：IFC 与 ISO 19650 | `ifc-iso19650` | 6 | 13（11 / 2） | 8 | 13 | 4 |
 | 药品数据完整性 / GxP | `gxp-data-integrity` | 4 | 30（30 / 0） | 16 | 30 | 4 |
 | 音乐：MIDI 与 MusicXML | `midi-musicxml` | 2 | 16（12 / 4） | 3 | 16 | 5 |
-| 合计 | 3 | 12 | 59（53 / 6） | 27 | 59 | 13 |
+| 归属声明（自布规范） | `deed-quota` | 1 | 3（3 / 0） | 1 | 3 | 4 |
+| 合计 | 4 | 13 | 62（56 / 6） | 28 | 62 | 17 |
 
 未验证项见 [`reports/not_verified.json`](reports/not_verified.json)：17 条条款未核到原文
-（6 条机器条款 + 11 条人工条款）、27 条人工核查条款、样例上 232 条 `NOT_VERIFIED` 结果。
+（6 条机器条款 + 11 条人工条款）、28 条人工核查条款、样例上 236 条 `NOT_VERIFIED` 结果。
 明细表：[`reports/clause_coverage.md`](reports/clause_coverage.md)、[`reports/sample_results.md`](reports/sample_results.md)、
 [`reports/standards_index.md`](reports/standards_index.md)。
 
