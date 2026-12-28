@@ -8,7 +8,8 @@
 
 当前发布 **`v0.1.2`**（附注标签，`refs/tags/v0.1.2^{}` → `855afbcd46993e4988282333dfa082a2193d6afb`）：
 [release 说明](https://github.com/YIMENGLAOSHI/conformance-kit/releases/tag/v0.1.2) ｜ 变更 [`CHANGELOG.md`](CHANGELOG.md)。
-`core.engine.version` 参与哈希，所以 0.1.2 的 17 份期望回执 core 与 0.1.1、0.1.0 全都不同——**要哈希不变就继续钉 `v0.1.0` 的
+`core.engine.version` 参与哈希，所以 0.1.2 的 17 份期望回执里，13 份的 core 与 0.1.1、0.1.0 都不同
+（另外 4 份是 0.1.2 才加的归属域样例，旧版本里没有对应值，谈不上"不同"）——**要哈希不变就继续钉 `v0.1.0` 的
 `c64241e808f46b69632b0ffff2cd571fb69cdda5`**，三个版本都成立，只是指不同时刻的能力。
 两串哈希差在哪、两段复算命令：[`docs/VERSION-PINNING.md`](docs/VERSION-PINNING.md)（这条主张本身也进了引用登记）。
 标签现在也被守着：`releases.json` 登记"哪个 tag 该在哪"，CI 的"标签指向校验"作业问远端核一遍——

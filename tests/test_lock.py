@@ -213,6 +213,81 @@ def test_reexec_keeps_kit_root_argument(tool, monkeypatch, tmp_path):
     assert kit_root in captured["env"]["PYTHONPATH"]
 
 
+# ---- 模板锁的 pin 本身是不是"一个真发布过的版本" ----
+
+RELEASES = os.path.join(REPO_ROOT, "releases.json")
+
+
+def _published_commit(version):
+    """``v<version>`` 在 ``releases.json`` 里登记的提交；没这个标签就给 ``None``。"""
+    with open(RELEASES, encoding="utf-8") as fh:
+        doc = json.load(fh)
+    for rel in doc.get("releases", []):
+        if rel.get("tag") == "v" + version:
+            return rel.get("commit")
+    return None
+
+
+def _check_template_pin(lock_doc, published, version):
+    """模板锁的 pin 必须指向"当前版本对应的那个已发布提交"。返回错误列表。
+
+    为什么要单独核：本仓 CI 跑的是
+    ``verify_lock --lock <模板锁> --rerun``——它证明"这套代码能算出锁里的值"，
+    但**不碰 pin**（``--check-pin`` 在 CI 里用不了：检出在 HEAD，而 pin 指向某个发布提交，
+    两者本就不该相等）。于是模板的 ``pin.commit`` 从来没人核：手滑粘错一串、或者发新版
+    忘了重新生成锁，六道闸门都是绿的，直到下游拿着这串去 checkout 才炸，报的还是
+    "提交不存在／被 force-push 掉了"——方向指错了。
+
+    ``releases.json`` 已经把"标签 → 提交"登记成可核的断言（``verify_releases --check``
+    守着远端），所以这里不需要网络也不需要标签，比较两个字符串就够。
+    """
+    errors = []
+    pin = lock_doc.get("pin", {})
+    stated = pin.get("version")
+    if stated != version:
+        errors.append(
+            "模板锁钉的是 %s，而这份代码是 %s：模板要教人钉当前版本，钉旧版等于教人抄一个过期的例子"
+            % (stated, version)
+        )
+    if published is None:
+        errors.append("releases.json 里没有标签 v%s：模板钉了一个没发布过的版本" % stated)
+    elif pin.get("commit") != published:
+        errors.append(
+            "pin.commit=%s 与 releases.json 里 v%s 登记的 %s 不一致（粘错了，或者发版后忘了重新生成锁）"
+            % (pin.get("commit"), stated, published)
+        )
+    return errors
+
+
+def test_template_pin_is_a_published_commit(lock_doc):
+    """随模板发出去的锁，pin 必须等于当前版本在 releases.json 里的提交。"""
+    import conformance
+
+    errs = _check_template_pin(lock_doc, _published_commit(lock_doc["pin"]["version"]),
+                               conformance.__version__)
+    assert errs == [], "\n".join(errs)
+
+
+def test_template_pin_checker_catches_wrong_commit(lock_doc):
+    """负对照：pin 换成另一串（哪怕也是 40 位），检查器要报。"""
+    import conformance
+
+    doc = json.loads(json.dumps(lock_doc))
+    doc["pin"]["commit"] = "0" * 40
+    errs = _check_template_pin(doc, _published_commit(doc["pin"]["version"]), conformance.__version__)
+    assert any("不一致" in e for e in errs), errs
+
+
+def test_template_pin_checker_catches_unreleased_version(lock_doc):
+    """负对照：钉一个没有对应标签的版本号，要报"没发布过"。"""
+    import conformance
+
+    doc = json.loads(json.dumps(lock_doc))
+    doc["pin"]["version"] = "9.9.9"
+    errs = _check_template_pin(doc, _published_commit("9.9.9"), conformance.__version__)
+    assert any("没发布过" in e for e in errs), errs
+
+
 def test_check_pin_entry_is_counted_in_summary(tool, monkeypatch, tmp_path, capsys):
     """--check-pin 要计入总数与退出码，不能只打印一行了事。"""
     lock = tmp_path / "conformance.lock.json"

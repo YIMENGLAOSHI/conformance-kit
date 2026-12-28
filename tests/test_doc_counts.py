@@ -132,3 +132,59 @@ def test_version_pinning_retired_counts_match_retired_json():
     assert sentence in _read(os.path.join("docs", "VERSION-PINNING.md")), (
         "docs/VERSION-PINNING.md 里的标签/退役数已过期，应为：" + sentence
     )
+
+
+# ---- README 开头那句"17 份 core 都与旧版不同"：得拆成"共有 / 新版才有" ----
+
+
+def _current_samples():
+    """当前期望回执的 (kit, sample) 集合。"""
+    out = set()
+    for path in glob.glob(os.path.join(REPO_ROOT, "kits", "*", "expected", "*.receipt.json")):
+        kit = os.path.basename(os.path.dirname(os.path.dirname(path)))
+        out.add((kit, os.path.basename(path)[: -len(".receipt.json")]))
+    return out
+
+
+def _sample_split():
+    """(当前总数, 与旧版本共有的, 只有新版才有的)；``retired.json`` 里有旧值的就是共有的。"""
+    old = {(e["kit"], e["sample"]) for e in json.loads(_read("retired.json"))["entries"]}
+    current = _current_samples()
+    shared = current & old
+    return len(current), len(shared), sorted(current - old)
+
+
+def test_readme_version_note_splits_shared_and_new_samples():
+    """README 要写明"13 份共有（core 都不同）+ 4 份新版才有"，不能笼统写"17 份全都不同"。
+
+    这不是修辞问题：``retired.json`` 只登记**旧版本真存在过**的样例，不在其中的就是
+    新版本才加的——它们没有旧值可比。写成"17 份全都不同"会让读者以为能拿 17 个旧值逐个对照，
+    而其中 4 个根本不存在（实测：deed-quota 的四份都是 0.1.2 才加的）。
+    """
+    total, shared, new = _sample_split()
+    assert new, "如果已经没有新版独有的样例，这句说明就该改回去，而不是留着一段错话"
+    assert all(kit == "deed-quota" for kit, _s in new), new
+    readme = _read("README.md")
+
+    stated = "0.1.2 的 %d 份期望回执里，%d 份的 core 与 0.1.1、0.1.0 都不同" % (total, shared)
+    assert stated in readme, "README 开头那句数字与 retired.json 反算不一致，应为：" + stated
+
+    tail = "另外 %d 份是 0.1.2 才加的归属域样例" % len(new)
+    assert tail in readme, "README 要说明新版独有的 %d 份谈不上「不同」，应为：%s" % (len(new), tail)
+
+
+def test_readme_quickstart_quotes_the_lock_core():
+    """README「快速开始」里那个"期望 core_sha256"必须是模板锁里同一条的值。
+
+    锁里的值由 ``tests/test_lock.py`` 的重跑证明；README 那句是手抄的副本——抄错一位，
+    所有闸门都是绿的（``verify_citations --scan`` 只要求"这串值被登记过"，不要求
+    "它等于锁里那条"）。同一个道理在 ``docs/INTEGRATE.md`` 3.7 里已经踩过一次。
+    """
+    lock = json.loads(_read(os.path.join("examples", "consumer-template", "conformance.lock.json")))
+    entry = [e for e in lock["entries"] if e["kit"] == "midi-musicxml"][0]
+    core = entry["core_sha256"]
+    assert core in _read("README.md"), (
+        "README 快速开始里写的期望值与模板锁不一致（锁里 midi-musicxml/%s = %s）"
+        % (entry["input"], core)
+    )
+
