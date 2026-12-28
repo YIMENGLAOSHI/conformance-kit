@@ -211,3 +211,51 @@ def test_post_commit_still_visible(stale_tool, tmp_path, monkeypatch, capsys):
 def build_tool_main(repo):
     mod = _load_tool("build_retired")
     return mod.main(["--root", str(repo), "--quiet"])
+
+
+def _allow_doc(entries):
+    return json.dumps({"schema": "conformance-kit/retired-allow/1", "allow": entries},
+                      ensure_ascii=False, indent=2)
+
+
+def test_dangling_allow_fails_under_strict(stale_tool, released, monkeypatch, capsys):
+    """豁免表里"已经不再命中"的条目不是无事可做，是这张表已经和仓里脱钩了。
+
+    它在 `--strict` 下必须红——否则豁免就变成永久占位：旧值早改成新值了，条目还在，
+    谁也不会去删；而下一次真正的豁免就混在这堆死条目里，没人看得出。
+    """
+    monkeypatch.chdir(released)
+    assert build_tool_main(released) == 0
+    (released / "docs").mkdir(exist_ok=True)
+    (released / "docs" / "VERSIONS.md").write_text("v0.1.0: `%s`\n" % V1, encoding="utf-8")
+    _git(["add", "-A"], released)
+    (released / "retired-allow.json").write_text(_allow_doc([
+        {"path": "docs/VERSIONS.md", "core_sha256": V1, "why": "版本对照表"},
+        {"path": "docs/GONE.md", "core_sha256": V1, "why": "这个文件早就删了"},
+    ]), encoding="utf-8")
+
+    code = stale_tool.main(["--retired", "retired.json", "--pin-version", "0.1.1",
+                            "--allow", "retired-allow.json", "--root", str(released),
+                            "--strict"])
+    captured = capsys.readouterr()
+    assert code == 1, "失效豁免在 --strict 下必须红"
+    assert "失效豁免" in captured.err and "docs/GONE.md" in captured.err
+    assert "这个文件早就删了" in captured.err, "要把它自己写的理由带出来，方便判断该删还是该改"
+    assert "豁免了 1 处" in captured.out, "有用的那条仍要说清"
+
+
+def test_dead_allow_table_is_reported_even_when_nothing_is_suppressed(
+        stale_tool, released, monkeypatch, capsys):
+    """上一版只在"发生过豁免"时才提一句：整张表全死时反而一声不响。现在必须说话。"""
+    monkeypatch.chdir(released)
+    assert build_tool_main(released) == 0
+    (released / "retired-allow.json").write_text(_allow_doc([
+        {"path": "docs/GONE.md", "core_sha256": V1, "why": "全死了"},
+    ]), encoding="utf-8")
+
+    code = stale_tool.main(["--retired", "retired.json", "--pin-version", "0.1.1",
+                            "--allow", "retired-allow.json", "--root", str(released)])
+    captured = capsys.readouterr()
+    assert code == 0, "不加 --strict 时不改退出码，但话必须说"
+    assert "失效豁免" in captured.err
+    assert "已不再命中" in captured.out

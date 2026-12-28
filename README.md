@@ -64,8 +64,9 @@ python tools/build_tables.py --check
 # 退役 core 登记与发布标签是否一致（改了样例或标签却忘了重算，这里就红）
 python tools/build_retired.py --check
 
-# 仓里还有没有"已经作废的 core"（版本对照表那种故意留的，登记在 retired-allow.json）
-python tools/verify_stale.py --retired retired.json --pin-version 0.1.1 --allow retired-allow.json
+# 仓里还有没有"已经作废的 core"（版本对照表那种故意留的，登记在 retired-allow.json；
+# --strict 下豁免表里的死条目也会判红——它已经和仓里的现实脱钩了）
+python tools/verify_stale.py --retired retired.json --pin-version 0.1.1 --allow retired-allow.json --strict
 
 # 测试（需要 pytest；PyYAML 可选，缺失时交叉校验用例 skip 并记 NOT_VERIFIED）
 python -m pytest -q

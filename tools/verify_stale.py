@@ -29,13 +29,17 @@
 
 有些旧值是要**故意留在文档里**的（比如"两个版本差在哪"的对照表）。那种地方登记在
 `--allow` 表里，每条必须写理由；工具会打印"豁免了 N 处"，不让它悄悄变绿。
+登记了却**已不再命中**的条目（值改成新的了、文件删了）也会逐条打印——它是"这张表和仓里的
+现实脱钩了"的证据，不是无事可做；`--strict` 下让退出码变 1。否则豁免会慢慢变成永久占位：
+下一次真需要豁免的东西混在一堆死条目里，没人看得出哪条还算数。
 
 上一版锁默认从 git 历史取（这个文件最近一版 core 与当前不同的提交）。第一次生成锁时没有可比对象，
 此时报 `NOT_VERIFIED`（不是 PASS）："没得比"和"比过了没问题"是两件事。
 浅克隆（CI 默认 `fetch-depth: 1`）下同样报 `NOT_VERIFIED`——只看得到一条提交就不是"历史"，
 说"每一版都相同"会是假话。
 
-退出码：0 没有残留；1 有残留；2 用法或 I/O 错误；3 仅 ``--strict`` 且 `NOT_VERIFIED`。
+退出码：0 没有残留；1 有残留，或 ``--strict`` 下豁免表里有失效条目；2 用法或 I/O 错误；
+3 仅 ``--strict`` 且 `NOT_VERIFIED`。
 """
 
 from __future__ import annotations
@@ -270,7 +274,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--root", default=".", help="在哪个工作树里搜（默认当前目录）")
     parser.add_argument("--skip", action="append", default=[],
                         help="额外跳过的文件（相对路径，可重复）；锁文件本身总是跳过")
-    parser.add_argument("--strict", action="store_true", help="NOT_VERIFIED 时退出码为 3")
+    parser.add_argument("--strict", action="store_true",
+                        help="NOT_VERIFIED 时退出码为 3；豁免表里有已不再命中的条目时退出码为 1")
     parser.add_argument("--quiet", action="store_true", help="只打印汇总")
     args = parser.parse_args(argv)
 
@@ -363,14 +368,30 @@ def main(argv: Optional[List[str]] = None) -> int:
         print("  %s:%d  %s…%s" % (rel, lineno, value[:12], extra))
     if suppressed and not args.quiet:
         print("[stale] 豁免了 %d 处（按 %s；每条都该有理由）" % (suppressed, args.allow))
-        dangling = [k for k in allow if k not in used_allow]
-        if dangling:
+
+    # 失效条目：豁免表里写了、但已经没有任何命中。
+    # 它不是"没什么可做的"，而是"这张表已经和仓里的现实脱钩了"——
+    # 旧值被改成新值了（该删条目），或者值变了（条目指向了不存在的东西）。
+    # 上一版只在"发生过豁免"时才提一句提示、且退出码仍是 0：整张表死掉时反而一声不响。
+    dangling = [k for k in allow if k not in used_allow]
+    if dangling:
+        for rel, value in dangling:
+            why = (allow.get((rel, value)) or {}).get("why", "")
+            print("[stale] 失效豁免：%s 里登记的 %s… 已不再命中（理由：%s）"
+                  % (rel, value[:12], why or "未写"), file=sys.stderr)
+        if args.strict:
+            print("[stale] --strict：豁免表里有 %d 条失效条目，请删掉或改准；"
+                  "豁免是用来留痕的，不是用来一直占位的" % len(dangling), file=sys.stderr)
+        elif not args.quiet:
             print("[stale] 提示：豁免表里有 %d 条已不再命中，可以删掉" % len(dangling))
 
     print("[stale] retired=%d hits=%d" % (len(needles), len(kept)))
     if kept:
         print("        这些位置还写着升级前的值。要么改成当前值，要么改成'见锁文件'——"
               "别让读者照着旧值复算。", file=sys.stderr)
+        return 1
+    if dangling and args.strict:
+        # 放在汇总之后判：日志里要先看到数字，再看到为什么红
         return 1
     return 0
 
