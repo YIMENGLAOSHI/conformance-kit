@@ -116,6 +116,7 @@ def test_lock_schema_is_declared(lock_doc):
 def test_check_pin_rejects_running_another_commit(tool, monkeypatch):
     """--rerun 只证明"这套代码能算出锁里的值"；跑错提交必须被单独抓出来。"""
     monkeypatch.setattr(tool, "_running_head", lambda: "b" * 40)
+    monkeypatch.setattr(tool, "_commit_exists", lambda commit, root=None: True)
     status, notes = tool.check_pin({"commit": "a" * 40})
     assert status == tool.FAIL
     assert any("不能说明跑的就是钉住的提交" in n for n in notes)
@@ -123,8 +124,65 @@ def test_check_pin_rejects_running_another_commit(tool, monkeypatch):
 
 def test_check_pin_passes_on_the_pinned_commit(tool, monkeypatch):
     monkeypatch.setattr(tool, "_running_head", lambda: "a" * 40)
+    monkeypatch.setattr(tool, "_commit_exists", lambda commit, root=None: True)
     status, notes = tool.check_pin({"commit": "a" * 40})
     assert status == tool.PASS, notes
+
+
+def test_check_pin_rejects_short_sha(tool, monkeypatch):
+    """短 sha 比字符串会得到"两个一样的串不相等"——那种话没人能照着排查。"""
+    monkeypatch.setattr(tool, "_running_head", lambda: "a" * 40)
+    monkeypatch.setattr(tool, "_commit_exists", lambda commit, root=None: True)
+    status, notes = tool.check_pin({"commit": "a" * 12})
+    assert status == tool.FAIL
+    assert any("40 位完整 sha" in n for n in notes), notes
+    assert any("标签会被移动" in n for n in notes), notes
+
+
+def test_check_pin_rejects_tag_name(tool, monkeypatch):
+    monkeypatch.setattr(tool, "_running_head", lambda: "a" * 40)
+    monkeypatch.setattr(tool, "_commit_exists", lambda commit, root=None: True)
+    status, notes = tool.check_pin({"commit": "v0.1.1", "version": "0.1.1"})
+    assert status == tool.FAIL
+    assert any("40 位完整 sha" in n for n in notes), notes
+
+
+def test_check_pin_rejects_commit_that_no_longer_exists(tool, monkeypatch):
+    """force-push 掉之后，"钉版"就是一句空话——要说的正是这个，而不是"你 clone 错了"。"""
+    monkeypatch.setattr(tool, "_running_head", lambda: "a" * 40)
+    monkeypatch.setattr(tool, "_commit_exists", lambda commit, root=None: False)
+    status, notes = tool.check_pin({"commit": "c" * 40})
+    assert status == tool.FAIL
+    assert any("不存在" in n for n in notes), notes
+    assert any("force-push" in n for n in notes), notes
+
+
+def test_check_pin_rejects_version_that_contradicts_pinned_code(tool, monkeypatch):
+    """锁里自称的版本也是断言：它进 core 哈希，对不上就是锁写错了（曾经只是一句提示）。"""
+    import conformance
+
+    monkeypatch.setattr(tool, "_running_head", lambda: "a" * 40)
+    monkeypatch.setattr(tool, "_commit_exists", lambda commit, root=None: True)
+    status, notes = tool.check_pin({"commit": "a" * 40, "version": "9.9.9"})
+    assert status == tool.FAIL
+    assert any("锁里写 version=9.9.9" in n for n in notes), notes
+    assert any(conformance.__version__ in n for n in notes), notes
+
+
+def test_version_mismatch_without_check_pin_is_only_a_hint(tool, monkeypatch, tmp_path, capsys):
+    """没加 --check-pin 时工具并没被要求判 pin：那时只提示、不改退出码。"""
+    lock = tmp_path / "conformance.lock.json"
+    lock.write_text(
+        json.dumps({
+            "schema": "conformance-kit/lock/1",
+            "pin": {"repo": "x/y", "commit": "a" * 40, "version": "9.9.9"},
+            "entries": [],
+        }),
+        encoding="utf-8",
+    )
+    code = tool.main(["--lock", str(lock), "--quiet"])
+    assert code == 0
+    assert "锁里是 9.9.9" in capsys.readouterr().out
 
 
 def test_check_pin_without_git_is_not_verified(tool, monkeypatch):

@@ -18,6 +18,9 @@
 
 加 ``--check-pin`` 核第三件事：**跑的是不是钉的那个提交**。``--rerun`` 只能证明"这套代码能算出
 锁里的值"；如果 CI 里 clone 的提交和锁里写的不一样、而两者行为恰好一致，``--rerun`` 仍会绿。
+这一步判三条，因为它们是三种不同的错：`pin.commit` 必须是 40 位完整 sha（短 sha 与标签钉不住
+东西）、那个提交必须**还在**（force-push 之后"钉版"就是一句空话）、锁里自称的 `version` 必须
+等于钉住那份代码的版本（版本号进 core 哈希，对不上就是锁写错了）。
 消费方 CI 应当同时给 ``--rerun`` 与 ``--check-pin``；在 kit 仓内自验模板时不要加 ``--check-pin``
 （HEAD 已经往前走，模板钉的是历史提交）。
 
@@ -36,6 +39,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -198,24 +202,72 @@ def _running_head(root: Optional[str] = None) -> Optional[str]:
     return proc.stdout.decode("utf-8", "replace").strip() or None
 
 
+def _commit_exists(commit: str, root: Optional[str] = None) -> bool:
+    """钉住的那个提交，在这份检出里还在不在。
+
+    force-push、删分支、写错一位都会让"钉版"变成一句空话；这时如果只比字符串，
+    报出来的会是"当前检出 A，锁里钉 B"——读起来像"你 clone 错了"，真相是"那个提交没了"。
+    """
+    try:
+        proc = subprocess.run(
+            ["git", "-C", root or KIT_ROOT, "cat-file", "-e", commit + "^{commit}"],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return proc.returncode == 0
+
+
+PIN_SHA = re.compile(r"^[0-9a-f]{40}$")
+
+
 def check_pin(pin: Dict[str, Any]) -> Tuple[str, List[str]]:
     """钉的是哪个提交，跑的就必须是哪个提交。
 
     ``--rerun`` 只证明"这套代码能算出锁里的值"；如果 CI 里 clone 的提交和锁里写的不一样，
     但两者行为恰好一致，``--rerun`` 仍会绿——那这条门禁就漏了"跑错版本"这一种。
+
+    ``--check-pin`` 判三件事，都要判，因为它们是三种不同的错：
+    1. 锁里写的**是**一个提交（40 位完整 sha）——短 sha 比字符串会得到"两个一样的串不相等"
+       这种自相矛盾的话，标签还会被移动，等于没钉；
+    2. 这个提交**还在**（force-push 掉之后"钉版"就是空话）；
+    3. 当前跑的**就是**它，且锁里自称的版本对得上钉住的代码。
     """
-    want = (pin or {}).get("commit", "")
+    want = str((pin or {}).get("commit", ""))
     if not want:
         return FAIL, ["锁里没有 pin.commit"]
+    if not PIN_SHA.match(want):
+        return FAIL, [
+            "pin.commit 必须是 40 位完整 sha，现在是 %r（%d 个字符）" % (want, len(want)),
+            "短 sha 与标签名都钉不住东西：标签会被移动，短 sha 没法证明'就是它'",
+        ]
+
     running = _running_head()
     if running is None:
         return NOT_VERIFIED, ["取不到当前 kit 的提交（非 git 检出），无法证明跑的是钉的那个版本"]
+    if not _commit_exists(want):
+        return FAIL, [
+            "锁里钉的提交 %s 在这份 kit 检出里不存在" % want[:12],
+            "要么 sha 写错了，要么那个提交已经被 force-push/删除；"
+            "浅克隆也可能是没 fetch 到——先把钉住的提交取下来再核",
+        ]
     if running != want:
         return FAIL, [
             "当前 kit 检出 %s，锁里钉 %s" % (running[:12], want[:12]),
             "core 一致只能说明行为一致，不能说明跑的就是钉住的提交",
         ]
-    return PASS, ["kit 检出 %s（与锁一致）" % running[:12]]
+
+    notes = ["kit 检出 %s（与锁一致）" % running[:12]]
+    declared = (pin or {}).get("version")
+    if declared:
+        import conformance as pkg  # --kit-root 生效后导入的就是钉住那份代码
+
+        if pkg.__version__ != declared:
+            return FAIL, notes + [
+                "锁里写 version=%s，钉住的这份代码是 %s" % (declared, pkg.__version__),
+                "版本号是锁自己写下的断言（它也进 core 哈希）：对不上就是锁写错了，不是代码错了",
+            ]
+    return PASS, notes
 
 
 def _reexec_with_kit_root(kit_root: str, argv: List[str]) -> int:
@@ -286,9 +338,10 @@ def main(argv: Optional[List[str]] = None) -> int:
         print("[pin] %s @ %s（%s）" % (
             pin.get("repo", "?"), str(pin.get("commit", ""))[:12], pin.get("version", "?")))
 
-    # 运行时版本与锁里的版本不一致时给出提示：这不是错，但哈希一定会不同。
+    # 加了 --check-pin 时，版本不一致是**失败**（由 check_pin 判），别再重复打一条提示；
+    # 没加时只提示：那时工具并没有被要求判 pin 这件事。
     hint = ""
-    if pin.get("version"):
+    if pin.get("version") and not args.check_pin:
         import conformance as pkg
 
         if pkg.__version__ != pin["version"]:

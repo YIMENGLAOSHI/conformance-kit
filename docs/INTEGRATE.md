@@ -132,6 +132,8 @@ PYTHONPATH=deps/conformance-kit python deps/conformance-kit/tools/init_lock.py \
 - **`--check-pin`**：核"跑着的这套代码，提交号就是锁里那个"。`--rerun` 只证明"这套代码能算出
   锁里的值"；CI 里若检错了提交而两者行为一样，`--rerun` 仍会绿。消费方 CI 应当两个都开。
   在 kit 仓内自验模板时**不要**开（HEAD 已经往前走，模板钉的是历史提交）。
+  它判三条：`pin.commit` 必须是 40 位完整 sha；那个提交必须还在检出里（force-push 之后钉版
+  就是空话）；锁里的 `version` 必须等于钉住那份代码的版本（版本参与 core 哈希）。
 - **`--kit-root <检出>`**：用哪份 kit 代码重跑。默认是本文件所在仓。需要"用人家钉的那个提交去
   重算"时用它——本仓的周更作业就是这样替消费方核锁的（见下）。
 
