@@ -18,6 +18,10 @@
 - **幂等**：算出来的值与锁完全一致时不重写文件（避免无意义的 mtime/空格变动）。
 - **已提交的回执不被重写**：消费方的回执通常在库里，而回执的 ``generated_at`` 每次都不同。
   core 相同就保留原字节；core 变了才写新的——所以"跑一下看看"不会弄脏工作树。
+- **工作树脏就不生成**：``conformance/``、``kits/``、``tools/`` 下有未提交改动时直接拒绝（退出码 2）。
+  因为 ``pin.commit`` 的语义是"这串哈希是从这个提交算出来的"；脏的时候 core 来自"HEAD + 改动"，
+  锁却会把 pin 写成 HEAD——之后干净检出上 ``--rerun`` 必然对不上，还会显示成"输入变了"。
+  改文档/测试不算（不影响哈希），所以不拦。
 - **被拒绝时工作树一个字节都不动**：所有计算先落在临时目录，只有决定要写了才落盘。
 
 ``pin`` 默认取当前 kit 检出：``git rev-parse HEAD`` 与 ``conformance.__version__``；
@@ -101,6 +105,44 @@ def _detect_pin() -> Tuple[str, str]:
     except (OSError, subprocess.SubprocessError):
         sha = ""
     return sha, pkg.__version__
+
+
+#: 决定 core 的那几个目录。改这些之外的（README、CHANGELOG、tests）不影响哈希。
+CODE_DIRS = ("conformance", "kits", "tools")
+
+
+def _dirty_code_paths(root: Optional[str] = None) -> List[str]:
+    """工作树里**未提交的、会改 core 的**改动。
+
+    为什么这不是洁癖：``pin.commit`` 的语义是"这串哈希是从这个提交算出来的"。工作树脏的时候，
+    算出来的 core 来自"HEAD + 你的改动"，锁却会把 pin 写成 HEAD。之后任何人在干净检出上
+    ``--rerun`` 都会对不上，而报出来的是"输入或 kit 版本变了"——**方向指错了**，查的人会去翻输入，
+    翻很久才发现是生成锁那天没提交。
+
+    只算 ``conformance/``、``kits/``、``tools/``：改文档不会改哈希，为这个拦人是噪音。
+    未跟踪文件也算——新加的 ``kits/xxx/check.py`` 一样会进 core。
+    """
+    try:
+        proc = subprocess.run(
+            ["git", "-C", root or REPO_ROOT, "status", "--porcelain", "--untracked-files=all"],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return []  # 不是 git 检出：这时 pin 本来就取不到，上面会先报错
+    if proc.returncode != 0:
+        return []
+    paths = []
+    for line in proc.stdout.decode("utf-8", "replace").splitlines():
+        if not line.strip():
+            continue
+        # 重命名是 "R  old -> new"，两侧都算
+        for path in line[3:].strip().split(" -> "):
+            path = path.strip().strip('"')
+            if "__pycache__" in path or path.endswith(".pyc"):
+                continue
+            if path.split("/", 1)[0] in CODE_DIRS:
+                paths.append(path)
+    return paths
 
 
 def _run_one(kit: str, input_path: str, receipt_path: str, tmpdir: str) -> Tuple[str, int, str]:
@@ -189,6 +231,22 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 2
     if len(pin_commit) != 40:
         print("[init-lock] --pin-commit 必须是 40 位完整 sha，收到 %r" % pin_commit, file=sys.stderr)
+        return 2
+
+    dirty = _dirty_code_paths()
+    if dirty:
+        print("[init-lock] 拒绝生成锁：kit 工作树里有未提交的改动，且落在 %s/ 下："
+              % "/、".join(CODE_DIRS), file=sys.stderr)
+        for path in dirty[:10]:
+            print("      - %s" % path, file=sys.stderr)
+        if len(dirty) > 10:
+            print("      - …共 %d 处" % len(dirty), file=sys.stderr)
+        print("        这时算出的 core 来自「HEAD + 你的改动」，而锁会把 pin 写成 %s；"
+              % pin_commit[:12], file=sys.stderr)
+        print("        之后在干净检出上 --rerun 必然对不上，且会显示成'输入或 kit 版本变了'——"
+              "方向是错的。", file=sys.stderr)
+        print("        先提交，或 `git worktree add <目录> %s` 开一份干净检出再跑。" % pin_commit,
+              file=sys.stderr)
         return 2
 
     computed: List[Dict[str, Any]] = []

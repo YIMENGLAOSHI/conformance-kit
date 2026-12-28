@@ -127,6 +127,12 @@ PYTHONPATH=deps/conformance-kit python deps/conformance-kit/tools/init_lock.py \
 回执命名不合默认的 `{kit}-{stem}.json` 时用 `--receipt-pattern`（例如 `"{stem}.receipt.json"`），
 不必为了迁就工具去改历史文件名；已经提交在库里的回执，core 没变就一个字节都不动。
 
+**kit 检出是脏的就别生成锁。** `conformance/`、`kits/`、`tools/` 下有未提交改动时它直接拒绝：
+`pin.commit` 的语义是"这串哈希是从这个提交算出来的"，脏的时候 core 来自"HEAD + 你的改动"，
+锁却会把 pin 写成 HEAD。于是之后在干净检出上 `--rerun` 必然对不上，而报出来的是
+"输入或 kit 版本变了"——**方向指错了**，人会去翻输入，翻很久才发现是生成锁那天没提交。
+改 README/CHANGELOG 不算（不影响哈希），不拦。
+
 两条容易被忽略的核验项：
 
 - **`--check-pin`**：核"跑着的这套代码，提交号就是锁里那个"。`--rerun` 只证明"这套代码能算出

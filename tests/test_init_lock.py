@@ -26,8 +26,11 @@ def _load(name: str, filename: str):
 
 
 @pytest.fixture()
-def tool():
-    return _load("init_lock", "init_lock.py")
+def tool(monkeypatch):
+    module = _load("init_lock", "init_lock.py")
+    # 这些用例测的是"锁写成什么样"，不是"树干不干净"；脏树判定有自己的用例。
+    monkeypatch.setattr(module, "_dirty_code_paths", lambda root=None: [])
+    return module
 
 
 @pytest.fixture()
@@ -189,3 +192,56 @@ def test_refusal_keeps_receipts_untouched(tool, workspace):
         fh.write(b"\n<!-- changed -->\n")
     assert _init(tool, "midi-musicxml=data/music.xml") == 1
     assert open(receipt, "rb").read() == before, "拒绝写入时连回执都不能动"
+
+
+def test_dirty_code_tree_refuses_to_write_a_lock(tool, workspace, monkeypatch, capsys):
+    """从脏树生成的锁，pin 是假的：core 来自「HEAD + 改动」，锁却写 HEAD。
+
+    后果是之后在干净检出上 --rerun 对不上，而且报的是"输入或 kit 版本变了"——方向指错。
+    所以宁可不生成。
+    """
+    monkeypatch.setattr(tool, "_dirty_code_paths",
+                        lambda root=None: ["kits/midi-musicxml/check.py"])
+    code = _init(tool, "midi-musicxml=data/music.xml")
+    err = capsys.readouterr().err
+    assert code == 2, "脏树必须拒绝，不能生成一份 pin 是假的锁"
+    assert not os.path.exists("conformance.lock.json"), "被拒绝时不该留下任何东西"
+    assert "kits/midi-musicxml/check.py" in err, "要点名是哪几处改动"
+    assert "输入或 kit 版本变了" in err, "要说清之后会怎样错"
+
+
+def _git(args, cwd):
+    import subprocess
+
+    proc = subprocess.run(["git"] + args, cwd=str(cwd), stdout=subprocess.PIPE,
+                          stderr=subprocess.PIPE)
+    assert proc.returncode == 0, proc.stderr.decode("utf-8", "replace")
+
+
+def test_dirty_check_only_counts_code_dirs(tool, tmp_path):
+    """改 README 不拦（不影响哈希）；改 kits/ 下的检查器要拦；未跟踪的新文件也拦。
+
+    这里**不用** ``tool`` 那个打了桩的模块：桩是给"锁写成什么样"的用例用的，
+    拿它来验 ``_dirty_code_paths`` 等于自己验自己。
+    """
+    raw = _load("init_lock_raw", "init_lock.py")
+    _git(["init", "-q"], tmp_path)
+    _git(["config", "user.email", "t@example.com"], tmp_path)
+    _git(["config", "user.name", "t"], tmp_path)
+    (tmp_path / "kits" / "demo").mkdir(parents=True)
+    (tmp_path / "README.md").write_text("hi\n", encoding="utf-8")
+    (tmp_path / "kits" / "demo" / "check.py").write_text("# v1\n", encoding="utf-8")
+    _git(["add", "-A"], tmp_path)
+    _git(["commit", "-q", "-m", "init"], tmp_path)
+
+    assert raw._dirty_code_paths(str(tmp_path)) == [], "干净的树不该有东西"
+
+    (tmp_path / "README.md").write_text("hi there\n", encoding="utf-8")
+    assert raw._dirty_code_paths(str(tmp_path)) == [], "改文档不影响哈希，不该拦人"
+
+    (tmp_path / "kits" / "demo" / "check.py").write_text("# v2\n", encoding="utf-8")
+    assert raw._dirty_code_paths(str(tmp_path)) == ["kits/demo/check.py"]
+
+    _git(["checkout", "--", "kits/demo/check.py"], tmp_path)
+    (tmp_path / "kits" / "demo" / "extra.py").write_text("# new\n", encoding="utf-8")
+    assert raw._dirty_code_paths(str(tmp_path)) == ["kits/demo/extra.py"], "未跟踪的新模块一样进 core"
