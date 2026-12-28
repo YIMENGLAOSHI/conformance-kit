@@ -176,7 +176,9 @@ def test_kit_root_computes_with_that_checkouts_code(tool, workspace, tmp_path, c
 
     raw = _load("init_lock_kitroot", "init_lock.py")
     clone = tmp_path / "kitclone"
-    _git(["clone", "-q", "--local", REPO_ROOT, str(clone)], tmp_path)
+    # --no-hardlinks：`--local` 会做硬链接，Windows runner 上仓在 D:、pytest 临时目录在 C:，
+    # 跨盘硬链接直接 "Improper link"（实测 CI #60 就红在这一行）。仓只有 1.4MB，老实复制。
+    _git(["clone", "-q", "--no-hardlinks", REPO_ROOT, str(clone)], tmp_path)
     init_py = clone / "conformance" / "__init__.py"
     text = init_py.read_text(encoding="utf-8")
     assert '__version__ = "0.1.1"' in text
