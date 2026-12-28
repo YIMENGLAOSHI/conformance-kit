@@ -125,4 +125,73 @@ def test_releases_file_is_well_formed():
         assert len(release["commit"]) == 40
         assert release.get("annotated") is True, "已发布标签应当是附注标签"
         assert len(release.get("tag_object", "")) == 40
-        assert release.get("named_in"), "要写明哪些文档提到这个标签"
+        assert release.get("named_in"), "要写明哪些文档把「这个标签」和「这串 sha」写在一起"
+
+
+# ---- named_in：从"哪些文档提到这个标签"改成"标签移动时必须跟着改的文档"，于是它可核了 ----
+
+
+def _real_releases():
+    with open(RELEASES, encoding="utf-8") as fh:
+        return json.load(fh)["releases"]
+
+
+def test_named_in_matches_repo_docs():
+    """仓里这份登记表与 Markdown 双向一致：登记的篇篇都写着 sha，写着 sha 的篇篇都登记了。"""
+    tool = _load_tool()
+    docs = tool.read_docs()
+    for release in _real_releases():
+        status, notes = tool.check_named_in(release, docs)
+        assert status == tool.PASS, (release["tag"], notes)
+
+
+def test_named_in_rejects_listed_file_without_the_sha():
+    """登记了一篇只提到标签名、没写 sha 的文件：标签移动时它不会过期，登记它就假了。"""
+    tool = _load_tool()
+    docs = tool.read_docs()
+    release = dict(_real_releases()[2], named_in=["docs/CATALOG.md"])
+    status, notes = tool.check_named_in(release, docs)
+    assert status == tool.FAIL
+    assert any("没有这串 40 位 sha" in n for n in notes), notes
+
+
+def test_named_in_rejects_missing_file():
+    tool = _load_tool()
+    status, notes = tool.check_named_in(dict(_real_releases()[2], named_in=["docs/nope.md"]), tool.read_docs())
+    assert status == tool.FAIL
+    assert any("不在仓里" in n for n in notes), notes
+
+
+def test_named_in_catches_unlisted_doc_quoting_the_sha():
+    """反向漏登记：``CHANGELOG.md`` 写着 ``v0.1.0`` 的完整 sha，登记表里却没有它。
+
+    这就是改之前真实存在的状态——三条标签一条都没登记 CHANGELOG，而这个字段当时
+    只被要求"非空"，于是没人发现。
+    """
+    tool = _load_tool()
+    docs = tool.read_docs()
+    release = dict(_real_releases()[0], named_in=["README.md", "docs/INTEGRATE.md", "docs/VERSION-PINNING.md"])
+    status, notes = tool.check_named_in(release, docs)
+    assert status == tool.FAIL
+    assert any("CHANGELOG.md" in n and "没登记进 named_in" in n for n in notes), notes
+
+
+def test_named_in_failure_is_not_hidden_by_unreachable_remote(monkeypatch):
+    """named_in 是纯本地判断：外地核不动时不能把"登记写错了"盖成 NOT_VERIFIED。"""
+    tool = _load_tool()
+    monkeypatch.setattr(tool, "_ls_remote", lambda remote, pattern: None)
+    release = dict(_real_releases()[2], named_in=["docs/nope.md"])
+    status, notes = tool.check_release(release, "origin", offline=False, docs=tool.read_docs())
+    assert status == tool.FAIL, notes
+
+
+def test_check_release_still_works_without_docs(monkeypatch):
+    """把工具单独拷进别的仓时（那边没有这些 Markdown），``docs=None`` 就不核这一项。"""
+    tool = _load_tool()
+    _remote(monkeypatch, tool, {
+        "refs/tags/v1.0.0": OBJ,
+        "refs/tags/v1.0.0^{}": COMMIT,
+    })
+    status, notes = tool.check_release(_release(), "origin", offline=False)
+    assert status == tool.PASS, notes
+

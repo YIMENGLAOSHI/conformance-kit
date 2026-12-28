@@ -1,6 +1,6 @@
 {
   "schema": "conformance-kit/releases/1",
-  "note": "已发布标签的指向登记。由 tools/verify_releases.py 核：远端有该标签、剥出来的提交等于登记的 commit、形态（附注/轻量）与 annotated 一致。标签移动不是错，移动了却不同步这里才是错——那种情况下所有写着旧 sha 的文档都已过期。核不了（无网络）报 NOT_VERIFIED，不降级成通过。",
+  "note": "已发布标签的指向登记。由 tools/verify_releases.py 核四件事：远端有该标签、剥出来的提交等于登记的 commit、形态（附注/轻量）与 annotated 一致、named_in 与仓里的 Markdown 双向对得上。named_in 的意思是「标签移动时，这些文件里的 sha 必须跟着改」：登记的文件必须真的把标签名和 40 位提交写在一起，反过来任何 Markdown 写着这条的提交就必须登记——只提标签名的不算（名字不会因为移动而变）。标签移动不是错，移动了却不同步这里才是错——那种情况下所有写着旧 sha 的文档都已过期。核不了（无网络）报 NOT_VERIFIED，不降级成通过。",
   "releases": [
     {
       "tag": "v0.1.0",
@@ -8,6 +8,7 @@
       "annotated": true,
       "tag_object": "3dcd7b973939a911decb7c3b421f6d50aa60f0bc",
       "named_in": [
+        "CHANGELOG.md",
         "README.md",
         "docs/INTEGRATE.md",
         "docs/VERSION-PINNING.md"
@@ -20,8 +21,6 @@
       "annotated": true,
       "tag_object": "3205e91f69fde921120470643bafdf71cec59ae1",
       "named_in": [
-        "README.md",
-        "docs/INTEGRATE.md",
         "docs/VERSION-PINNING.md"
       ],
       "why": "把 0.1.0 之后三轮（引用登记、扫描闸门、跨仓核验）固化成可钉住的版本；13 份期望回执 core 全变"
@@ -33,9 +32,7 @@
       "tag_object": "6782a5172170831ded3a335e7860c07f6175d916",
       "named_in": [
         "README.md",
-        "docs/INTEGRATE.md",
-        "docs/VERSION-PINNING.md",
-        "examples/consumer-template/README.md"
+        "docs/VERSION-PINNING.md"
       ],
       "why": "把 0.1.1 之后三轮收紧（--check-pin 判三条 / init_lock 脏树拒写 / init_lock --kit-root 与 pin 校验）固化成可钉住的版本；17 份期望回执 core 全变；同时把另一条工作线的 deed-quota kit 一起发布出去"
     }

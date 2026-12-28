@@ -13,7 +13,8 @@
 `c64241e808f46b69632b0ffff2cd571fb69cdda5`**，三个版本都成立，只是指不同时刻的能力。
 两串哈希差在哪、两段复算命令：[`docs/VERSION-PINNING.md`](docs/VERSION-PINNING.md)（这条主张本身也进了引用登记）。
 标签现在也被守着：`releases.json` 登记"哪个 tag 该在哪"，CI 的"标签指向校验"作业问远端核一遍——
-标签被移动而没同步登记，就红。
+标签被移动而没同步登记，就红。同一张表还写明"哪几篇文档把这串 sha 写在正文里"，工具双向核：
+登记了的篇篇得真有这串，正文里写着这串的篇篇得登记（`CHANGELOG.md` 就因为漏登记被抓出来过一次）。
 
 本仓库覆盖四个域：**IFC / ISO 19650**、**药品数据完整性 / GxP**、**MIDI / MusicXML**、**归属与认识（deed quota / R4）**。
 它**不是认证机构**，不给出认证结论或法律意见；它只回答「在只引用可公开核到的条款原文这一约束下，
@@ -31,7 +32,7 @@
 | ⑥ | 第三方接入说明（钉版本、最小示例、跨平台约定） | [`docs/INTEGRATE.md`](docs/INTEGRATE.md) · [`.gitattributes`](.gitattributes) |
 | ⑦ | 消费方钉版模板（锁文件 + 一条命令生成 + CI 门禁 + 升级残留检查，可整目录拷走；核验器可按锁里钉的提交去重算） | [`examples/consumer-template/`](examples/consumer-template/) · [`tools/init_lock.py`](tools/init_lock.py) · [`tools/verify_lock.py`](tools/verify_lock.py) · [`tools/verify_stale.py`](tools/verify_stale.py) |
 | ⑧ | 跨仓引用校验（谁钉了谁、那串哈希是否真对得上；外加扫描没登记的引用） | [`citations.json`](citations.json) · [`tools/verify_citations.py`](tools/verify_citations.py) |
-| ⑨ | 发布标签校验（哪个 tag 该指向哪个提交，问远端核；离线也能判形态） | [`releases.json`](releases.json) · [`tools/verify_releases.py`](tools/verify_releases.py) · [`docs/VERSION-PINNING.md`](docs/VERSION-PINNING.md) |
+| ⑨ | 发布标签校验（哪个 tag 该指向哪个提交，问远端核；离线也能判形态；登记里"哪几篇文档把这串 sha 写在正文"也双向核） | [`releases.json`](releases.json) · [`tools/verify_releases.py`](tools/verify_releases.py) · [`docs/VERSION-PINNING.md`](docs/VERSION-PINNING.md) |
 | ⑩ | 退役 core 登记（哪些值在哪个版本作废，从标签算出而非手写；配套"故意保留旧值"的豁免表） | [`retired.json`](retired.json) · [`retired-allow.json`](retired-allow.json) · [`tools/build_retired.py`](tools/build_retired.py) |
 
 另有：预注册 [`prereg/0001-conformance-kit.md`](prereg/0001-conformance-kit.md)、证据分级

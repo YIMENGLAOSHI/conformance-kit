@@ -7,13 +7,23 @@
 但"tag 会移动"这句话本身此前没有任何机器在守：移动之后，README、`docs/INTEGRATE.md`、
 release 正文里写下的 sha 就静默过期，而所有测试仍然是绿的。
 
-本工具核三件事（对 `releases.json` 里每条登记）：
+本工具核四件事（对 `releases.json` 里每条登记）：
 
 1. 远端确实有这个标签；
 2. 标签**剥出来的提交**（`refs/tags/<tag>^{}`）等于登记的 `commit`；
 3. 登记的 `annotated` 与实际形态一致——轻量标签不会产生 `^{}` 行，
    而文档里让人执行的 `git ls-remote 'refs/tags/<tag>^{}'` 在轻量标签上返回空。
    （这个坑本项目真踩过：`v0.1.1` 一开始用 API 建成轻量标签，那条命令空手而归。）
+4. 登记的 `named_in` 与仓库里的 Markdown **双向**对得上：登记的文件必须真的把
+   "标签名 + 40 位提交"写在一起；反过来，任何 Markdown 里写着某条登记的提交，
+   就必须出现在那条的 `named_in` 里。
+
+第 4 条是后来补的，之前 `named_in` 只被要求"非空"。它当时的写法是"哪些文档提到这个标签"，
+于是 `CHANGELOG.md`（三条都提到、还把 `v0.1.0` 的完整 sha 写在一起）一篇都没登记，
+而登记了的 `README.md` 对 `v0.1.1` 只提到名字、没写 sha——**字段的意思没人钉住，就没人能核它**。
+现在把意思钉成可核的那一种：`named_in` = "标签移动时，这些文件里的 sha 必须跟着改"。
+只提到名字的文件（比如模板 README 顺嘴说起 `v0.1.0`/`v0.1.1`/`v0.1.2`）不算——名字不会因为移动而变。
+
 
 标签移动不是罪：只要同步改 `releases.json` 与文档，本工具就是绿的。它的作用是把
 "移动了但没同步"变成一次红灯，而不是一次静默过期。
@@ -126,7 +136,69 @@ def _local_tag(tag: str) -> Optional[Tuple[str, str, str]]:
     return kind or "commit", direct, peeled or ""
 
 
-def check_release(release: Dict[str, str], remote: Optional[str], offline: bool) -> Tuple[str, List[str]]:
+def _md_files(root: str = REPO_ROOT) -> List[str]:
+    """仓里手写的 Markdown（``reports/`` 是生成物，不算——它由生成器重写，不靠人改）。"""
+    out = []
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = [d for d in dirnames if d not in (".git", "__pycache__", ".pytest_cache", "reports")]
+        for name in filenames:
+            if name.endswith(".md"):
+                path = os.path.join(dirpath, name)
+                out.append(os.path.relpath(path, root).replace(os.sep, "/"))
+    return sorted(out)
+
+
+def read_docs(root: str = REPO_ROOT) -> Dict[str, str]:
+    """``{相对路径: 全文}``；一次读好，供 ``named_in`` 的双向核对用。"""
+    docs = {}
+    for rel in _md_files(root):
+        with open(os.path.join(root, rel), "r", encoding="utf-8") as fh:
+            docs[rel] = fh.read()
+    return docs
+
+
+def check_named_in(release: Dict[str, str], docs: Dict[str, str]) -> Tuple[str, List[str]]:
+    """``named_in`` 与 Markdown 双向对齐。返回 (状态, 说明)。
+
+    正向：登记了的文件必须**同时**出现标签名与 40 位提交——只出现标签名不算"写着这个 sha"。
+    反向：任何 Markdown 里写着这条登记的完整提交，就必须登记进来——否则标签移动时，
+    这篇文档也会过期，而登记表假装没它。
+
+    两边都要核，是因为单核一边都能被"少登记几篇"绕过去：只核正向，漏登记的那篇永远不查；
+    只核反向，登记一篇空文件也过。
+    """
+    notes: List[str] = []
+    status = PASS
+    tag = release.get("tag", "")
+    commit = release.get("commit", "")
+    listed = list(release.get("named_in") or [])
+
+    for rel in listed:
+        text = docs.get(rel)
+        if text is None:
+            notes.append("named_in 里的 %s 不在仓里" % rel)
+            status = FAIL
+            continue
+        if commit not in text:
+            notes.append("named_in 说 %s 写着 %s 的提交，可那篇里没有这串 40 位 sha（只提名字不算）"
+                         % (rel, tag))
+            status = FAIL
+        elif tag not in text:
+            notes.append("named_in 说 %s 提到 %s，可那篇里没有这个标签名" % (rel, tag))
+            status = FAIL
+
+    unlisted = sorted(rel for rel, text in docs.items() if commit and commit in text and rel not in listed)
+    for rel in unlisted:
+        notes.append("%s 里写着 %s 的提交，但没登记进 named_in（标签移动时它也会过期）" % (rel, tag))
+        status = FAIL
+
+    if status == PASS:
+        notes.append("named_in %d 篇与仓里实际提及一致（%s）" % (len(listed), "、".join(listed) or "无"))
+    return status, notes
+
+
+def check_release(release: Dict[str, str], remote: Optional[str], offline: bool,
+                  docs: Optional[Dict[str, str]] = None) -> Tuple[str, List[str]]:
     notes: List[str] = []
     status = PASS
     tag = release.get("tag", "")
@@ -136,6 +208,13 @@ def check_release(release: Dict[str, str], remote: Optional[str], offline: bool)
 
     if not tag or not HEX40.match(want_commit or ""):
         return FAIL, ["登记不完整：tag=%r commit=%r" % (tag, want_commit)]
+
+    # 先把纯本地的 ``named_in`` 核对做掉：它不依赖网络，红就是真红，不该因为取不到远端而被盖成 NOT_VERIFIED。
+    named_notes: List[str] = []
+    if docs is not None:
+        ni_status, named_notes = check_named_in(release, docs)
+        if ni_status == FAIL:
+            return FAIL, named_notes
 
     if offline:
         local = _local_tag(tag)
@@ -174,6 +253,7 @@ def check_release(release: Dict[str, str], remote: Optional[str], offline: bool)
         return FAIL, notes
 
     notes.append("%s → %s（%s）" % (tag, want_commit[:12], "附注" if peeled else "轻量"))
+    notes.extend(named_notes)
     return status, notes
 
 
@@ -189,6 +269,8 @@ def main() -> int:
     parser.add_argument("--remote", default="origin", help="询问哪个远端（默认 origin）")
     parser.add_argument("--offline", action="store_true", help="只核本地标签，不问远端")
     parser.add_argument("--strict", action="store_true", help="NOT_VERIFIED 时退出码为 3")
+    parser.add_argument("--no-named-in", action="store_true",
+                        help="跳过 named_in 的双向核对（把工具单独拷进别的仓时用：那边的文档不是这里的")
     parser.add_argument("--quiet", action="store_true", help="只打印汇总")
     args = parser.parse_args()
 
@@ -201,9 +283,10 @@ def main() -> int:
         return 2
 
     entries = doc.get("releases", [])
+    docs = None if args.no_named_in else read_docs()
     counts = {PASS: 0, FAIL: 0, NOT_VERIFIED: 0}
     for release in entries:
-        status, notes = check_release(release, args.remote, args.offline)
+        status, notes = check_release(release, args.remote, args.offline, docs=docs)
         counts[status] += 1
         if not args.quiet:
             print("[%s] %s" % (status, release.get("tag", "<no tag>")))
