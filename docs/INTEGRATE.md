@@ -115,17 +115,31 @@ steps:
 然后用 `tools/verify_lock.py` 核两遍：回执自洽（重算 == 自报）、重算 == 锁里登记；
 加 `--rerun` 再直接重跑一遍比哈希——核的是"还能不能算出来"，不只是"文件没被改"。
 
-锁别手抄，用 `tools/init_lock.py` 生成：
+锁别手抄，用 `tools/init_lock.py` 生成。**这个脚本本身也晚于两个发布版本**（`v0.1.0` 的 `tools/`
+只有 3 个脚本、`v0.1.1` 有 4 个，生成/核锁这几件都在其后才加），所以"检出你钉的那个 sha、
+用它自己的 `init_lock`"对任何发布版本都是 `No such file`。照 `verify_lock` 那样取两份：
 
 ```bash
-PYTHONPATH=deps/conformance-kit python deps/conformance-kit/tools/init_lock.py \
+# 代码：钉住的那份（算 core 用它）
+git clone --filter=blob:none --no-checkout https://github.com/YIMENGLAOSHI/conformance-kit deps/conformance-kit
+git -C deps/conformance-kit checkout <你锁里的 sha>
+# 工具：当前 main（检查器/生成器要比被检查的东西新）
+git clone --depth 1 https://github.com/YIMENGLAOSHI/conformance-kit deps/kit-tool
+
+PYTHONPATH=deps/kit-tool python deps/kit-tool/tools/init_lock.py \
+  --kit-root deps/conformance-kit \
   --entry midi-musicxml=data/your.xml --entry gxp-data-integrity=data/card.json
 ```
 
-它会跑一遍、把回执写到 `compliance/receipts/`、把 `core_sha256` 写进锁。
+它会跑一遍、把回执写到 `compliance/receipts/`、把 `core_sha256` 写进锁；`pin` 自动等于
+`--kit-root` 那份检出的 HEAD 与版本。
 输入变了而你没给 `--force`，它拒绝写入并把"旧值 → 新值"摆出来——先解释清楚，再强制更新。
 回执命名不合默认的 `{kit}-{stem}.json` 时用 `--receipt-pattern`（例如 `"{stem}.receipt.json"`），
 不必为了迁就工具去改历史文件名；已经提交在库里的回执，core 没变就一个字节都不动。
+
+**`--pin-commit` 不能写成别的提交。** 给了和这份代码 HEAD 不同的 sha，它直接拒绝：
+core 来自 A、pin 写 B 的锁是假话，下游 `--check-pin` 会红，但红在别人仓里、查不出是写锁
+这一步错的。要钉别的提交就去 `git worktree add <目录> <sha>`，再用 `--kit-root` 指过去。
 
 **kit 检出是脏的就别生成锁。** `conformance/`、`kits/`、`tools/` 下有未提交改动时它直接拒绝：
 `pin.commit` 的语义是"这串哈希是从这个提交算出来的"，脏的时候 core 来自"HEAD + 你的改动"，

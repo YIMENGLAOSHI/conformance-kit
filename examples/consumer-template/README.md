@@ -20,17 +20,24 @@
 
 **2. 用一条命令生成锁（别手抄 64 位哈希）**
 
+`init_lock.py` 本身也晚于两个发布版本（`v0.1.0` 的 `tools/` 只有 3 个脚本、`v0.1.1` 有 4 个），
+所以"检出你钉的 sha、用它自己的 `init_lock`"对任何发布版本都是 `No such file`。取两份：
+
 ```bash
+# 代码：钉住的那份，算 core 用它
 git clone --filter=blob:none --no-checkout https://github.com/YIMENGLAOSHI/conformance-kit deps/conformance-kit
 git -C deps/conformance-kit checkout <你锁里的 sha>
+# 工具：当前 main，生成器要比被算的东西新
+git clone --depth 1 https://github.com/YIMENGLAOSHI/conformance-kit deps/kit-tool
 
-PYTHONPATH=deps/conformance-kit python deps/conformance-kit/tools/init_lock.py \
+PYTHONPATH=deps/kit-tool python deps/kit-tool/tools/init_lock.py \
+  --kit-root deps/conformance-kit \
   --entry midi-musicxml=data/music.xml \
   --entry gxp-data-integrity=data/card.json
 ```
 
 它会：跑每个输入 → 把回执写到 `compliance/receipts/` → 把算出的 `core_sha256` 写进
-`conformance.lock.json`，`pin` 自动取当前检出的 sha 与版本。
+`conformance.lock.json`，`pin` 自动取 `--kit-root` 那份检出的 sha 与版本。
 
 几条硬规矩（都是为了防止无意中改掉证据）：
 
@@ -38,10 +45,13 @@ PYTHONPATH=deps/conformance-kit python deps/conformance-kit/tools/init_lock.py \
 - 输入变了而你没加 `--force`，它**拒绝写入**，只把"旧值 → 新值"摆出来让你先解释清楚；
 - 值没变就不重写文件；一次只跑一个 kit 时，锁里其他条目不会被抹掉；
 - 回执命名不是 `{kit}-{stem}.json`（比如你已经用了 `<stem>.receipt.json`）就加
-  `--receipt-pattern "{stem}.receipt.json"`，别为了迁就工具去改历史文件名。
+  `--receipt-pattern "{stem}.receipt.json"`，别为了迁就工具去改历史文件名；
+- `--pin-commit` **不能**写成和这份代码 HEAD 不同的提交，写了会被拒绝。core 来自 A、pin 写 B
+  是给锁留一处假话。要钉别的提交：`git -C deps/conformance-kit worktree add <目录> <sha>`，
+  再用 `--kit-root <目录>` 指过去。
 
-想钉某个发布，就先 `git -C deps/conformance-kit checkout <发布 tag 的 sha>` 再生成；
-或者直接 `--pin-commit <40 位 sha>`。
+想钉某个发布，就 `git -C deps/conformance-kit checkout <发布 tag 的 sha>` 再生成——
+pin 会自动等于它，不用手写。
 
 不用工具也可以手抄回执里的 `core_sha256`——但要记住：**输入路径会进 `core.input`**，
 锁里的 `input` 必须和生成回执时用的是同一个字符串，换路径等于换锁。
@@ -49,8 +59,8 @@ PYTHONPATH=deps/conformance-kit python deps/conformance-kit/tools/init_lock.py \
 **3. 本地先跑一遍，再交给 CI**
 
 ```bash
-PYTHONPATH=deps/conformance-kit python deps/conformance-kit/tools/verify_lock.py \
-  --lock conformance.lock.json --rerun --strict
+PYTHONPATH=deps/kit-tool python deps/kit-tool/tools/verify_lock.py \
+  --lock conformance.lock.json --kit-root deps/conformance-kit --rerun --strict
 ```
 
 三条 `PASS` 之后提交。CI 里跑的是同一条命令，只多两样东西。

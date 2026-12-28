@@ -11,6 +11,26 @@
 
 ## 未发布（main）
 
+- **`init_lock` 加了 `--kit-root`：因为"用你钉的那份检出自己的 `init_lock`"对任何发布版本都跑不起来。**
+  端到端把消费方模板真跑一遍（不是读文档，是真命令），第一步就死在
+  `python deps/conformance-kit/tools/init_lock.py` → `[Errno 2] No such file or directory`。
+  查下去是两个发布版本里都没有这个脚本：`v0.1.0` 的 `tools/` 只有 3 个（`build_tables` /
+  `extract_ifc_schema` / `verify_samples`），`v0.1.1` 有 4 个（多一个 `verify_citations`）——
+  生成锁、核锁、查旧值这几件工具全在 `v0.1.1` 之后才加。这与第二十三轮 `v0.1.0` 里没有
+  `verify_lock.py` 是同一件事的另一半：那时只修了"核"的一侧（工具取 main），"生成"的一侧留着洞。
+  现在 `--kit-root <检出>` 决定**用哪份代码算 core**，工具可以取 main，pin 自动等于那份检出的
+  HEAD 与版本；`conformance` 的导入改成懒导入（模块级导入会把本仓的包塞进 `sys.modules`，
+  之后换不掉——`verify_lock` 的头注释记过同一个坑），`--kit-root` 与模块级路径不同时带
+  `PYTHONPATH` 重跑自己。测试 +1：克隆一份、把版本号改成 0.1.2 并提交，跑出来的
+  `pin.version` 与回执 `core.engine.version` 必须跟着换、`kit.version` 不许跟着换。
+- **`--pin-commit` 不许写成别的提交。** 之前显式给的 sha 会被原样写进锁，于是 core 来自 A、
+  pin 写 B：锁里有一句假话，而它要等到下游 `--check-pin` 才红，红在别人仓里，查不出是写锁这一步
+  错的。现在与 `--kit-root` 的 HEAD 不符就拒绝（退出码 2），并给出正路：
+  `git worktree add <目录> <sha>` 再用 `--kit-root` 指过去。`--pin-version` 同理（版本号进 core 哈希）。
+  测试 +2。顺带被 `tests/test_console_utf8.py` 拿住一次：新加的 `--kit-root` 帮助文本是中文，
+  而懒导入让"模块级导入 conformance 顺带兜住编码"这条旧依赖断了，cp1252 控制台下 `--help` 直接
+  `charmap_encode` 崩——抄了十行 `_harden_console()` 放在 argparse 之前，并在注释里写明为什么
+  不能 `from conformance.console import ...`（那会把懒导入毁掉）。第五次同根因，这次是自己新开的洞。
 - **`init_lock` 不再从脏树生成锁。** `pin.commit` 的语义是"这串哈希是从这个提交算出来的"；
   工作树脏的时候，core 来自"HEAD + 未提交改动"，锁却把 pin 写成 HEAD。后果不是当场红，是**几天后**
   在干净检出上 `--rerun` 对不上，而报出来的是"输入或 kit 版本变了——要么更新锁，要么查清是谁动了输入"：

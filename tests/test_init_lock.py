@@ -15,7 +15,16 @@ import shutil
 import pytest
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PIN = "a" * 40
+PIN = "a" * 40  # 用来验"形状"的假 pin，不要用在会真的落盘的用例里
+
+
+def _head(root=REPO_ROOT):
+    import subprocess
+
+    proc = subprocess.run(["git", "-C", root, "rev-parse", "HEAD"],
+                          stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    assert proc.returncode == 0, proc.stderr.decode("utf-8", "replace")
+    return proc.stdout.decode().strip()
 
 
 def _load(name: str, filename: str):
@@ -58,7 +67,8 @@ def _init(tool, *entries, force=False):
     argv = []
     for spec in entries:
         argv += ["--entry", spec]
-    argv += ["--pin-commit", PIN, "--pin-version", "0.1.1", "--quiet"]
+    # pin 必须就是算 core 的那份代码（这套规则是后来收紧的），所以这里给真实的 HEAD。
+    argv += ["--pin-commit", _head(), "--pin-version", "0.1.1", "--quiet"]
     if force:
         argv.append("--force")
     return tool.main(argv)
@@ -70,7 +80,7 @@ def test_init_writes_lock_that_verifies(tool, verifier, workspace, capsys):
     with open("conformance.lock.json", encoding="utf-8") as fh:
         doc = json.load(fh)
     assert doc["schema"] == "conformance-kit/lock/1"
-    assert doc["pin"]["commit"] == PIN
+    assert doc["pin"]["commit"] == _head()
     entry = doc["entries"][0]
     assert entry["kit"] == "midi-musicxml"
     assert entry["input"] == "data/music.xml"
@@ -117,18 +127,79 @@ def test_force_updates_and_stays_verifiable(tool, verifier, workspace):
 
 def test_absolute_input_is_rejected(tool, workspace):
     absolute = str(workspace / "data" / "music.xml")
-    argv = ["--entry", "midi-musicxml=%s" % absolute, "--pin-commit", PIN, "--pin-version", "0.1.1"]
+    argv = ["--entry", "midi-musicxml=%s" % absolute, "--pin-commit", _head(), "--pin-version", "0.1.1"]
     assert tool.main(argv) == 2
 
 
 def test_missing_input_is_rejected(tool, workspace):
-    argv = ["--entry", "midi-musicxml=data/nope.xml", "--pin-commit", PIN, "--pin-version", "0.1.1"]
+    argv = ["--entry", "midi-musicxml=data/nope.xml", "--pin-commit", _head(), "--pin-version", "0.1.1"]
     assert tool.main(argv) == 2
 
 
 def test_short_pin_commit_is_rejected(tool, workspace):
     argv = ["--entry", "midi-musicxml=data/music.xml", "--pin-commit", "abc", "--pin-version", "0.1.1"]
     assert tool.main(argv) == 2
+
+
+def test_pin_commit_must_be_the_code_that_ran(tool, workspace, capsys):
+    """core 来自 A、pin 写 B 的锁是假话：下游 --check-pin 会红，但查不出是写锁这一步错的。"""
+    argv = ["--entry", "midi-musicxml=data/music.xml", "--pin-commit", PIN,
+            "--pin-version", "0.1.1", "--quiet"]
+    assert tool.main(argv) == 2
+    err = capsys.readouterr().err
+    assert _head()[:12] in err, "要把它实际跑的提交摆出来，好让人对照"
+    assert not os.path.exists("conformance.lock.json")
+
+
+def test_pin_version_must_be_the_code_that_ran(tool, workspace, capsys):
+    argv = ["--entry", "midi-musicxml=data/music.xml", "--pin-commit", _head(),
+            "--pin-version", "9.9.9", "--quiet"]
+    assert tool.main(argv) == 2
+    assert "9.9.9" in capsys.readouterr().err
+    assert not os.path.exists("conformance.lock.json")
+
+
+def test_kit_root_without_a_kit_package_is_refused(tool, workspace, tmp_path, capsys):
+    argv = ["--entry", "midi-musicxml=data/music.xml", "--kit-root", str(tmp_path),
+            "--quiet"]
+    assert tool.main(argv) == 2
+    assert "conformance/" in capsys.readouterr().err
+
+
+def test_kit_root_computes_with_that_checkouts_code(tool, workspace, tmp_path, capsys):
+    """端到端撞出来的洞：**已发布版本里没有这个工具**（v0.1.0 的 tools/ 只有 3 个脚本、
+    v0.1.1 有 4 个），所以"检出钉住的 sha、用它自己的 init_lock"对任何发布版本都是
+    `[Errno 2] No such file`。只能工具取新、代码取钉住的那份——这里把"代码真的换了"验出来：
+    克隆一份、改掉版本号并提交，算出的版本与 core 必须跟着换，pin 自动等于那份检出的 HEAD。
+    """
+    import subprocess
+
+    raw = _load("init_lock_kitroot", "init_lock.py")
+    clone = tmp_path / "kitclone"
+    _git(["clone", "-q", "--local", REPO_ROOT, str(clone)], tmp_path)
+    init_py = clone / "conformance" / "__init__.py"
+    text = init_py.read_text(encoding="utf-8")
+    assert '__version__ = "0.1.1"' in text
+    init_py.write_text(text.replace('__version__ = "0.1.1"', '__version__ = "0.1.2"'),
+                       encoding="utf-8")
+    _git(["config", "user.email", "t@example.com"], clone)
+    _git(["config", "user.name", "t"], clone)
+    _git(["add", "-A"], clone)
+    _git(["commit", "-q", "-m", "bump"], clone)
+    clone_head = subprocess.run(["git", "-C", str(clone), "rev-parse", "HEAD"],
+                                stdout=subprocess.PIPE).stdout.decode().strip()
+    assert clone_head != _head()
+
+    assert raw.main(["--entry", "midi-musicxml=data/music.xml", "--kit-root", str(clone),
+                     "--quiet"]) == 0
+    with open("conformance.lock.json", encoding="utf-8") as fh:
+        lock = json.load(fh)
+    assert lock["pin"]["commit"] == clone_head, "pin 必须自动取 --kit-root 那份检出的 HEAD"
+    assert lock["pin"]["version"] == "0.1.2", "版本号要来自那份代码，不是我手边的"
+    with open(lock["entries"][0]["receipt"], encoding="utf-8") as fh:
+        receipt = json.load(fh)
+    assert receipt["core"]["engine"]["version"] == "0.1.2", "core 必须是用那份代码算出来的"
+    assert receipt["core"]["kit"]["version"] == "0.1.1", "kit 自己的版本号是另一回事，别混"
 
 
 def test_unmentioned_entries_are_kept(tool, workspace):
@@ -144,7 +215,7 @@ def test_receipt_pattern_is_honored(tool, verifier, workspace):
     argv = [
         "--entry", "midi-musicxml=data/music.xml",
         "--receipt-pattern", "{stem}.receipt.json",
-        "--pin-commit", PIN, "--pin-version", "0.1.1", "--quiet",
+        "--pin-commit", _head(), "--pin-version", "0.1.1", "--quiet",
     ]
     assert tool.main(argv) == 0
     with open("conformance.lock.json", encoding="utf-8") as fh:

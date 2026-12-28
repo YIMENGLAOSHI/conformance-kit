@@ -41,12 +41,65 @@ import tempfile
 from typing import Any, Dict, List, Optional, Tuple
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def _harden_console() -> None:
+    """stdout/stderr 的编码兜底。**故意抄一份**，不 import ``conformance.console``。
+
+    本文件的 conformance 导入必须是懒的（见下面的 ``_pkg``）：一旦在模块级导入本仓的
+    ``conformance``，``--kit-root`` 换代码就换不动了。而兜底必须在 argparse 打印
+    ``--help`` 之前生效，所以只能自己抄这十行——`tests/test_console_utf8.py` 会盯着。
+    """
+    for stream in (sys.stdout, sys.stderr):
+        if stream is None or not hasattr(stream, "reconfigure"):
+            continue
+        try:
+            if stream.isatty():
+                stream.reconfigure(errors="replace")
+            else:
+                stream.reconfigure(encoding="utf-8", errors="replace")
+        except (ValueError, OSError):
+            pass
+
+
+_harden_console()
+
 if REPO_ROOT not in sys.path:
     sys.path.insert(0, REPO_ROOT)
 
-import conformance as pkg  # noqa: E402
-from conformance import receipt as receipt_mod  # noqa: E402
-from conformance import run as run_mod  # noqa: E402
+#: 决定 core 的那份代码。``--kit-root`` 会把它改掉。
+#:
+#: 为什么需要它：**已发布的版本里没有本文件**（v0.1.0 的 tools/ 只有 3 个脚本、v0.1.1 有 4 个，
+#: 生成/核锁这几件工具都在 v0.1.1 之后才加）。所以"检出你钉的那个 sha、用它自己的 init_lock
+#: 生成锁"这条路对任何发布版本都跑不起来（实测 `[Errno 2] No such file`）。正确做法是
+#: **工具取当前 main、代码用钉住的那份检出**——和 `verify_lock` 的两份检出是同一个理由：
+#: 检查器要比被检查的东西新，但算 core 的必须是钉住的那份代码（版本号进 core 哈希）。
+KIT_ROOT = REPO_ROOT
+
+# 输出是中文；Windows 控制台代码页下打中文会 UnicodeEncodeError（同一处根因修过多次）。
+#
+# 这几个包**故意懒导入**：`--kit-root` 要等解析参数才知道指向哪份代码，模块级 import 会在那一刻
+# 之前就把本文件所在仓的 conformance 塞进 sys.modules，之后换不掉（`verify_lock` 的头注释里
+# 记过同一件事，那边的代价是"用我手边的版本重算"）。
+def _pkg():
+    import conformance as mod
+
+    return mod
+
+
+def _receipt_mod():
+    from conformance import receipt as mod
+
+    return mod
+
+
+def _run_mod():
+    from conformance import run as mod
+
+    return mod
+
+
+_REEXEC_ENV = "INIT_LOCK_KIT_ROOT"
 
 SCHEMA = "conformance-kit/lock/1"
 DEFAULT_LOCK = "conformance.lock.json"
@@ -92,19 +145,19 @@ def _default_receipt(kit: str, input_path: str, receipt_dir: str, pattern: str) 
     return os.path.join(receipt_dir, name).replace(os.sep, "/")
 
 
-def _detect_pin() -> Tuple[str, str]:
-    """当前 kit 检出的 sha 与版本；取不到 sha 就给空串（调用方决定是否报错）。"""
+def _detect_pin(root: Optional[str] = None) -> Tuple[str, str]:
+    """``root`` 这份代码的 sha 与版本；取不到 sha 就给空串（调用方决定是否报错）。"""
     sha = ""
     try:
         proc = subprocess.run(
-            ["git", "-C", REPO_ROOT, "rev-parse", "HEAD"],
+            ["git", "-C", root or KIT_ROOT, "rev-parse", "HEAD"],
             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30,
         )
         if proc.returncode == 0:
             sha = proc.stdout.decode().strip()
     except (OSError, subprocess.SubprocessError):
         sha = ""
-    return sha, pkg.__version__
+    return sha, _pkg().__version__
 
 
 #: 决定 core 的那几个目录。改这些之外的（README、CHANGELOG、tests）不影响哈希。
@@ -124,7 +177,7 @@ def _dirty_code_paths(root: Optional[str] = None) -> List[str]:
     """
     try:
         proc = subprocess.run(
-            ["git", "-C", root or REPO_ROOT, "status", "--porcelain", "--untracked-files=all"],
+            ["git", "-C", root or KIT_ROOT, "status", "--porcelain", "--untracked-files=all"],
             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30,
         )
     except (OSError, subprocess.SubprocessError):
@@ -156,10 +209,10 @@ def _run_one(kit: str, input_path: str, receipt_path: str, tmpdir: str) -> Tuple
     command = "python -m conformance.run --kit %s --input %s --receipt %s" % (
         kit, input_path, receipt_path
     )
-    receipt, code = run_mod.run_kit(
+    receipt, code = _run_mod().run_kit(
         kit, input_path, tmp_receipt, command=command, quiet=True
     )
-    core = receipt.get("core_sha256") or receipt_mod.sha_obj(receipt.get("core", {}))
+    core = receipt.get("core_sha256") or _receipt_mod().sha_obj(receipt.get("core", {}))
     return core, code, tmp_receipt
 
 
@@ -188,6 +241,16 @@ def _dumps(doc: Dict[str, Any]) -> str:
     return json.dumps(doc, ensure_ascii=False, indent=2) + "\n"
 
 
+def _reexec_with(kit_root: str, argv: List[str]) -> int:
+    """带着 ``PYTHONPATH=<kit_root>`` 重跑自己：必须在任何 conformance 导入之前发生。"""
+    env = dict(os.environ)
+    env[_REEXEC_ENV] = kit_root
+    prior = env.get("PYTHONPATH") or ""
+    env["PYTHONPATH"] = kit_root + (os.pathsep + prior if prior else "")
+    proc = subprocess.run([sys.executable, os.path.abspath(__file__)] + list(argv), env=env)
+    return proc.returncode
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="生成/更新 conformance.lock.json（不手抄哈希）")
     parser.add_argument("--entry", action="append", required=True,
@@ -197,12 +260,29 @@ def main(argv: Optional[List[str]] = None) -> int:
                         help="回执写到哪个目录（默认 compliance/receipts）")
     parser.add_argument("--receipt-pattern", default="{kit}-{stem}.json",
                         help="回执文件名模板，支持 {kit} 与 {stem}（默认 {kit}-{stem}.json）")
-    parser.add_argument("--pin-commit", default="", help="钉的 kit 提交 sha（默认取当前检出 HEAD）")
-    parser.add_argument("--pin-version", default="", help="钉的 kit 版本（默认取运行中的版本）")
+    parser.add_argument("--kit-root", default="",
+                        help="用哪份 kit 检出算 core（默认本文件所在仓）。"
+                             "已发布版本里没有本工具，要钉旧版本时必须指到钉住的那份检出")
+    parser.add_argument("--pin-commit", default="", help="钉的 kit 提交 sha（默认取 --kit-root 的 HEAD）")
+    parser.add_argument("--pin-version", default="", help="钉的 kit 版本（默认取 --kit-root 那份代码的版本）")
     parser.add_argument("--repo", default="YIMENGLAOSHI/conformance-kit", help="kit 仓库 owner/name")
     parser.add_argument("--force", action="store_true", help="允许改写已有条目的 core（会打印旧值→新值）")
     parser.add_argument("--quiet", action="store_true", help="只打印总结")
-    args = parser.parse_args(argv)
+    raw = list(sys.argv[1:] if argv is None else argv)
+    args = parser.parse_args(raw)
+
+    kit_root = os.path.abspath(args.kit_root) if args.kit_root else REPO_ROOT
+    if not os.path.isdir(os.path.join(kit_root, "conformance")):
+        print("[init-lock] --kit-root 下没有 conformance/ 包：%s" % kit_root, file=sys.stderr)
+        print("        指到你钉住的那份 kit 检出（它应当是干净的、commit 等于你写进锁的 pin）。",
+              file=sys.stderr)
+        return 2
+    if kit_root != REPO_ROOT and os.environ.get(_REEXEC_ENV) != kit_root:
+        return _reexec_with(kit_root, raw)
+    if kit_root not in sys.path or sys.path[0] != kit_root:
+        sys.path.insert(0, kit_root)
+    global KIT_ROOT
+    KIT_ROOT = kit_root
 
     try:
         pairs = [_parse_entry(spec) for spec in args.entry]
@@ -220,17 +300,28 @@ def main(argv: Optional[List[str]] = None) -> int:
         for entry in existing.get("entries", []):
             old_entries[(entry.get("kit"), entry.get("input"))] = entry
 
-    pin_commit = args.pin_commit or ""
-    pin_version = args.pin_version or ""
-    if not pin_commit or not pin_version:
-        detected_sha, detected_version = _detect_pin()
-        pin_commit = pin_commit or detected_sha
-        pin_version = pin_version or detected_version
-    if not pin_commit:
-        print("[init-lock] 取不到当前检出 sha：请显式给 --pin-commit（钉 sha，不钉 tag）", file=sys.stderr)
+    detected_sha, detected_version = _detect_pin(KIT_ROOT)
+    if args.pin_commit and len(args.pin_commit) != 40:
+        print("[init-lock] --pin-commit 必须是 40 位完整 sha，收到 %r" % args.pin_commit, file=sys.stderr)
         return 2
-    if len(pin_commit) != 40:
-        print("[init-lock] --pin-commit 必须是 40 位完整 sha，收到 %r" % pin_commit, file=sys.stderr)
+    if args.pin_commit and detected_sha and args.pin_commit != detected_sha:
+        print("[init-lock] 拒绝生成锁：--pin-commit 写的是 %s，而这份代码的 HEAD 是 %s"
+              % (args.pin_commit[:12], detected_sha[:12]), file=sys.stderr)
+        print("        锁里的 pin 必须就是**算 core 的那份代码**——否则 core 来自 A、pin 写 B，"
+              "下游 --check-pin 会红，而且查不出是写锁这一步错的。", file=sys.stderr)
+        print("        要钉别的提交：`git -C <kit> worktree add <目录> <sha>`，"
+              "再用 `--kit-root <目录>` 指过去。", file=sys.stderr)
+        return 2
+    if args.pin_version and detected_version and args.pin_version != detected_version:
+        print("[init-lock] 拒绝生成锁：--pin-version 写的是 %s，这份代码的版本是 %s"
+              % (args.pin_version, detected_version), file=sys.stderr)
+        print("        版本号进 core 哈希；写一个不一样的版本等于给锁留一处假话。", file=sys.stderr)
+        return 2
+
+    pin_commit = args.pin_commit or detected_sha
+    pin_version = args.pin_version or detected_version
+    if not pin_commit:
+        print("[init-lock] 取不到这份检出的 sha：请显式给 --pin-commit（钉 sha，不钉 tag）", file=sys.stderr)
         return 2
 
     dirty = _dirty_code_paths()
