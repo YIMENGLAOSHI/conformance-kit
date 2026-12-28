@@ -225,7 +225,7 @@ python <kit>/tools/verify_stale.py --lock conformance.lock.json --previous-lock 
 **第二种（本仓自己用）：拿 kit 的退役登记表。**
 
 ```bash
-python <kit>/tools/verify_stale.py --retired <kit>/retired.json --pin-version 0.1.1 \
+python <kit>/tools/verify_stale.py --retired <kit>/retired.json --pin-version 0.1.2 \
   --allow retired-allow.json
 ```
 

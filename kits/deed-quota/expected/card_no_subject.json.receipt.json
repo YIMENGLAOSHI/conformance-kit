@@ -110,7 +110,7 @@
     ],
     "engine": {
       "name": "conformance-kit",
-      "version": "0.1.1"
+      "version": "0.1.2"
     },
     "evidence": {
       "attestation": {
@@ -168,7 +168,7 @@
       "total": 4
     }
   },
-  "core_sha256": "ffd1a72b5eff6807df93fe4d5a4eb95e6b4b558767b1108d32044d619c03a799",
+  "core_sha256": "a359553532b0af8041c3bc686947dae318b589072e89dacf0acb5d09ec4caf01",
   "cwd": ".",
   "generated_at": "1970-01-01T00:00:00Z",
   "input_path": "kits/deed-quota/samples/card_no_subject.json",

@@ -110,7 +110,7 @@
     ],
     "engine": {
       "name": "conformance-kit",
-      "version": "0.1.1"
+      "version": "0.1.2"
     },
     "evidence": {
       "attestation": {
@@ -168,7 +168,7 @@
       "total": 4
     }
   },
-  "core_sha256": "0a8733104512ba2650a74da6ad3091e986fafc92e8cc91b11c2fea5d3fd6b3d9",
+  "core_sha256": "e55f680540fa09e8b145773a0ae23bb3e8f2e740f35610b6ea33bae8c14fd79a",
   "cwd": ".",
   "generated_at": "1970-01-01T00:00:00Z",
   "input_path": "kits/deed-quota/samples/card_missing_ground.json",

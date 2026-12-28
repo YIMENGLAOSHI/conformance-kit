@@ -1216,7 +1216,7 @@
     ],
     "engine": {
       "name": "conformance-kit",
-      "version": "0.1.1"
+      "version": "0.1.2"
     },
     "evidence": {
       "attestation": {
@@ -1243,7 +1243,7 @@
     "kit": {
       "artifact_kind": "data-integrity-card",
       "id": "gxp-data-integrity",
-      "version": "0.1.1"
+      "version": "0.1.2"
     },
     "standards": [
       {
@@ -1328,7 +1328,7 @@
       "total": 46
     }
   },
-  "core_sha256": "f81fd239cbe306ad5baff439f4cc71f14f4e3fd001365186c93372f42787f83d",
+  "core_sha256": "539101e0818bd82b92b432bd3855426cbfb970da0557c3376d83ba055b98eef6",
   "cwd": ".",
   "generated_at": "1970-01-01T00:00:00Z",
   "input_path": "kits/gxp-data-integrity/samples/card_violations.json",

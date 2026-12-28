@@ -467,7 +467,7 @@
     ],
     "engine": {
       "name": "conformance-kit",
-      "version": "0.1.1"
+      "version": "0.1.2"
     },
     "evidence": {
       "attestation": {
@@ -494,7 +494,7 @@
     "kit": {
       "artifact_kind": "musicxml",
       "id": "midi-musicxml",
-      "version": "0.1.1"
+      "version": "0.1.2"
     },
     "standards": [
       {
@@ -546,7 +546,7 @@
       "total": 19
     }
   },
-  "core_sha256": "35e6fe6e6974ae457f80a66296c7812d210665eb6aaab1b117c868d752d7343d",
+  "core_sha256": "b941b845ea2558ad0b18f6a4b94bcd47826c1856d80289d80b976af2578ecbda",
   "cwd": ".",
   "generated_at": "1970-01-01T00:00:00Z",
   "input_path": "kits/midi-musicxml/samples/violations.musicxml",

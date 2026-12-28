@@ -511,7 +511,7 @@
     ],
     "engine": {
       "name": "conformance-kit",
-      "version": "0.1.1"
+      "version": "0.1.2"
     },
     "evidence": {
       "attestation": {
@@ -538,7 +538,7 @@
     "kit": {
       "artifact_kind": "ifc",
       "id": "ifc-iso19650",
-      "version": "0.1.1"
+      "version": "0.1.2"
     },
     "standards": [
       {
@@ -623,7 +623,7 @@
       "total": 21
     }
   },
-  "core_sha256": "cb824ad43b57393405af76dc66dfd1dc54d335a220e451f42452052a00e5a475",
+  "core_sha256": "0410afae864dff79dd8c0e2a52014ff407fa064c3fb6bfa14646c03bfd584602",
   "cwd": ".",
   "generated_at": "1970-01-01T00:00:00Z",
   "input_path": "kits/ifc-iso19650/samples/unsupported_ifc4x3.ifc",
