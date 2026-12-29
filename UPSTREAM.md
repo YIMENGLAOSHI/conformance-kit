@@ -3,7 +3,7 @@
 本文件登记本仓读取过的**标准来源**与**团队产物**（钉版提交与哈希），以及本仓沿用的**上游约定**。
 标准侧的版本变化记录在 [`standards/CHANGELOG.md`](standards/CHANGELOG.md)。
 
-## 1. 标准来源（核验日期 2026-12-15）
+## 1. 标准来源（核验日期 2026-12-15；归属域条目 2026-12-21）
 
 | 目录 id | 版本 | 来源链接 | 本环境取得的文件与 SHA-256 | 核验级别 |
 |---|---|---|---|---|
@@ -19,6 +19,9 @@
 | `fda-di-guidance-2018` | December 2018 | https://www.fda.gov/media/119267/download | `Data Integrity and Compliance With Drug CGMP Q&A` · `1b5074c592ed75035022566b6e151c219b5b6349414beaf4229e73117a0997c6` | verified |
 | `musicxml-4.0` | 4.0（2021-06-01） | https://www.w3.org/2021/06/musicxml40/ · XSD 取自 https://raw.githubusercontent.com/w3c/musicxml/gh-pages/schema/musicxml.xsd | `musicxml.xsd` · `4ff8897da018229286deca9ae4f6d34a45bf80bef3616fd985cb22d5c82db211` | verified（XSD） |
 | `midi-smf-1.0` | RP-001 v1.0 | https://midi.org/standard-midi-files-specification/ | **未取得正文** | unverified |
+| `sid-attribution-v1.2` | proposal-2026-12-21（SID v1.2 提案 · docs/41，`evidence-schema` PR #61 已合并） | https://github.com/YIMENGLAOSHI/evidence-schema/blob/main/docs/41-sid-doctrine-v1.2-proposal.md | 仅 GitHub 正文（未落盘副本） | verified（生态自布规范原文） |
+
+说明：`sid-attribution-v1.2` 是本生态自布的规范（`evidence-schema` 的 docs/41），不是外部标准；它的 `verified` 只表示逐字引文与那份文件一致。
 
 说明：上述文件只在核验时被读取，**不随仓分发**（EXPRESS 派生的结构索引除外，见 [`NOTICE.md`](NOTICE.md)）。
 
