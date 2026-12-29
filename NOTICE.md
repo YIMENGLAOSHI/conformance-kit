@@ -6,6 +6,8 @@
 
 - 本仓**不复制任何标准全文**。`standards/catalog.yaml` 里的 `quote` 字段是短原文摘录，
   只用于可追溯性（指明本工具判定依据的是哪句话），版权归各自发布机构所有。
+  单条 `quote` 不超过 600 字符；本版最长为 484 字符（`P211-M-211.180f-NOTIFICATION`），
+  这两个数字由 `tests/test_quotes.py` 对着目录与 17 份回执核。
 - 各标准的名称、版本与状态取自其发布机构的公开页面（链接见 `standards/catalog.yaml` 的 `source_urls`）。
 - **未随仓分发**的规范文件：buildingSMART IFC4 ADD2 TC1 的 EXPRESS 源文件、MusicXML 4.0 的 XSD、
   EU GMP Annex 11 与 FDA 数据完整性指南的 PDF。它们只被**读取**用于核对条款原文；钉版哈希登记在
